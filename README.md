@@ -4,7 +4,7 @@
 
 ![A list of eight references is checked. Three turn red because no service knows them, one gets a blue mark at its wrong year.](docs/demo.gif)
 
-<sub>A real run of the web page, played @@SPEED times faster. Five of these works are real. The three red ones were made up for this demo.</sub>
+<sub>A real run of the web page, played 20 times faster. Five of these works are real, one of them with a changed year. The three red ones were made up for this demo.</sub>
 
 Chatbots invent sources that look right: a real journal, a likely volume, a DOI that leads somewhere else. footnope takes any text with a reference list and looks up every entry. It never calls something invented because it failed to find it. A red entry comes with evidence that a person can check:
 
