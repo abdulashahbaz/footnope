@@ -1,0 +1,351 @@
+// From any text to a list of references, and from a reference to its parts.
+import { decode, words } from "./match.mjs";
+
+const HEADING = /^[\s#*_>\d.]*(references?(?: list| cited)?|bibliography|works cited|literature(?: cited)?|sources|cited literature|notes and references|references and notes|literatur(?:verzeichnis)?|quellen(?:verzeichnis)?|références(?: bibliographiques)?|bibliographie|bibliografía|referencias(?: bibliográficas)?|referências(?: bibliográficas)?|bibliografia|riferimenti(?: bibliografici)?|bibliografie|literatura|参考文献|список литературы)[\s:*_#.]*$/iu;
+const AFTER = /^[\s#*_\d.]*(appendix|appendices|supplement(?:ary|al)?(?: \w+)?|acknowledge?ments?|figure legends?|figures|tables|about the authors?|author contributions?|funding|anhang|competing interests|conflicts? of interest|annexe?s?)\b[^.]{0,40}$/i;
+
+const YEAR = /\b(1[5-9]\d\d|20[0-4]\d)[a-z]?\b/;
+const UP = "\\p{Lu}";
+const NAME = `(?:(?:de|la|van|von|der|den|di|da|del|le|el|al|ter|ten|du|dos|bin|ibn|st\\.?|mc|o['’])[ -]?)*${UP}[\\p{L}'’\\-‐]+(?:[ -]${UP}[\\p{L}'’\\-‐]+){0,2}`;
+const INITIALS = `(?:${UP}\\.?[ -]?){1,4}`;
+const STARTS = [
+  new RegExp(`^${NAME},? ${UP}{1,3}(?:[.,:;]| \\(|$| and | & )`, "u"),           // Smith J, / Smith JA.
+  new RegExp(`^${NAME}, (?:${UP}\\.|${UP}[\\p{L}'’\\-]+)`, "u"),                   // Smith, J. / Smith, John
+  new RegExp(`^(?:${UP}\\.[ \\-]?(?:${UP}\\.[ \\-]?)*)${NAME}`, "u"),              // J. A. Smith
+  new RegExp(`^${UP}[^.()]{2,90}[.,]? \\(?(?:1[5-9]|20)\\d\\d[a-z]?\\)`, "u"),      // World Health Organization (2019)
+  /^[-–—_]{2,}[.,]/,                                                               // ———. same author again
+];
+const looksLikeStart = (l) => STARTS.some((r) => r.test(l));
+const looksLikeReference = (s) => s.length > 25 && words(s).length >= 5 && (YEAR.test(s) || /10\.\d{4,9}\//.test(s) || /arxiv|\bn\.d\.|in press|forthcoming/i.test(s));
+
+export function cleanText(t) {
+  return t.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").replace(/\u00AD/g, "").replace(/[\u200B-\u200D\u2060]/g, "")
+    .replace(/ﬁ/g, "fi").replace(/ﬂ/g, "fl").replace(/ﬀ/g, "ff").replace(/ﬃ/g, "ffi").replace(/ﬄ/g, "ffl").replace(/[\u00A0\u2000-\u200A\u202F]/g, " ").replace(/\t/g, "    ");
+}
+
+// Joins the lines of one reference. A hyphen at the line end is dropped when a small letter follows.
+function join(lines) {
+  let s = "";
+  for (const line of lines) {
+    const l = line.trim();
+    if (!l) continue;
+    if (!s) s = l;
+    else if (/https?:\/\/\S*$|10\.\d{4,9}\/\S*$/.test(s) && /[/.\-_=]$/.test(s) && !/\s/.test(l.slice(0, 6))) s += l;
+    else if (/\p{Ll}[-‐]$/u.test(s) && /^\p{Ll}/u.test(l)) s = s.slice(0, -1) + l;
+    else if (/[-‐–/]$/.test(s)) s += l;
+    else s += " " + l;
+  }
+  return s.replace(/\s+/g, " ").trim();
+}
+
+function findSection(lines) {
+  let at = -1;
+  lines.forEach((l, i) => { if (l.length < 60 && HEADING.test(l) && lines.slice(i + 1, i + 12).some((x) => looksLikeReference(x) || YEAR.test(x))) at = i; });
+  if (at < 0) return { lines, found: false };
+  let end = lines.length;
+  for (let i = at + 2; i < lines.length; i++) if (lines[i].length < 60 && AFTER.test(lines[i]) && !YEAR.test(lines[i])) { end = i; break; }
+  return { lines: lines.slice(at + 1, end), found: true };
+}
+
+const NUMBERS = [/^\s*\[\^?(\d{1,4})\]:?\s*/, /^\s*\((\d{1,4})\)\s+/, /^\s*(\d{1,4})[.)]\s+/, /^\s*(\d{1,4})\s{1,}(?=\p{Lu})/u, /^\s*(\d{1,3})(?=\p{Lu}\p{Ll})/u];
+
+function byNumber(lines) {
+  for (const re of NUMBERS) {
+    let next = null, hits = 0;
+    const cuts = [];
+    lines.forEach((l, i) => {
+      const m = re.exec(l);
+      if (!m) return;
+      const n = +m[1];
+      if (next === null ? n <= 400 && !(n > 31 && lines.length < 5) : n >= next && n <= next + 3) { cuts.push(i); next = n + 1; hits++; }
+    });
+    if (hits < 2 || cuts[0] > 3) continue;
+    // Real numbering covers the text. A few stray digits do not.
+    const blocks = cuts.map((c, k) => lines.slice(c, cuts[k + 1] ?? lines.length));
+    const good = blocks.filter((b) => looksLikeReference(join(b))).length;
+    if (good >= Math.max(1, hits * 0.6)) return blocks.map((b) => join([b[0].replace(re, ""), ...trimNoise(b.slice(1))]));
+  }
+  return null;
+}
+
+// Page numbers and running heads that a PDF copy leaves between the lines.
+const trimNoise = (ls) => ls.filter((l) => !/^\s*(?:page\s*)?\d{1,4}(?:\s*(?:of|\/)\s*\d+)?\s*$/i.test(l));
+
+function byLine(lines) {
+  const kept = trimNoise(lines);
+  const indents = kept.filter((l) => l.trim()).map((l) => /^ */.exec(l)[0].length);
+  const min = Math.min(...indents), hanging = indents.some((n) => n >= min + 2) && indents.filter((n) => n === min).length >= 2;
+  const out = [];
+  let cur = [];
+  const push = () => { if (cur.length) out.push(join(cur)); cur = []; };
+  kept.forEach((line, i) => {
+    const l = line.trim();
+    if (!l) {
+      // A blank line ends an entry, unless the entry is obviously unfinished.
+      if (cur.length && looksLikeReference(join(cur))) push();
+      return;
+    }
+    if (/^[-*•▪]\s+/.test(l)) { push(); cur.push(l.replace(/^[-*•▪]\s+/, "")); return; }
+    if (!cur.length) { cur.push(l); return; }
+    const sofar = join(cur);
+    const indent = /^ */.exec(line)[0].length;
+    const finished = looksLikeReference(sofar) && /(?:[.\])>”"]|\d|https?:\/\/\S+|10\.\d{4,9}\/\S+)$/.test(sofar) && !/(?:\b(?:pp?|vol|no|and|of|in|the|eds?)\.?|[,:;&]|\b\p{Lu}\.)$/iu.test(sofar);
+    if (hanging ? indent === min && looksLikeReference(sofar) : finished && looksLikeStart(l)) push();
+    cur.push(l);
+  });
+  push();
+  return out;
+}
+
+// One long paragraph with [1] ... [2] ... inside.
+function inline(text) {
+  const marks = [...text.matchAll(/(?:^|\s)\[(\d{1,3})\]\s+/g)];
+  const cuts = [];
+  let next = null;
+  for (const m of marks) if (next === null || +m[1] === next) { cuts.push(m); next = +m[1] + 1; }
+  if (cuts.length < 2) return null;
+  return cuts.map((m, i) => text.slice(m.index + m[0].length, cuts[i + 1]?.index ?? text.length).trim());
+}
+
+export function splitBibtex(text) {
+  const out = [];
+  const re = /@(\w+)\s*\{\s*([^,\s]*)\s*,/g;
+  for (let m; (m = re.exec(text)); ) {
+    const kind = m[1].toLowerCase();
+    if (["comment", "string", "preamble"].includes(kind)) continue;
+    const f = {};
+    let i = re.lastIndex;
+    for (;;) {
+      const k = /^[\s,]*([\w-]+)\s*=\s*/.exec(text.slice(i, i + 400));
+      if (!k) break;
+      i += k[0].length;
+      let v = "", c = text[i];
+      if (c === "{" || c === '"') {
+        let depth = 0, j = i + 1;
+        for (; j < text.length; j++) {
+          if (text[j] === "\\") { j++; continue; }
+          if (text[j] === "{") depth++;
+          else if (text[j] === "}") { if (c === "{" && depth === 0) break; depth--; }
+          else if (text[j] === '"' && c === '"' && depth === 0) break;
+        }
+        v = text.slice(i + 1, j); i = j + 1;
+      } else { v = /^[^,}\n]*/.exec(text.slice(i))[0]; i += v.length; }
+      f[k[1].toLowerCase()] = unTex(v);
+    }
+    re.lastIndex = i;
+    if (f.title || f.doi) out.push({ kind, key: m[2], f });
+  }
+  return out;
+}
+
+const ACCENT = { '"': "\u0308", "'": "\u0301", "`": "\u0300", "^": "\u0302", "~": "\u0303", "=": "\u0304", ".": "\u0307", c: "\u0327", v: "\u030C", H: "\u030B", u: "\u0306", r: "\u030A", k: "\u0328" };
+export function unTex(s) {
+  return s.replace(/\\(["'`^~=.])\s*\{?\\?([a-zA-Z])\}?/g, (_, a, l) => (l + ACCENT[a]).normalize("NFC"))
+    .replace(/\\([cvHurk])\s*(?:\{\\?([a-zA-Z])\}|\s([a-zA-Z]))/g, (_, a, l, l2) => ((l ?? l2) + ACCENT[a]).normalize("NFC"))
+    .replace(/\\(ss|o|O|l|L|ae|AE|oe|OE|aa|AA)\b\s*(?:\{\})?/g, (_, x) => ({ ss: "ß", o: "ø", O: "Ø", l: "ł", L: "Ł", ae: "æ", AE: "Æ", oe: "œ", OE: "Œ", aa: "å", AA: "Å" })[x])
+    .replace(/\\(?:textit|textbf|emph|textsc|texttt|url|mathrm|text|textrm|href)\b/g, "").replace(/\\([&%$#_{}])/g, "$1").replace(/\\[a-zA-Z]+\s?/g, "")
+    .replace(/[{}$]/g, "").replace(/~/g, " ").replace(/---?/g, "–").replace(/\s+/g, " ").trim();
+}
+
+function fromBibtex({ kind, key, f }) {
+  const authors = (f.author ?? f.editor ?? "").split(/\s+and\s+/i).filter(Boolean);
+  const people = authors.filter((a) => !/^others$/i.test(a)).map((a) => (a.includes(",") ? a.split(",")[0] : a.split(/\s+/).at(-1)).trim());
+  const venue = f.journal ?? f.journaltitle ?? f.booktitle ?? f.howpublished ?? f.publisher ?? f.school ?? f.institution ?? "";
+  const year = f.year ?? (f.date ?? "").slice(0, 4);
+  const link = f.doi ? `https://doi.org/${f.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//i, "")}` : f.eprint && /^\d{4}\.\d{4,5}/.test(f.eprint) ? `arXiv:${f.eprint}` : f.url ?? "";
+  const raw = `${authors.join("; ")} (${year}). ${f.title ?? ""}. ${venue}${f.volume ? ` ${f.volume}` : ""}${f.number ? `(${f.number})` : ""}${f.pages ? `, ${f.pages}` : ""}. ${link}${f.isbn ? ` ISBN ${f.isbn}` : ""}`.replace(/\s+/g, " ").replace(/\. \. /g, ". ").trim();
+  const ref = parseReference(raw);
+  Object.assign(ref, { key, title: f.title ?? "", titleSure: Boolean(f.title), authors: people, year: +year || null, volume: f.volume, pages: f.pages });
+  const byKind = { article: "article", inproceedings: "conference", conference: "conference", proceedings: "book", book: "book", inbook: "chapter", incollection: "chapter", phdthesis: "thesis", mastersthesis: "thesis", thesis: "thesis", techreport: "report", report: "report", online: "web", electronic: "web", manual: "other", unpublished: "other" };
+  if (byKind[kind] && ref.type !== "preprint") ref.type = byKind[kind];
+  if (kind === "misc" && !ref.arxiv && !ref.doi && ref.type === "article") ref.type = "other";
+  if (ref.type === "article" || ref.type === "conference") ref.venue = venue;
+  return ref;
+}
+
+// The whole way: text in, list of parsed references out.
+export function readReferences(input) {
+  const text = cleanText(input);
+  if (/@\w+\s*\{[^,]*,\s*[\w-]+\s*=/.test(text)) return splitBibtex(text).map(fromBibtex);
+  if (/\\bibitem/.test(text)) return text.split(/\\bibitem(?:\[[^\]]*\])?\{[^}]*\}/).slice(1).map((s) => parseReference(unTex(s.split(/\\end\{thebibliography\}/)[0].replace(/\\newblock/g, " ")))).filter((r) => looksLikeReference(r.raw));
+  const { lines, found } = findSection(text.split("\n"));
+  const whole = lines.join("\n");
+  let entries = byNumber(lines.filter((l) => l.trim())) ?? (lines.filter((l) => l.trim()).length <= 3 ? inline(whole) : null) ?? byLine(lines);
+  // Without a heading the text may be an essay: keep only what looks like a reference.
+  entries = entries.filter(looksLikeReference);
+  if (!found && entries.length > 1) entries = entries.filter((e) => e.length < 1500);
+  return entries.map(parseReference);
+}
+
+const LANG = {
+  en: "the of and in for on with to from by an is are as its between among using",
+  de: "der die das und für von im zur zum des den ein eine über bei mit auf",
+  fr: "le la les des du et une dans sur pour aux chez par au",
+  es: "el los las del y una por para con sobre en la entre",
+  pt: "os do da dos das uma em na no para com sobre e",
+  it: "il di della delle e nel dei una per con gli del sulla",
+  pl: "w z na i do oraz dla przez się", nl: "het een van en voor bij met op de", id: "dan dalam pada untuk dengan terhadap", tr: "ve bir ile için",
+};
+const LANGWORDS = Object.fromEntries(Object.entries(LANG).map(([k, v]) => [k, new Set(v.split(" "))]));
+export function language(title) {
+  const letters = title.match(/\p{L}/gu) ?? [];
+  if (letters.filter((c) => !/\p{Script=Latin}|\p{Script=Greek}/u.test(c)).length > letters.length * 0.2) return "other";
+  const ws = title.toLowerCase().match(/\p{L}+/gu) ?? [];
+  const score = Object.fromEntries(Object.entries(LANGWORDS).map(([k, set]) => [k, ws.filter((w) => set.has(w)).length]));
+  const [top, n] = Object.entries(score).sort((a, b) => b[1] - a[1])[0];
+  if (n > score.en) return top;
+  const marks = (title.match(/[äöüßéèêàçñáíóúãõłżźćśąęıåø]/gi) ?? []).length;
+  return score.en === 0 && marks >= 2 ? "other" : "en";
+}
+
+const REAL_JOURNAL = /proc(?:eedings|\.)?,? (?:of the )?(?:nat(?:iona)?l\.? acad|royal soc|r\.? soc|ieee\b(?! (?:int|conf|comp|\d))|(?:london|edinburgh|cambridge|american|amer\.?) (?:math|phil)|inst(?:itution|\.)? (?:of )?(?:mech|civil)|biol|phys|nutr|geol|zool|aristot)/i;
+const CONFERENCE = /\b(?:proceedings of|proc\. |in proceedings|conference|conf\.|symposium|symp\.|workshop|advances in neural information processing|neurips|nips|icml|iclr|cvpr|iccv|eccv|emnlp|naacl|aaai|ijcai|sigkdd|kdd|sigir|sigmod|sigchi|interspeech|icassp|iros|icra|miccai|usenix|lecture notes in|lncs)\b/i;
+const PUBLISHER = /\b(?:university press|press\b|verlag|springer(?:-verlag)?|wiley|elsevier|routledge|academic press|mcgraw|palgrave|sage publications|publish(?:er|ers|ing)|birkh[aä]user|pearson|penguin|harper|random house|mit press|crc|editora|editorial|éditions|gallimard|suhrkamp|o'reilly|addison|prentice|lippincott|saunders|mosby|thieme|karger|kluwer|blackwell|free press|basic books|norton)\b/i;
+
+const DOI = /\b(10\.\d{4,9}(?:\.\d+)*\/[^\s"<>“”]+)/i;
+function readDoi(s) {
+  let m = DOI.exec(s);
+  if (!m) return null;
+  let doi = m[1];
+  // "10.1016/j. cell.2019.05.031": a space that crept in after a dot or slash.
+  const rest = s.slice(m.index + m[0].length);
+  const more = /^ ([a-z0-9][a-z0-9.\-_/()]*\d[a-z0-9.\-_/()]*)/i.exec(rest);
+  if (/[./\-_]$/.test(doi) && more && !YEAR.test(more[1].slice(0, 5))) doi += more[1];
+  doi = doi.replace(/(?:https?:.*|&.*)$/i, "").replace(/[.,;:\]'’}*]+$/, "");
+  while (/\)$/.test(doi) && (doi.match(/\(/g) ?? []).length < (doi.match(/\)/g) ?? []).length) doi = doi.slice(0, -1);
+  return doi.replace(/[.,;:]+$/, "").toLowerCase();
+}
+
+const PERSON = [
+  new RegExp(`^${NAME}, ?${INITIALS}(?=[,;.&:( ]|$)(?:,? (?:Jr|Sr|II|III)\\.?)?`, "u"),
+  new RegExp(`^(?:${UP}\\.[ -]?(?:${UP}\\.[ -]?)*)${NAME}(?:,? (?:Jr|Sr|II|III)\\.?)?`, "u"),
+  new RegExp(`^${NAME} (?:${UP}{1,4}|(?:${UP}\\.[ -]?){1,4})(?=[,;.:&( ]|$)(?: (?:Jr|Sr|2nd|3rd))?`, "u"),
+];
+const FULLNAME_FIRST = new RegExp(`^${NAME}, ${UP}[\\p{L}'’\\-]+(?: ${UP}[\\p{L}.'’\\-]*)*`, "u");
+const FULLNAME_NEXT = new RegExp(`^${UP}[\\p{L}'’\\-]+(?: ${UP}\\.?| ${UP}[\\p{L}'’\\-]+)*(?= ?(?:,|\\.|;|and\\b|&|$|\\())`, "u");
+
+// Reads the author list at the start and returns the surnames and where the list ends.
+function readAuthors(s) {
+  const names = [];
+  let i = 0, etal = false, full = false;
+  for (let guard = 0; guard < 80; guard++) {
+    const rest = s.slice(i);
+    const m = PERSON.map((r) => r.exec(rest)).filter(Boolean).sort((a, b) => b[0].length - a[0].length)[0] ?? (names.length === 0 ? FULLNAME_FIRST.exec(rest) : null) ?? (full || (names.length === 1 && /(?:and|&) $/.test(s.slice(0, i))) ? FULLNAME_NEXT.exec(rest) : null);
+    if (!m || (names.length && m[0].length > 60)) break;
+    if (names.length === 0 && FULLNAME_FIRST.test(rest) && !PERSON.some((r) => r.test(rest))) full = true;
+    names.push(surnameOf(m[0], full && names.length > 0));
+    i += m[0].length;
+    const sep = /^(?:\s*(?:\(eds?\.?\)|\((?:hrsg|coord|dir)s?\.?\)|eds?\.),?)?(?:\.?\s*[,;]?\s*(?:&|and\b|und\b|et\b(?! al)|y\b|e\b|en\b|…|\. \. \.|\.{3})\s*|\s*[,;]\s*|\.,\s*)/i.exec(s.slice(i));
+    if (!sep) break;
+    const after = s.slice(i + sep[0].length);
+    if (/^et al/i.test(after)) { i += sep[0].length; break; }
+    if (!PERSON.some((r) => r.test(after)) && !(full && FULLNAME_NEXT.test(after)) && !(/and|&/.test(sep[0]) && FULLNAME_NEXT.test(after))) break;
+    i += sep[0].length;
+  }
+  const al = /^[\s,.;]*(?:et\.? al\.?|and others|u\.\s?a\.|and colleagues)/i.exec(s.slice(i));
+  if (al) { i += al[0].length; etal = true; }
+  const ed = /^[\s,]*\(?(?:eds?|hrsg)\.?\)?/i.exec(s.slice(i));
+  if (ed) i += ed[0].length;
+  return { names, end: i, etal };
+}
+function surnameOf(s, firstNameFirst) {
+  if (s.includes(",")) return s.split(",")[0].trim();
+  const t = s.replace(/,? (?:Jr|Sr|II|III|2nd|3rd)\.?$/, "").trim();
+  if (firstNameFirst || /^\p{Lu}\./u.test(t)) return t.replace(/^(?:\p{Lu}\.[ -]?)+/u, "").split(" ").slice(firstNameFirst ? -1 : 0).join(" ");
+  return t.replace(/ (?:\p{Lu}\.?[ -]?){1,4}$/u, "").trim();
+}
+
+// Ends of sentences, skipping "J. Chem.", "vs.", initials and the like.
+function sentenceEnd(s, from = 0) {
+  const re = /[.?!](?=["”’']?\s+["“(\[]?[\p{Lu}\d(\[]|["”’']?\s*$)|\.(?=\s+(?:in|https?|doi|arxiv)\b)/giu;
+  re.lastIndex = from;
+  for (let m; (m = re.exec(s)); ) {
+    const last = /(\S+)$/.exec(s.slice(0, m.index))?.[1] ?? "";
+    if (m[0] === "." && (/^(?:vs|cf|no|vol|st|dr|mr|mrs|ca|approx|e\.g|i\.e|etc|al|fig|sp|spp|var|subsp|u\.s|u\.k)$/i.test(last) || /^\(?\p{Lu}$/u.test(last))) continue;
+    return m.index;
+  }
+  return -1;
+}
+
+export function parseReference(input) {
+  const raw = decode(input).replace(/^\s*(?:\[\^?\d{1,4}\]:?|\(\d{1,4}\)|\d{1,3}[.)])\s+/, "").replace(/[*_]{1,2}([^*_]+)[*_]{1,2}/g, "$1").trim();
+  const ref = { raw };
+  ref.doi = readDoi(raw);
+  ref.arxiv = (/arxiv(?:\.org\/(?:abs|pdf)\/|[:.\s]*(?:preprint)?[\s:]*(?:arxiv[:.\s]*)?)(\d{4}\.\d{4,5}|[a-z-]+(?:\.[A-Z]{2})?\/\d{7})/i.exec(raw) ?? [])[1] ?? null;
+  if (ref.doi?.startsWith("10.48550/arxiv.")) { ref.arxiv ??= ref.doi.slice(15); }
+  ref.pmid = (/\bPMID:?\s*(\d{4,8})\b/i.exec(raw) ?? [])[1] ?? null;
+  ref.isbn = (/\bISBN(?:-1[03])?:?\s*([\d\-– ]{9,16}[\dXx])/i.exec(raw) ?? [])[1]?.replace(/[^\dXx]/g, "") ?? null;
+  ref.url = (/https?:\/\/[^\s<>"]+/i.exec(raw) ?? [])[0]?.replace(/[.,;)\]]+$/, "") ?? null;
+  if (ref.url && /doi\.org\//i.test(ref.url)) ref.url = null;
+
+  // Text without links and access dates, for everything that follows.
+  const s = raw.replace(/\b(?:doi|https?|www)\b[:.]?\s*\S*(?:10\.\d{4,9}\/\S+)?/gi, " ").replace(DOI, " ").replace(/\b(?:retrieved|accessed|zugriff|consulté|cited|last checked|visited)(?: on)?[^.;)\]]*?\b20\d\d\b(?:,? from)?[^\s]*/gi, " ").replace(/\s+/g, " ").trim();
+
+  const { names, end, etal } = readAuthors(s);
+  ref.authors = names;
+  ref.etal = etal;
+
+  // Year: the one in brackets wins, then the one before a semicolon, then the last lonely one.
+  const all = [...s.matchAll(/(?<![\d\-–/:])\b(1[5-9]\d\d|20[0-4]\d)([a-z])?\b(?![-–]\d{2,}|\d|:\d)/g)];
+  const mark = (m) => {
+    const before = s.slice(Math.max(0, m.index - 14), m.index), after = s.slice(m.index + m[0].length, m.index + m[0].length + 3);
+    return (/\($/.test(before) && /^[),]/.test(after) ? 6 : 0) + (/^\s?;/.test(after) ? 5 : 0) + (/^[.,)]/.test(after) || !after ? 2 : 0) + (/(?:[.,(]|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\.?,? ?$/i.test(before) ? 2 : 0) - (/(?:pp?\.? ?|\d[-–] ?|:|vol\.? ?|no\.? ?)$/i.test(before) ? 5 : 0) - (/^ ?[:(]\d/.test(after) ? 3 : 0);
+  };
+  const ranked = all.map((m) => ({ y: +m[1], at: m.index, len: m[0].length, k: mark(m) })).sort((a, b) => b.k - a.k || b.at - a.at);
+  ref.year = ranked[0]?.y ?? null;
+  ref.years = [...new Set(all.map((m) => +m[1]))];
+
+  // Title: quoted, or after the bracketed year, or the sentence after the authors.
+  let title = "", rest = "", sure = false;
+  const q = /(?:^|[\s,.(])["“„«]\s?(.{12,400}?)[,.?!]?\s?["”“»](?=[\s,.;:]|$)/u.exec(s) ?? /(?:^|[\s,.])[‘'](\p{Lu}.{15,400}?)[,.?!]?['’](?=[\s,.;]\s?|$)(?! \p{Ll})/u.exec(s);
+  const y = ranked.find((r) => r.k >= 2 && r.at >= end - 2 && r.at < s.length * 0.62 && !/^\s*[;,]\s*\d|^\):? ?\d/.test(s.slice(r.at + r.len)) && r.at - end < 130 && words(s.slice(end, r.at)).length <= (names.length ? 6 : 16));
+  if (q && words(q[1]).length >= 2) {
+    title = q[1]; rest = s.slice(q.index + q[0].length); sure = true;
+  } else {
+    let from = end;
+    if (y && words(s.slice(y.at)).length > 5) { const close = /^[a-z]?[^)\s]{0,3}(?:,? [\p{L}]+\.? ?\d{0,2}(?:[-–]\d+)?)?\)?/u.exec(s.slice(y.at + 4)); from = y.at + 4 + (s[y.at - 1] === "(" ? close[0].length : 0); sure = names.length > 0 || s[y.at - 1] === "("; }
+    const tail = s.slice(from).replace(/^[\s.,:;)\]]+/, "");
+    const stop = sentenceEnd(tail);
+    // Elsevier and physics style: only commas between title and journal.
+    const comma = names.length && /^[^.?!]{15,300}?, (?=(?:\p{Lu}[\p{L}]*\.? ?){1,9}(?:\d|\(|vol))/u.exec(tail);
+    if (comma && (stop < 0 || comma[0].length - 2 < stop || tail.slice(0, stop).length > 240)) { title = tail.slice(0, comma[0].length - 2); rest = tail.slice(comma[0].length); sure = sure || names.length > 0; }
+    else if (stop > 0) { title = tail.slice(0, stop + (tail[stop] === "?" ? 1 : 0)); rest = tail.slice(stop + 1); sure = sure || names.length > 0; }
+    else { title = tail; }
+  }
+  title = title.replace(/\s*\[(?:internet|online|preprint|in [a-z]+|electronic version|abstract|phd|doctoral)[^\]]*\]\s*$/i, "").replace(/^[\s.,:;]+|[\s.,:;]+$/g, "").trim();
+  ref.title = title;
+  ref.titleSure = sure && words(title).length >= 3 && words(title).length <= 45;
+  rest = rest.replace(/^[\s.,;:”"]+/, "");
+
+  const v = /(?:\bvol(?:ume)?\.?\s*)?\b(\d{1,4})\s?\((?:issue |no\.? ?|suppl\.? ?)?([\w\-–/ .]{1,14})\)\s*[:,]?\s*(?:pp?\.? ?|article )?([a-z]?\d+(?:\s?[-–—]\s?[a-z]?\d+)?)?/i.exec(rest) ?? /(?:^|[\s,;.])(\d{1,4})()\s?[:,]\s?(?:pp?\.? ?)?([a-z]?\d+(?:\s?[-–—]\s?[a-z]?\d+)?)/i.exec(rest) ?? /\bvol(?:ume)?\.?\s*(\d{1,4})(?:,? (?:no|issue)\.? ?(\d+))?(?:.{0,30}?\bpp?\.? ?([a-z]?\d+(?:\s?[-–—]\s?[a-z]?\d+)?))?/i.exec(rest);
+  if (v) { ref.volume = v[1]; ref.issue = v[2] || undefined; ref.pages = v[3]?.replace(/\s/g, "").replace(/[–—]/g, "-"); }
+  ref.venue = venueOf(rest, v);
+  ref.type = typeOf(ref, s, rest);
+  ref.lang = language(title || s);
+  if (/\[(?:in|article in|german|french|spanish|chinese|russian|japanese|portuguese|italian|polish|korean|turkish)\b[^\]]*\]|\((?:in|article in) (?:german|french|spanish|chinese|russian|japanese|portuguese|italian|polish|korean|turkish|persian|hebrew)\b/i.test(raw) || /^\[[^\]]{15,}\]/.test(title)) ref.lang = "other";
+  return ref;
+}
+
+function venueOf(rest, v) {
+  let t = rest.replace(/^in:?\s+/i, "");
+  const cut = [v ? t.indexOf(v[0].trim()) : -1, t.search(/[,.]?\s*(?:\bvol(?:ume)?\b|\bpp?\.|\(?\b(?:1[5-9]|20)\d\d\b|\bno\. ?\d|\bdoi\b|\bpmid\b|\d)/i)].filter((n) => n > 0);
+  if (cut.length) t = t.slice(0, Math.min(...cut));
+  return t.replace(/\s*\((?:\w+\.?|online|print)?\)?\s*$/i, "").replace(/^[\s.,;:]+|[\s,;:(]+$/g, "").replace(/\s*\[internet\]\.?$/i, "").slice(0, 160);
+}
+
+function typeOf(ref, s, rest) {
+  const paged = ref.volume && (ref.pages || ref.issue);
+  if (/\b(?:thesis|dissertation|diss\.|ph\.?\s?d\.?,|doktorarbeit|masterarbeit|habilitation|tesis|th[eè]se de|tese de)\b/i.test(s) && !paged) return "thesis";
+  if (/\bv\.? [A-Z][a-z]+.*\b\d+ (?:U\.?\s?S\.?|F\.|S\. ?Ct)|\bU\.S\.C\b|§|\bBGBl?\b|\bEuropean (?:Parliament|Commission|Union)\b|\b(?:Directive|Regulation) (?:\(E[UC]\)|\d)|\bpatent\b|\bPublic Law\b|\bAct (?:of )?\d{4}\b/.test(s) && !paged) return "law";
+  if (ref.arxiv || /\b(?:arxiv|biorxiv|medrxiv|chemrxiv|psyarxiv|osf preprints|research square|ssrn)\b/i.test(s)) return "preprint";
+  if (/\b(?:abstract|suppl(?:ement)?\.?|poster|letter to the editor)\b/i.test(rest) && !ref.doi) ref.minor = true;
+  if (REAL_JOURNAL.test(rest)) return "article";
+  if (CONFERENCE.test(rest) || CONFERENCE.test(ref.venue ?? "")) return "conference";
+  if (/\b(?:in|en):? .{3,120}(?:\(eds?\.?\)|\beds?\.|\bedited by\b|\bhrsg\b)/i.test(s) || /\(pp?\. ?\d/.test(rest)) return "chapter";
+  if (/\b(?:techn?(?:ical|\.)? rep(?:ort|\.)?|working paper|discussion paper|white paper|world health organi[sz]ation|who press|\bISO\b ?\/?\w* ?\d|\bRFC ?\d|bericht|rapport|informe|report no)\b/i.test(s) && !paged) return "report";
+  if (paged) return "article";
+  if (PUBLISHER.test(rest) || ref.isbn || /\b(?:\d(?:st|nd|rd|th) ed(?:ition|n)?\b|\bedn?\.?\)|auflage|: [A-Z][\p{L} &]+,? \(?(?:1[5-9]|20)\d\d)/iu.test(rest)) return "book";
+  if (ref.url || /\[(?:internet|online)\]|available (?:at|from|online)|retrieved from|accessed/i.test(ref.raw)) return "web";
+  if (ref.volume) return "article";
+  return ref.doi ? "article" : "other";
+}
