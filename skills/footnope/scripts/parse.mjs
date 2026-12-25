@@ -309,7 +309,12 @@ export function parseReference(input) {
     // Elsevier and physics style: only commas between title and journal.
     const comma = names.length && /^[^.?!]{15,300}?, (?=(?:\p{Lu}[\p{L}]*\.? ?){1,9}(?:\d|\(|vol))/u.exec(tail);
     if (comma && (stop < 0 || comma[0].length - 2 < stop || tail.slice(0, stop).length > 240)) { title = tail.slice(0, comma[0].length - 2); rest = tail.slice(comma[0].length); sure = sure || names.length > 0; }
-    else if (stop > 0) { title = tail.slice(0, stop + (tail[stop] === "?" ? 1 : 0)); rest = tail.slice(stop + 1); sure = sure || names.length > 0; }
+    else if (stop > 0) {
+      // "More coffee, less crime? The relationship between ...": the title goes on after the question.
+      const second = "?!".includes(tail[stop]) ? sentenceEnd(tail, stop + 1) : -1;
+      const cut = second > 0 && !/\d/.test(tail.slice(stop, stop + 25)) && /\d/.test(tail.slice(second)) ? second : stop;
+      title = tail.slice(0, cut + (tail[cut] === "?" ? 1 : 0)); rest = tail.slice(cut + 1); sure = sure || names.length > 0;
+    }
     else { title = tail; }
   }
   title = title.replace(/\s*\[(?:internet|online|preprint|in [a-z]+|electronic version|abstract|phd|doctoral)[^\]]*\]\s*$/i, "").replace(/^[\s.,:;]+|[\s.,:;]+$/g, "").trim();
@@ -317,7 +322,8 @@ export function parseReference(input) {
   ref.titleSure = sure && words(title).length >= 3 && words(title).length <= 45;
   rest = rest.replace(/^[\s.,;:”"]+/, "");
 
-  const v = /(?:\bvol(?:ume)?\.?\s*)?\b(\d{1,4})\s?\((?:issue |no\.? ?|suppl\.? ?)?([\w\-–/ .]{1,14})\)\s*[:,]?\s*(?:pp?\.? ?|article )?([a-z]?\d+(?:\s?[-–—]\s?[a-z]?\d+)?)?/i.exec(rest) ?? /(?:^|[\s,;.])(\d{1,4})()\s?[:,]\s?(?:pp?\.? ?)?([a-z]?\d+(?:\s?[-–—]\s?[a-z]?\d+)?)/i.exec(rest) ?? /\bvol(?:ume)?\.?\s*(\d{1,4})(?:,? (?:no|issue)\.? ?(\d+))?(?:.{0,30}?\bpp?\.? ?([a-z]?\d+(?:\s?[-–—]\s?[a-z]?\d+)?))?/i.exec(rest);
+  const spelled = /\bvol(?:ume)?\.?\s*(\d{1,4})(?:,? (?:no|issue|iss)\.? ?(\d+))?(?:.{0,30}?\bpp?\.? ?([a-z]?\d+(?:\s?[-–—]\s?[a-z]?\d+)?))?/i.exec(rest);
+  const v = spelled ?? /\b(\d{1,4})\s?\((?:issue |no\.? ?|suppl\.? ?)?([\w\-–/ .]{1,14})\)\s*[:,]?\s*(?:pp?\.? ?|article )?([a-z]?\d+(?:\s?[-–—]\s?[a-z]?\d+)?)?/i.exec(rest) ?? /(?:^|[\s,;.])(?!(?:1[5-9]|20)\d\d\b)(\d{1,4})()\s?[:,]\s?(?:pp?\.? ?)?([a-z]?\d+(?:\s?[-–—]\s?[a-z]?\d+)?)/i.exec(rest);
   if (v) { ref.volume = v[1]; ref.issue = v[2] || undefined; ref.pages = v[3]?.replace(/\s/g, "").replace(/[–—]/g, "-"); }
   ref.venue = venueOf(rest, v);
   ref.type = typeOf(ref, s, rest);
