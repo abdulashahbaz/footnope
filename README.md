@@ -27,7 +27,7 @@ As a command line tool, without any AI:
 npx github:abdulashahbaz/footnope paper.docx
 ```
 
-In the browser: open `index.html` through any web server, or the project page. It reads the file in your browser and has no server of its own.
+In the browser: clone the repository, start any static web server in it, for example `python -m http.server`, and open the page. It reads your file in the browser and has no server of its own.
 
 You need Node 18 or newer. There are no packages, no key and no account.
 
@@ -54,7 +54,7 @@ It reads Word, PDF, Markdown, LaTeX, BibTeX and plain text, also from standard i
 | **found** | The work exists and the details fit. You get the link. |
 | **details wrong** | The work exists, but the year, the authors, the title or the DOI belong to something else. |
 | **not found** | No service knows it, and there is evidence that one of them should. |
-| **could not check** | No service knows it, and that proves nothing. Books, theses, laws, web pages, small journals and many works that are not in English end up here. |
+| **could not check** | No service knows it, and that proves nothing. Books, theses, laws, web pages, small journals and many works that are not in English end up here. If the DOI is wrong, the answer says so. |
 
 **Not found is a reason to look, not a proof. A person has to check before anybody is accused of anything.** Every report says so.
 

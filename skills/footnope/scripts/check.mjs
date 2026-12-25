@@ -87,7 +87,7 @@ export function compare(ref, rec) {
     }
     if (c.venue === "off" && ref.type === "article" && /journal/i.test(rec.type ?? "") && !rec.preprint && !c.slot) c.notes.push({ kind: "journal", text: `the record says it appeared in ${rec.venue[0]}` });
     // Same title, other people, other year: a namesake and not this work.
-    const namesake = c.authors === "none" && (c.year === "off" || bookish || content(rec.title).length < 5) && !c.slot;
+    const namesake = c.authors === "none" && (c.year === "off" || bookish || content(rec.title).length < 5) && !c.slot && !(c.year === "ok" && content(rec.title).length >= 6);
     c.kind = namesake && (content(rec.title).length < 6 || bookish) ? "other" : c.problems.length ? "details" : "same";
   } else if ((c.title >= 0.45 || tooLong) && ["ok", "order"].includes(c.authors) && c.year === "ok" && (tooLong || c.venue === "ok" || c.slot)) {
     c.kind = ref.lang !== "en" ? "same" : "details";
@@ -208,7 +208,10 @@ export async function checkReference(ref, services, list = []) {
 
   const closest = t && t.title >= 0.4 ? brief(t.rec) : null;
   // A wrong DOI speaks against an article. For a book it may be a slip, and nobody can tell whether the book exists.
-  if (badId && !badId.stray && solid && ["article", "conference", "preprint"].includes(ref.type)) proof = proof ? { ...proof, text: `${cap(badId.text)}. ${proof.text}` } : { kind: badId.kind, text: `${cap(badId.text)}, and no service knows a work with this title.` };
+  if (badId && solid && ["article", "conference", "preprint"].includes(ref.type)) {
+    if (proof) proof = { ...proof, text: `${cap(badId.text)}. ${proof.text}` };
+    else if (!badId.stray) proof = { kind: badId.kind, text: `${cap(badId.text)}, and no service knows a work with this title.` };
+  }
   // A known title stands elsewhere in the entry, so it was probably taken apart wrongly.
   if (pool.some((r) => compare(ref, r).elsewhere)) return answer(UNCHECKED, { reason: "The title could not be read with certainty.", closest, problems: [] });
   if (proof && solid && !silent.size) return answer(NOT_FOUND, { reason: proof.text, proof: proof.kind, closest });
@@ -239,7 +242,8 @@ async function coverage(ref, pool, services) {
   for (let y = ref.year - 5; y <= ref.year + 5; y++) if (j.perYear[y]) window.push(j.perYear[y]);
   const usual = window.sort((a, b) => a - b)[Math.floor(window.length / 2)] ?? 0;
   const enough = [ref.year - 1, ref.year, ref.year + 1].every((y) => (j.perYear[y] ?? 0) >= Math.max(8, usual * 0.4) || y > new Date().getFullYear() - 1);
-  return { ok: true, journal: j.title, issn: j.issn[0], count, enough };
+  const cited = words(ref.venue).join("") === words(j.title).join("");
+  return { ok: true, journal: cited ? ref.venue : j.title, issn: j.issn[0], count, enough };
 }
 
 function why(ref, silent, services, notes) {
