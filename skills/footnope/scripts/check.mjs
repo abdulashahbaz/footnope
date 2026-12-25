@@ -70,6 +70,12 @@ export function compare(ref, rec) {
   const page = firstPage(ref.pages);
   c.slot = Boolean(page && ref.volume && rec.volume && ref.volume.replace(/^[a-z]/i, "") === String(rec.volume) && (page === firstPage(rec.pages) || (!rec.pages && page.length > 3 && rec.doi?.endsWith(`.${page}`))));
 
+  // "The tragedy of the commons" is a fine way to cite a title that goes on for three lines, and the other way round.
+  if (c.title < 0.9 && ref.title && ["ok", "order"].includes(c.authors) && c.year === "ok" && (c.venue === "ok" || c.slot)) {
+    const cutHere = titleSimilarity(ref.title, main(rec.title)) >= 0.95, cutThere = main(rec.title) === rec.title && titleSimilarity(main(ref.title), rec.title) >= 0.95;
+    if (cutHere || cutThere) c.title = 0.95;
+  }
+
   const who = people.length ? `${people[0].family}${people.length > 1 ? " and others" : ""}` : "";
   const strongTitle = c.title >= 0.9 || (c.title >= 0.8 && c.authors === "ok" && c.year !== "off");
   const bookish = ["book", "chapter", "report", "thesis", "other", "web"].includes(ref.type);

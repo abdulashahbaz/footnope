@@ -1,0 +1,2577 @@
+{
+ "date": "2026-12-25",
+ "seconds": 1512,
+ "results": [
+  {
+   "id": 1,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1523/jneurosci.5464-10.2011",
+   "text": "Hernandez-Miranda LR, Cariboni A, Faux C, Ruhrberg C, Cho JH, Cloutier JF, Eickholt BJ, Parnavelas JG, Andrews WD (2011) Robo1 regulates semaphorin signaling to guide the migration of cortical interneurons through the ventral forebrain. J Neurosci 31:6174–6187. doi: 10.1523/JNEUROSCI.5464-10.2011"
+  },
+  {
+   "id": 2,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://openlibrary.org/works/OL19454085W",
+   "text": "Ohshima, H., and Furusawa, K. (1998). Electrical Phenomena at Interfaces: Fundamentals: Measurements, and Applications, CRC Press."
+  },
+  {
+   "id": 4,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "No service knows it, but that proves nothing for this kind of work.",
+   "text": "Ramsay, I. (2000). Access to credit in the alternative consumer credit market. Ottawa, Ontario: Industry Canada. Office of Consumer Affairs."
+  },
+  {
+   "id": 17,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "This looks like a thesis. Most are only in the library of the university.",
+   "text": "Meyer, D. 2003 Direkte numerische simulation nichtlinearer transitionsmechanismen in der strömungsgrenz schicht einer ebenen platte. PhD dissertation, Universität Stuttgart."
+  },
+  {
+   "id": 19,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/s0140-6736(11)60968-9",
+   "text": "Decramer M, Janssens W, Miravitlles M. Chronic obstructive pulmonary disease. Lancet 2012; 379:1341–1351."
+  },
+  {
+   "id": 26,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "No service knows it, and Crossref has too few articles of Research Journal of Chemistry and Environment around 2013, so this is no proof.",
+   "text": "G. Vankatesan and U. Senthilnathan, “Adsorption Batch Studies on the Removal of Cadmium Using Wood of Derris Indica Based Activated Carbon,” Research Journal of Chemistry and Environment, Vol. 17, No. 5, 2013, pp. 19-24."
+  },
+  {
+   "id": 27,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1007/s12155-016-9728-0",
+   "text": "C. Whittaker, W. Macalpine, N.E. Yates, I. Shield, Dry matter losses and methane emissions during wood chip storage: the impact on full life cycle greenhouse gas savings of short rotation coppice willow for heat. Bioenergy Res. (2016)"
+  },
+  {
+   "id": 31,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "This is a web page. Open the link yourself.",
+   "text": "The World Bank. GDP (current US$) [cited 2020 Jun 8]. Available from: URL: https://data.worldbank.org/indicator/NY.GDP.MKTP.CD."
+  },
+  {
+   "id": 32,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "No service knows it, and no journal called “Oceanogr. Mar. Biol. Annu. Rev” is in Crossref. Check first whether this journal exists.",
+   "text": "KloaregB QuatranoRS . 1988. Structure of the cell walls of marine algae and ecophysiological functions of the matrix polysaccharides. Oceanogr. Mar. Biol. Annu. Rev. 26:259–315."
+  },
+  {
+   "id": 33,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "This is a web page. Open the link yourself.",
+   "text": "Asensio, H., Messmer, M., Lüthi, D., and Osterried, K. (2018, November 16). External Parameters for Numerical Weather Prediction and Climate Application EXTPAR v5_0. User and Implementation Guide. Available online: http://www.cosmo-model.org/content/support/software/ethz/EXTPAR_user_and_implementation_ manual_202003.pdf."
+  },
+  {
+   "id": 35,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1029/2008jd010960",
+   "text": "Liang, X.-M., Ignatov, A., and Kihai, Y. (2009). Implementation of the Community Radiative Transfer Model in Advanced Clear-Sky Processor for Oceans and validation against nighttime AVHRR radiances. J. Geophys. Res. Atmos., 114."
+  },
+  {
+   "id": 36,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/0749-5978(91)90020-t",
+   "text": "Ajzen, I. (1991). The theory of planned behavior. Organizational Bahavior and Human Decision Process, 50, 179–211."
+  },
+  {
+   "id": 38,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://openlibrary.org/works/OL8951999W",
+   "text": "Hiatt, J. (2006). ADKAR: a model for change in business, government, and our community. Prosci."
+  },
+  {
+   "id": 39,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "No service knows it, but that proves nothing for this kind of work.",
+   "text": "Dickens, Charles, Bleak House, eds. George Ford and Sylvère Monod (New York: Norton, 1977)."
+  },
+  {
+   "id": 40,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1090/s0002-9947-1961-0133024-2",
+   "text": "Lumer G.: Semi-inner-product spaces. Trans. Am. Math. Soc. 100, 29–43 (1961)"
+  },
+  {
+   "id": 41,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "No service knows it, but works in this language are only partly covered.",
+   "text": "Ziegler, J., Bender, P., Lategahn, H., Schreiber, M., Strauß, T., Stiller, C. (2014). Kartengestütztes automatisiertes Fahren auf der Bertha-Benz-Route von Mannheim nach Pforzheim. Workshop Fahrerassistenzsysteme. Walting, Germany."
+  },
+  {
+   "id": 45,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/j.fuel.2011.12.027",
+   "text": "X. He, A.K. Lau, S. Sokhansanj, C. Jim Lim, X.T. Bi, S. Melin, Dry matter losses in combination with gaseous emissions during the storage of forest residues. Fuel 95, 662–664 (2012)"
+  },
+  {
+   "id": 46,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.3390/ijms20133328",
+   "text": "Kelley, N., Jeltema, D., Duan, Y., and He, Y. (2019). The NLRP3 Inflammasome: An Overview of Mechanisms of Activation and Regulation. Int. J. Mol. Sci., 20."
+  },
+  {
+   "id": 48,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "This is a web page. Open the link yourself.",
+   "text": "U.S. Agency for International Development (USAID). Expanding Contraceptive Choice to the Underserved Through Delivery of Mobile Outreach Services: A Handbook for Program Planners. Bethesda, MD; 2010. https://www.k4health.org/toolkits/communitybasedfp/expanding-contraceptive-choice-underserved-through-delivery-mobile."
+  },
+  {
+   "id": 52,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "details wrong",
+   "why": "the record says 2016 or 2017, the reference says 2010",
+   "match": "https://doi.org/10.1080/09645292.2016.1182622",
+   "text": "Wei Yang. (2010). Does compulsory volunteering affect subsequent behaviour? Evidence from a natural experiment in Canada. Journal Education Economics, 25(4), 394-405. https://doi.org/ 10.1080/09645292.2016.1182622"
+  },
+  {
+   "id": 58,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.21273/jashs.120.1.88",
+   "text": "Watkins CB, Bramlage WJ, Cregoe BA. Superficial scald of ‘Granny Smith’ apples is expressed as a typical chilling injury. J Am Soc Hortic Sci. 1995;120:88–94."
+  },
+  {
+   "id": 59,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "No service knows it, but that proves nothing for this kind of work.",
+   "text": "EPRI (2012). EPRI Underground Transmission Systems Reference Book, The Green Book. pp. 2–20, 2–21, 16–22, 16–23."
+  },
+  {
+   "id": 60,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/0006-8993(92)91597-8",
+   "text": "Watanabe Y., Gould E., McEwen B. S. Stress induces atrophy of apical dendrites of hippocampal CA3 pyramidal neurons // Brain Res.-1992.- Vol. 588, № 2.- P. 341-345."
+  },
+  {
+   "id": 65,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1007/s10483-006-0815-y",
+   "text": "Tunc, C. (2005) Some Stability Results for the Solutions of Certain Fourth-Order Delay Differential Equations. Differential Equations & Applications, 4, 165-174."
+  },
+  {
+   "id": 70,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "This looks like a report. Many are in no open index.",
+   "text": "Andrews KM, JW, Jochimsen DM. Literature Synthesis of the Effects of Roads and Vehicles on Amphibians and Reptiles. Federal Highway Administration (FHWA), U.S. Department of Transportation, Report No. FHWA-HEP-08-005. Washington, D.C. 2006."
+  },
+  {
+   "id": 73,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.5402/2013/348465",
+   "text": "Agbenorku P. Orofacial clefts: A worldwide Review of the Problem. Plastic Surgery. 2013. Available from http://dx.doi.org/10.5402/2013/348465. Accessed 26th February 2014."
+  },
+  {
+   "id": 76,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1017/cbo9781139175005",
+   "text": "Elster, J. (Eds.) (1998). Deliberative democracy Cambridge: Cambridge University Press."
+  },
+  {
+   "id": 79,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.5772/intechopen.84760",
+   "text": "C. A.Kruger and H.Abrahamse , Targeted Photodynamic Therapy as Potential Treatment Modality for the Eradication of Colon Cancer, Multidisciplinary Approach for Colorectal Cancer, Keun-Yeong Jeong, IntechOpen , 2019"
+  },
+  {
+   "id": 80,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1007/978-3-7643-7978-0_5",
+   "text": "Majid, S.: Algebraic approach to quantum gravity III: Noncommutative Riemannian geometry. In: Fauser, B., Tolksdorf, J., Zeidler, E. (eds.) Mathematical and Physical Aspects of Quantum Gravity, pp. 77–100. Birkhauser (2006)"
+  },
+  {
+   "id": 81,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1111/hpb.12206",
+   "text": "Franssen B, Jibara G, Tabrizian P, Schwartz ME, Roayaie S (2014) Actual 10-year survival following hepatectomy for hepatocellular carcinoma. HPB (Oxford) 16(9):830–835"
+  },
+  {
+   "id": 84,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/j.jmp.2008.04.002",
+   "text": "Chudziak J., Tabor J.: Generalized Pexider equation on a restricted domain. J. Math. Psych. 52, 389–392 (2008)"
+  },
+  {
+   "id": 85,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "No service knows it, but that proves nothing for this kind of work.",
+   "text": "Awasthy, R., Vijayalakshmi, C., & Gupta, R. K. (2013). Corporate transformation or cosmetic makeover? Case of a public sector bank in India. Indian Journal of Industrial Relations, 67-81."
+  },
+  {
+   "id": 87,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "No service knows it, and Crossref has too few articles of Foreign Languages Education around 2009, so this is no proof.",
+   "text": "Liu, S.Z. (2009) A Corpus-Based Study of the Structural Potential of Affect in English. Foreign Language Education, 2, 22-25."
+  },
+  {
+   "id": 93,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "This looks like a book. Many books are in no open index.",
+   "text": "Shang, C.S. (2010) Looking into Social Problems in Contemporary China. Wuhan University Press, Wuhan."
+  },
+  {
+   "id": 97,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "This looks like a chapter in a book. Many are in no open index.",
+   "text": "Savickas, M. L. (2002). Career construction: A developmental theory of vocational behavior. In D. Brown & Associates (Eds.), Career choice and development (4th ed., pp. 149–205). San Francisco, CA: Jossey-Bass."
+  },
+  {
+   "id": 106,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1007/978-3-319-14753-6_16",
+   "text": "Molnár K, Eszterbauer E. 2015. Specificity of infection sites in vertebrate hosts, in Myxozoan evolution, ecology and development. Okamura B, Gruhl A, Bartholomew JL, Editors. Springer: London. p. 295–313."
+  },
+  {
+   "id": 108,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "This is a web page. Open the link yourself.",
+   "text": "Linacre, J.M. (2017). Facets computer program for many-facet Rasch measurement, version 3.80.0. Beaverton, Oregon: Winsteps.com. Retrieved from http://www.winsteps.com/facets.htm."
+  },
+  {
+   "id": 109,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.2139/ssrn.2638089",
+   "text": "Boyce, J.K., K. Zwickl, M. Ash. 2014. Three Measures of Environmental Inequality. Institute for New Economic Thinking Working Group on the Political Economy of Distribution Working Paper No. 4."
+  },
+  {
+   "id": 112,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.3390/ijgi7050192",
+   "text": "Burian, J., Popelka, S., and Beitlova, M. (2018). Evaluation of the Cartographical Quality of Urban Plans by Eye-Tracking. ISPRS Int. J. Geo-Inf., 7."
+  },
+  {
+   "id": 114,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1371/journal.ppat.1006079",
+   "text": "Fedosyuk, S., Bezerra, G.A., Radakovics, K., Smith, T.K., Sammito, M., Bobik, N., Round, A., Ten Eyck, L.F., Djinović-Carugo, K., and Usón, I. (2016). Vaccinia Virus Immunomodulator A46: A Lipid and Protein-Binding Scaffold for Sequestering Host TIR-Domain Proteins. PLoS Pathog., 12."
+  },
+  {
+   "id": 116,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "This is a web page. Open the link yourself.",
+   "text": "Zonal map India. Available: http://www.mapsofindia.com/maps/india/zonal-map.html Accessed 18th October 2013."
+  },
+  {
+   "id": 120,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/j.rcc.2006.09.006",
+   "text": "DeMichele SJ, Wood SM, Wennberg AK. A nutritional strategy to improve oxygenation and decrease morbidity in patients who have acute respiratory distress syndrome. Respir Care Clin N Am. 2006;12(4):547–66."
+  },
+  {
+   "id": 121,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "This is a web page. Open the link yourself.",
+   "text": "(2020, June 19). Diabetes. Available online: https://www.who.int/news-room/fact-sheets/detail/diabetes."
+  },
+  {
+   "id": 122,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "This looks like a law, a court decision or a patent. Scholarly services do not list them.",
+   "text": "USEPA. 2011. The Benefits and Costs of the Clean Air Act 1990 to 2020: EPA Report to Congress. Office of Air and Radiation, Office of Policy, Washington, DC. March. Available at <http://www.epa.gov/oar/sect812/feb11/fullreport.pdf>."
+  },
+  {
+   "id": 123,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1207/s15327663jcp1603_2",
+   "text": "Strack, F., & Deutsch, R. (2006). Reflective and impulsive determinants of consumer behavior. Journal of Consumer Psychology, 16(3), 205-216."
+  },
+  {
+   "id": 124,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "No service knows it, but works in this language are only partly covered.",
+   "text": "PONTES Júnior, J.; TÁLAMO, M. F. M. Alfabetização digital: proposição de parâmetros metodológicos em competência informacional. Informação & Sociedade: Estudos, João Pessoa, v. 19, n. 2, p. 81-98, maio/ago. 2009. Disponível em: http://www.brapci.ufpr.br/documento.php?dd0=0000007564&dd1=035e1. Acesso em: 13 ago. 2019."
+  },
+  {
+   "id": 126,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.2737/psw-gtr-106",
+   "text": "Kie JG. Performance in wild ungulates: measuring population density and condition of individuals. General Technical Report PSW-106. Pacific Southwest Forest and Range Experiment Station, USDA Forest Service, Berkeley, California, USA. 1988."
+  },
+  {
+   "id": 127,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "The title could not be read with certainty.",
+   "text": "Geuze E., Westenberg H. G., Heinecke A. et al. Thinner prefrontal cortex in veterans with posttraumatic stress disorder // Neuroimage.-2008.- Vol.41, № 3.- P. 675-681."
+  },
+  {
+   "id": 134,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1287/mnsc.47.5.716.10483",
+   "text": "Langer, T., & Weber, M. (2001). Prospect theory, mental accounting, and differences in aggregated and segregated evaluation of lottery portfolios. Management Science, 47(5), 716-733."
+  },
+  {
+   "id": 136,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/j.jcis.2007.07.078",
+   "text": "P. Stathi, K. Litina, D. Gournis, T. S. Giannopoulos and Y. Deligiannakis, “Physicochemical Study of Novel Organoclay as Heavy Metal Ion Adsorbents for Environmental Remediation,” Journal of Colloid and Interface Science, Vol. 316, No. 2, 2007, pp. 298-309."
+  },
+  {
+   "id": 138,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/0031-9422(94)00927-l",
+   "text": "Klein JD, Hanzon J, Irwin PL, Ben Shalom N, Lurie S. Pectin esterase activity and pectin methyl esterification in heated Golden Delicious apples. Phytochemistry. 1995;39:491–4."
+  },
+  {
+   "id": 140,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.2307/1542264",
+   "text": "Wilmot DB, Vetter RD (1992) Oxygen- and nitrogen-dependent sulfur metabolism in the thiotrophic clam Solemya reidi. Woods Hole, MA, ETATS-UNIS: Marine Biological Laboratory."
+  },
+  {
+   "id": 144,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1007/s11771-011-0834-z",
+   "text": "Impact of cold indoor thermal environmental conditions on humanthermal response. Liu Hong, TAN QingLI. Journal of Central South University of Technology English Edition, (2011)"
+  },
+  {
+   "id": 150,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1109/ieeestd.2012.6232415",
+   "text": "(2012). IEEE Guide for Automatic Reclosing of Circuit Breakers for AC Distribution and Transmission Lines, IEEE. IEEE Standard C37.104-2012."
+  },
+  {
+   "id": 152,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "This is a web page. Open the link yourself.",
+   "text": "IBGE (2017, April 26). Instituto Brasileiro de Geografia e Estátistica, Available online: www.ibge.gov.br."
+  },
+  {
+   "id": 156,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "No service knows it, but works in this language are only partly covered.",
+   "text": "Halafyan, A. A. 2007. STATISTICA 6. Statisticheskij analiz dannyh – STATISTICA 6. Statistical data analysis. 3-e izd. uchebnik – 3rd ed. textbook. Moskva : OOO “Binom-Press”, 512 (in Russian)."
+  },
+  {
+   "id": 158,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "No service knows it, but that proves nothing for this kind of work.",
+   "text": "S.Mordon and C.Frochot , Porphyrin Science by Women: In 3 Volumes , 2019 , vol. 3 , p. 28"
+  },
+  {
+   "id": 161,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "No service knows it, but that proves nothing for this kind of work.",
+   "text": "Zhu, X., Minnett, P.J., Beggs, H., and Berkelmans, R. (2018). Thermal features and diurnal warming at the Great Barrier Reef derived from satellite data. Remote Sens. Environ., in review."
+  },
+  {
+   "id": 162,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1177/0278364912459665",
+   "text": "Woodman, R., Winfield, A. F., Harper, C., Fraser, M. (2012). Building safer robots: Safety driven control. The International Journal of Robotics Research, 31(13), pp. 1603-1626."
+  },
+  {
+   "id": 163,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://openlibrary.org/works/OL13472522W",
+   "text": "Manin, Yu.: Quantum Groups and Noncommutative Geometry. Centre De Recherches Mathematiques (1988)"
+  },
+  {
+   "id": 166,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1103/physrevd.58.114008",
+   "text": "A.V. Radyushkin, Phys. Rev. D 58, 114008 (1998)"
+  },
+  {
+   "id": 169,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/j.enbuild.2013.12.040",
+   "text": "Application research of ECOTECT in residential estate planning[J] . Li Yang, Bao-Jie He, Miao Ye. Energy & Buildings, (2014)"
+  },
+  {
+   "id": 171,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "No service knows it, but works in this language are only partly covered.",
+   "text": "SNET (2005). Balance Hídrico Integrado y Dinámico en El Salvador, Servicio Nacional de Estudios Territoriales."
+  },
+  {
+   "id": 172,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "This looks like a book. Many books are in no open index.",
+   "text": "Isumi, T., and Jeewan, M.H.C. (2018). Specialist Medical Advice for DIABETES, S. Godage & Brothers (Pvt) Ltd.. [3rd ed.]."
+  },
+  {
+   "id": 173,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1097/01.ccm.0000509610.75807.2c",
+   "text": "Blaha K, Diaz F, Quilodrán J, Medina T, Nuñez MJ, Cruces P. Safety and efficacy of a preventive strategy for fluid overload in children with sepsis and pARDS. Crit Care Med. 2016;44(12):309."
+  },
+  {
+   "id": 177,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1063/1.2362595",
+   "text": "Dey P, Nath TK (2006) Tunable room temperature low-field spin polarized tunneling magnetoresistance of La0.7Sr0.3MnO3 nanoparticles. Appl Phys Lett 89:163102"
+  },
+  {
+   "id": 178,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "The title could not be read with certainty.",
+   "text": "HEI (Health Effects Institute) . 2018. State of Global Air 2018. Special Report. Boston, MA: HEI."
+  },
+  {
+   "id": 179,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "No service knows it, but that proves nothing for this kind of work.",
+   "text": "Clarke KR, Gorley RN, Somerfield PJ, Warwick RM. 2014. Change in marine communities. An approach to statistical analysis and interpretation. PRIMER-E Ltd.: Plymouth."
+  },
+  {
+   "id": 184,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "No service knows it, but works in this language are only partly covered.",
+   "text": "Geiger, R. (1961). Manual de Microclimatologia: O Clima da Camada de Ar Junto Ao Solo, Fundação Calouste Gulbenkian. [2nd ed.]."
+  },
+  {
+   "id": 186,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "No service knows it, but that proves nothing for this kind of work.",
+   "text": "Staveteig S, Maliick L, Winter R. Uptake and discontinuation of long acting reversible contraceptives in low-income countries. USAID, ICF Int. 2015; September:1–59."
+  },
+  {
+   "id": 187,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "The title could not be read with certainty.",
+   "text": "Taylor, H.F.W. (1997). Cement Chemistry, Thomas Telford."
+  },
+  {
+   "id": 189,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://europepmc.org/article/PAT/US5654309",
+   "text": "Furuya, S., Ohtaki, T.: Pyridopyrimidine derivatives, their production and use, Eur. Pat. Appl. EP. 608565 (1994)"
+  },
+  {
+   "id": 190,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1002/cne.903180302",
+   "text": "Mercugliano M, Soghomonian JJ, Qin Y, Nguyen HQ, Feldblum S, Erlander MG, Tobin AJ, Chesselet MF (1992) Comparative distribution of messenger RNAs encoding glutamic acid decarboxylases (Mr 65,000 and Mr 67,000) in the basal ganglia of the rat. J Comp Neurol 318:245–254. doi: 10.1002/cne.903180302"
+  },
+  {
+   "id": 191,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.3390/math6040046",
+   "text": "Ali, M., Smarandache, F., and Khan, M. (2018). Study on the Development of Neutrosophic Triplet Ring and Neutrosophic Triplet Field. Mathematics, 6."
+  },
+  {
+   "id": 192,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "This looks like a book. Many books are in no open index.",
+   "text": "Kosiński, W. (2008). Evolutionary computation applied to urban traffic optimization. Advances in Evolutionary Algorithms, I-Tech Education and Publishing."
+  },
+  {
+   "id": 196,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "This looks like a law, a court decision or a patent. Scholarly services do not list them.",
+   "text": "Hernandez Barajas, J., Wandrey, C., and Hunkeler, D.J. (2003). Polymer flocculants with improved dewatering characteristics. (6,667,374 B1), U.S. Patent."
+  },
+  {
+   "id": 198,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1002/cncr.24291",
+   "text": "Ishizawa T, Fukushima N, Shibahara J, Masuda K, Tamura S, Aoki T, Hasegawa K, Beck Y, Fukayama M, Kokudo N (2009) Real-time identification of liver cancers by using indocyanine green fluorescent imaging. Cancer 115(11):2491–2504"
+  },
+  {
+   "id": 200,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1111/juaf.12034",
+   "text": "Purcell, Mark. 2014. Possible worlds: Henri Lefebvre and the right to the city. Journal of Urban Affairs 36 (1): 141–154."
+  },
+  {
+   "id": 218,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1081/copd-120030163",
+   "text": "Global Initiative for Chronic Obstructive Lung Disease. Global strategy for the diagnosis, management, and prevention of chronic obstructive pulmonary disease (updated 2015). 2014. Available at: http://www.goldcopd.org."
+  },
+  {
+   "id": 220,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://openlibrary.org/works/OL4479604W",
+   "text": "Markowitz, H. (1959). Portfolio Selection: Efficient Diversification of Investments, Wiley."
+  },
+  {
+   "id": 223,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "The title could not be read with certainty.",
+   "text": "COOK, T. Documentation Strategy. Archivaria., [s.l.], v. 34, p. 181-191,1992. Disponível em: https://archivaria.ca/index.php/archivaria/article/view/11849. Acesso em: 4 ago 2020."
+  },
+  {
+   "id": 226,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/j.ddtec.2004.11.007",
+   "text": "Lipinski, C.A. (2004) Lead- and Drug-like Compounds: The Rule-of-Five Revolution. Drug Discovery Today: Technologies, 1, 337-341."
+  },
+  {
+   "id": 227,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1007/978-1-4612-1694-0_15",
+   "text": "Akaike H (1973) Information Theory and an Extension of the Maximum Likelihood Principle. In: CSAKI BNPaF, editor. Second International Symposium on Information Theory. Budapest Akademiai Kiado. pp. 267–281."
+  },
+  {
+   "id": 228,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://openlibrary.org/works/OL4645739W",
+   "text": "Keddy, P.A. (2000). Wetland Ecology: Principles and Conservation, Cambridge University Press."
+  },
+  {
+   "id": 230,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "No service knows it, and Crossref has too few articles of Functional Differential Equations around 2010, so this is no proof.",
+   "text": "Tunc, C. (2010) On Asymptotic Stability of Solutions of Fifth-Order Nonlinear Differential Equations with Delay. Functional Differential Equations, 17, 355-370."
+  },
+  {
+   "id": 231,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1177/1460458218824756",
+   "text": "Guo, S.H. (2019). Assessing quality of glycemic control: Hypo-and hyperglycemia, and glycemic variability using mobile self-monitoring of blood glucose system. Health Inform. J."
+  },
+  {
+   "id": 234,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.26481/umamet.2010066",
+   "text": "Dietrich, F., & Spiekermann, K. (2010). Epistemic democracy with defensible premises. Preprint. Available at http://www.franzdietrich.net/Papers/DietrichSpiekermann-EpistemicDemocracy ."
+  },
+  {
+   "id": 239,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1097/00000542-199502000-00044",
+   "text": "Theroux MC, Kettrick RG, Khine HH. Laryngeal mask airway and fiberoptic endoscopy in an infant with Schwartz-Jampel syndrome. Anesthesiology. 1995;82:605."
+  },
+  {
+   "id": 243,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "This looks like a thesis. Most are only in the library of the university.",
+   "text": "Pillarisetti A . 2016. Inspecting What You Expect: Applying Modern Tools and Techniques to Evaluate the Effectiveness of Household Energy Interventions. Ph.D. Dissertation, University of California, Berkeley."
+  },
+  {
+   "id": 244,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1055/s-2001-16036",
+   "text": "Thakur, A.J., Saikia, P., Prajapati, D., Sandhu, J.S.: Studies on 6-[(dimethylamino) methylene]aminouracils: a facile one-pot synthesis of pyrimido[4,5-d]pyrimidines and pyrido[2,3-d]pyrimidines, Synlett, 1299 (2001)"
+  },
+  {
+   "id": 248,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.3390/ma9030185",
+   "text": "Park, H., Jeong, Y., Jeong, J.-H., and Oh, J.E. (2016). Strength Development and Hydration Behavior of Self-Activation of Commercial Ground Granulated Blast-Furnace Slag Mixed with Purified Water. Materials, 9."
+  },
+  {
+   "id": 255,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "This looks like a report. Many are in no open index.",
+   "text": "Crawford, N.H., and Linsley, R.K. (1966). Digital Simulation in Hydrology’Stanford Watershed Model 4. Stanford University Technical Report, Stanford University."
+  },
+  {
+   "id": 261,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1007/978-94-007-6172-8_139-1",
+   "text": "World Wide Fund for Nature (WWF), and Asian Wetland Burea (AWB) (1993). Directory of Indian Wetlands, Asian Wetland Burea."
+  },
+  {
+   "id": 265,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://openlibrary.org/works/OL20605303W",
+   "text": "Sambrook J, Russell DW (2001) Molecular Cloning: A Laboratory Manual. Cold Spring Harbor Laboratory, New York, USA."
+  },
+  {
+   "id": 267,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1515/dema-2013-0231",
+   "text": "Sobek B.: Pexider equation on a restricted domain. Demonstratio Math. 43, 81–88 (2010)"
+  },
+  {
+   "id": 268,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1021/jm9602928",
+   "text": "Bemis, G.W. and Murcko, M.M. (1996) The Properties of Known Drugs. 1. Molecular Frameworks. Journal of Medicinal Chemistry, 39, 2887-2893."
+  },
+  {
+   "id": 274,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1007/bf03018590",
+   "text": "Kihara S, Yaguchi Y, Taguchi N, Brimacombe JR, Watanabe S. The StyletScope is a better intubation tool than a conventional stylet during simulated cervical spine immobilization. Can J Anaesth. 2005;52:105–10."
+  },
+  {
+   "id": 278,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.3390/atmos11060571",
+   "text": "Heinemann, G. (2020). Assessment of regional climate model simulations of the katabatic boundary layer structure over Greenland. Atmosphere, 11."
+  },
+  {
+   "id": 284,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1890/08-0462.1",
+   "text": "Riginos C (2009) Grass competition suppresses savanna tree growth across multiple demographic stages. Ecology 90:335–340. doi: 10.1890/08-0462.1"
+  },
+  {
+   "id": 285,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "This is a web page. Open the link yourself.",
+   "text": "Wang F, Cheng Z. Gender differences in public environmental behaviors and their changes based on data taken during 2006 and 2009 in Xi'an, China. Available from: URL: https://editorialexpress.com/cgi-bin/conference/download.cgi?db_name=IAFFE2011&paper_id=17."
+  },
+  {
+   "id": 286,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1109/fie.2007.4417943",
+   "text": "Onyancha, R., and Kinsey, B. (2007, January 10–13). The effect of engineering major on spatial ability improvements over the course of undergraduate studies. Proceedings of the 2007 37th Annual Frontiers in Education Conference—Global Engineering: Knowledge Without Borders, Opportunities Without Passports, Milwaukee, WI, USA."
+  },
+  {
+   "id": 287,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "No service knows it, and Crossref has too few articles of Canadian Journal of Urban Research around 2005, so this is no proof.",
+   "text": "Buckland, J., & Martin, T. (2005). Two-tier banking: The rise of fringe banks in Winnipeg’s inner city. Canadian Journal of Urban Research, 14, 158-181."
+  },
+  {
+   "id": 288,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1111/anti.12312",
+   "text": "Shaw, Joe, and Mark Graham. 2017. An informational right to the city? Code, content, control, and the urbanization of information. Antipode. https://onlinelibrary.wiley.com/doi/full/10.1111/anti.12312. Accessed 26 July 2018."
+  },
+  {
+   "id": 289,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "The title could not be read with certainty.",
+   "text": "Rieznykova, N. L., Yu. P. Polupan, O. V. Denysiuk, Yu. V. Vdovychenko, A. V. Pysarenko, and N. M. Fursa. 2018. Tryvalist vykorystannia ta vidtvoriuvaln azdatnist tvaryn siroi ta biloholovoi ukrainskykh porid – Longevity and reproductive capacity of cows of Ukrainian gray and White-Headed Ukrainian breeds. Rozvedennia I henetyka tvaryn – Animal breeding and genetics. Kyyiv, 56: 162–173 (in Ukrainian)."
+  },
+  {
+   "id": 291,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://openlibrary.org/works/OL11339515W",
+   "text": "Eklund, D., and Lindström, T. (1991). Paper Chemistry: An Introduction, DT paper science publications."
+  },
+  {
+   "id": 293,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "No service knows it, but works in this language are only partly covered.",
+   "text": "Miličić P.M.: Sur la G-orthogonalité dans les espaces normés. Mat. Vesnik 39, 325–334 (1987)"
+  },
+  {
+   "id": 302,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1111/j.1540-6520.2007.00196.x",
+   "text": "Dimov, D. (2007). Beyond the single-person, single-insight attribution in understanding entrepreneurial opportunities. Entrepreneurship Theory and Practice, 31(5), 713–731."
+  },
+  {
+   "id": 303,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1007/s13300-019-0572-z",
+   "text": "Taylor, P.J., Thompson, C.H., Luscombe-Marsh, N.D., Wycherley, T.P., Wittert, G., and Brinkworth, G.D. (2019). Efficacy of Real-Time Continuous Glucose Monitoring to Improve Effects of a Prescriptive Lifestyle Intervention in Type 2 Diabetes: A Pilot Study. Diabetes Ther., 1–14."
+  },
+  {
+   "id": 304,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "The entry has no title that could be compared, and no record fits its journal, volume and page.",
+   "text": "H. Avakian, A.V. Efremov, P. Schweitzer, F. Yuan, Phys. Rev. D 78, 114024 (2008)"
+  },
+  {
+   "id": 306,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1201/b17278",
+   "text": "Tsuge, H. (2014). Micro-and Nanobubbles: Fundamentals and Applications, CRC Press."
+  },
+  {
+   "id": 307,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://europepmc.org/article/MED/21956464",
+   "text": "Solopan S, Belous A, Yelenich A, Bubnovskaya L, Kovelskaya A, Podoltsev A, Kondratenko I, Osinsky S (2011) Nanohyperthermia of malignant tumors. I. Lanthanum-strontium manganite magnetic fluid as potential inducer of tumor hyperthermia. Exp Oncol 33:131–135"
+  },
+  {
+   "id": 309,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1007/978-1-349-24489-8",
+   "text": "Smith, Grahame, Charles Dickens A Literary Life (London: Macmillan Press, 1996), https://doi.org/10.1007/978-1-349-24489-8"
+  },
+  {
+   "id": 310,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1117/12.969927",
+   "text": "Krishnakumar, K. (1989, January 7–8). Micro-genetic algorithms for stationary and non-stationary function optimization. Proceedings of the Intelligent Control and Adaptive Systems, Philadelphia, Pennsylvania."
+  },
+  {
+   "id": 314,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1111/j.1365-2745.2012.02014.x",
+   "text": "Garcia-Palacios P, Maestre FT, Bardgett RD, de Kroon H (2012) Plant responses to soil heterogeneity and global environmental change. J Ecol 100:1303–1314. doi: 10.1111/j.1365-2745.2012.02014.x"
+  },
+  {
+   "id": 320,
+   "label": "real",
+   "kind": "as printed",
+   "verdict": "could not check",
+   "why": "This looks like a report. Many are in no open index.",
+   "text": "Loring, B. , Karimabadi, H. & Rortershteyn, V. 2014 A screen space GPGPU surface LIC algorithm for distributed memory data parallel sort last rendering infrastructures. Tech. Rep. LBNL-181325. Lawrence Berkeley National Laboratory."
+  },
+  {
+   "id": 321,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1103/physrevd.71.023522",
+   "text": "F. Finelli, G. Marozzi, G. Vacca, and G. Venturi, “Adiabatic regulariztaion of the graviton stress-energy tensor in de Sitter space-time,” Physical Review D, vol. 71, no. 2, 2005, doi: 10.1103/physrevd.71.023522."
+  },
+  {
+   "id": 324,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1109/ecodim.1999.747592",
+   "text": "Van Nes, N., et al. “A practical approach to the ecological lifetime optimization of electronic produts.” Proceedings First International Symposium on Environmentally Conscious Design and Inverse Manufacturing, 1999, pp. 108-111."
+  },
+  {
+   "id": 327,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1590/s0100-83582002000200006",
+   "text": "A. A. P. M. Azania, C. A. M. Azania, M. C. M. D. Pavani, and R. A. Pitelli, “Interferência da palha de cana-de-açúcar (Saccharum spp.) na emergência de espécies de plantas daninhas da família convolvulaceae,” Planta Daninha, vol. 20, no. 2, pp. 207-212, 2002, doi: 10.1590/s0100-83582002000200006."
+  },
+  {
+   "id": 330,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/j.compmedimag.2008.05.006",
+   "text": "Mittmann, A., Comunello, E. and von Wangenheim, A. (2008) ‘Diffusion tensor fiber tracikng on graphics processing units’, Computerized Medical Imaging and Graphics, 32(7), pp. 521-530."
+  },
+  {
+   "id": 333,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1109/aero.1997.577637",
+   "text": "Stair, A.T., and J.D. Mill. “The Midcourse Space Experient (MSX).” 1997 IEEE Aerospace Conference, 1997, pp. 233-245 vol.2."
+  },
+  {
+   "id": 336,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.22207/jpam.10.3.25",
+   "text": "S. Dabiri, M. Shams-Ghahfarokhi, and M. Razzaghi-Abyaneh, “SAP(1-3) Gene Expression in High Proteinsae Producer Candida Species Strains Isolated from Iranian Patients with Different Candidosis,” Journal of Pure and Applied Microbiology, vol. 10, no. 3, pp. 1891-1896, 2016, doi: 10.22207/jpam.10.3.25."
+  },
+  {
+   "id": 339,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/j.jbiomech.2009.07.012",
+   "text": "Guérin, G., et al. “Cells, growth factors and bioactive surface properties in a mechanobiological model of implant healing.” Journal of Biomechanics, vol. 42, no. 15, 2009, pp. 2555-2564."
+  },
+  {
+   "id": 342,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1007/bf02931233",
+   "text": "N. Yoshioka, Y. Dohi, and K. Yonemasu, “Development of a simple and rapid elisa of urnary cotinine for epidemiological application,” Environmental Health and Preventive Medicine, vol. 3, no. 1, pp. 12-16, 1998, doi: 10.1007/bf02931233."
+  },
+  {
+   "id": 345,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1007/s10957-012-0130-6",
+   "text": "Cerf, M. (2014) ‘Multiple Space Debris Collecting Mission—Debris Selection and Trajectory Optimization’, Journal of Optimization Theory and Applications, 156(3), pp. 761-796."
+  },
+  {
+   "id": 348,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/j.compositesb.2017.09.045",
+   "text": "Yu, Y., Shen, H.S. and Hui, D. (2018) ‘Postbuckling of sandwich plates with graphene-reinforced composite face sheets in thermal environments’, Composites Part B: Engineering, 135, pp. 72-83."
+  },
+  {
+   "id": 351,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.3390/en14020407",
+   "text": "Glinka, A., Kubicki, J. and Ziółek, M. (2021) ‘Complexity of Electron Injection Dynamics and Light Soaking Effects in Efficient Dyes for Modern DSSC’, Energies, 14(2), pp. 400."
+  },
+  {
+   "id": 354,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1172/jci30535",
+   "text": "Manolagas, Stavros C., et al. “Response to Windahl et al.” Journal of Clinical Investigation, vol. 116, no. 11, 2006, pp. 2834-2837."
+  },
+  {
+   "id": 357,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1103/physrevd.85.124032",
+   "text": "Cao, Zhoujian, and David Hilditch. “Numerical stability of the Z4c formulation of general relativity.” Physical Review D, vol. 85, no. 12, 2013."
+  },
+  {
+   "id": 360,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.2118/24771-ms",
+   "text": "P. M. Halleck, D. C. Atwood, and A. D. Black, “X-Ray CT Observations of Flow Distribution in a Shaped-Charge Perforation,” in SPE Annual Technical Conference and Exhibition, 1993, doi: 10.2118/24771-ms."
+  },
+  {
+   "id": 363,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/j.ijpharm.2012.11.043",
+   "text": "D. Mohammed, J. M. Crowther, P. J. Matts, J. Hadgraft, and M. E. Lane, “Influence of niacinamide containing formulations on the molecular and biophysical properties of the stratum corneum,” International Journal of Pharmaceutics, vol. 441, no. 1-2, pp. 192-201, 2014, doi: 10.1016/j.ijpharm.2012.11.043."
+  },
+  {
+   "id": 366,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1108/mf-06-2020-0302",
+   "text": "E. Sanchez and J. Oh, “The unexpected and stickiness behavior of institutional invetors in index funds,” Managerial Finance, vol. 47, no. 1, pp. 4-35, 2021, doi: 10.1108/mf-06-2020-0302."
+  },
+  {
+   "id": 369,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/j.outlook.2007.07.008",
+   "text": "Holzemer, W.L. and Marefat, S. (2007) ‘Guest Editorial: Poverty, development, and PEPFAR: A US startegy for combating the global HIV/AIDS epidemic’, Nursing Outlook, 55(5), pp. 215-217."
+  },
+  {
+   "id": 372,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1513/annalsats.201509-609oc",
+   "text": "Hanson, Corrine, et al. “The Relationship between Dietary Fiber Intake and Lung Function in the National Health and Nutrition Examination Surveys.” Annals of the American Thoracic Society, vol. 13, no. 5, 2016, pp. 643-650."
+  },
+  {
+   "id": 375,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1111/j.1540-8159.1990.tb02008.x",
+   "text": "MALIK, MAREK, and A. JOHN CAMM. “Termination of Macro‐Reentrant Tachycardia by a Single Exrtastimulus Delivered During the ‘Effective’ Refractory Period: A Computer Modeled ‘Case Report’.” Pacing and Clinical Electrophysiology, vol. 13, no. 1, 1990, pp. 103-109."
+  },
+  {
+   "id": 378,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1021/acs.organomet.6b00905",
+   "text": "M. Al-Ghamdi, S. V. C. Vummaleti, L. Falivene, F. A. Pasha, D. J. Beetstra, and L. Cavallo, “Structure–Activity Relationship To Screen Ni–Bisphosphine Complexes for the Oxidative Coupling of CO2 and Ethylene,” Organometallics, vol. 36, no. 6, pp. 1107-1112, 2018, doi: 10.1021/acs.organomet.6b00905."
+  },
+  {
+   "id": 381,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1063/1.3021372",
+   "text": "S. Isogami et al., “In situ heat treatment of ultrathin MgO layer for giant magentoresistance ratio with low resistance area product in CoFeB/MgO/CoFeB magnetic tunnel junctions,” Applied Physics Letters, vol. 93, no. 19, 2008, doi: 10.1063/1.3021372."
+  },
+  {
+   "id": 384,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1109/aero.2005.1559631",
+   "text": "J. Richardson, J. Schumann, B. Fischer, and E. Denney, “Rapid Exploration of the Design Space During Automatic Generation of Kalman Filter Code,” in 2005 IEEE Aerospace Conference, pp. 1-8, 2006, doi: 10.1109/aero.2005.1559631."
+  },
+  {
+   "id": 387,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1109/dnsr.2004.1344732",
+   "text": "Mohammed, S., et al. “Developing multitier lightweight techniques for protecting medical images within ubiquitous environments.” Proceedings. Second Annual Conference on Communication Networks and Services Research, 2004., 2004, pp. 225-237."
+  },
+  {
+   "id": 390,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/j.ecolecon.2009.10.003",
+   "text": "Gallaway, Terrel, et al. “The economics of global light polution.” Ecological Economics, vol. 69, no. 3, 2010, pp. 658-665."
+  },
+  {
+   "id": 393,
+   "label": "real",
+   "kind": "real with a slip",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1097/01.yco.0000179499.23311.f3",
+   "text": "R. S. Murthy and R. Lakshminarayana, “Is it possible to carry out high-quality epidemiological research in psychiatry with limtied resources?,” Current Opinion in Psychiatry, vol. 18, no. 5, pp. 565-571, 2005, doi: 10.1097/01.yco.0000179499.23311.f3."
+  },
+  {
+   "id": 394,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1080/14719037.2013.867066",
+   "text": "Bernier, L., Hafsi, T. and Deschamps, C. (2015) ‘Environmental Determinants of Public Sector Innovation: A study of innovation awards in Canada’, Public Management Review, 17(6), pp. 834-856."
+  },
+  {
+   "id": 397,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1021/bi961037s",
+   "text": "Yeh, Joanne I., et al. “Structure of the Native Cysteine-Sulfenic Acid Redox Center of Enterococcal NADH Peroxidase Refined at 2.8 Å Resolution,.” Biochemistry, vol. 35, no. 31, 1996, pp. 9951-9957."
+  },
+  {
+   "id": 400,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1364/iodc.1994.dmtsg.23",
+   "text": "Chipman, Russell A.. 1994. “Polarization Issues in Optical Design.” International Optical Design Conference: DMTSG.23."
+  },
+  {
+   "id": 403,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1007/bf02975160",
+   "text": "Ryu, Jae-Ha, and Yeon Su Jeong. 2001. “A new guaiane type sesquiterpene fromTorilis japonica.” Archives of Pharmacal Research 24 (6): 532-535."
+  },
+  {
+   "id": 406,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.3182/20070822-3-za-2920.00171",
+   "text": "Coetzee, L.C., and I.K. Craig. 2007. “ROBUST MPC OF A RUN-OF-MINE ORE MILLING CIRCUIT.” IFAC Proceedings Volumes 40 (12): 1028-1033."
+  },
+  {
+   "id": 409,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1007/s10552-014-0395-1",
+   "text": "Schinkel, Jill K., Shelia Hoar Zahm, Ismail Jatoi, Katherine A. McGlynn, Christopher Gallagher, Catherine Schairer, Craig D. Shriver, and Kangmin Zhu. 2014. “Racial/ethnic differences in breast cancer survival by inflammatory status and hormonal receptor status: an analysis of the Surveillance, Epidemiology, and End Results data.” Cancer Causes & Control 25 (8): 959-968."
+  },
+  {
+   "id": 412,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1097/00002060-199707000-00009",
+   "text": "Sosner J, Fast A, Begeman P, Sheu R, Kahan B. FORCES, MOMENTS, AND ACCELERATIONS ACTING ON AN UNRESTRAINED DUMMY DURING SIMULATIONS OF THREE WHEELCHAIR ACCIDENTS1. American Journal of Physical Medicine & Rehabilitation. 1997;76(4):304-310."
+  },
+  {
+   "id": 415,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1109/hase.2005.26",
+   "text": "Flammini, F., N. Mazzocca, M. Iacono, and S. Marrone. 2005. “Using repairable fault trees for the evaluation of design choices for critical repairable systems.” Ninth IEEE International Symposium on High-Assurance Systems Engineering (HASE'05): 163-172."
+  },
+  {
+   "id": 418,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/s0022-3115(03)00183-1",
+   "text": "Berthou, V., C. Degueldre, and J. Magill. 2003. “Transmutation characteristics in thermal and fast neutron spectra: application to americium.” Journal of Nuclear Materials 320 (1-2): 156-162."
+  },
+  {
+   "id": 421,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.4271/942240",
+   "text": "Seo HC, An JH, Kim H, Kim JB. Interior Noise Reduction of a Mini-Bus Using Panel Contribution Analysis. SAE Technical Paper Series. 1994;1."
+  },
+  {
+   "id": 424,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/j.jmmm.2011.11.050",
+   "text": "Kanoun, Mohammed Benali, Ali H. Reshak, Nawel Kanoun-Bouayed, and Souraya Goumri-Said. 2012. “Evidence of Coulomb correction and spin–orbit coupling in rare-earth dioxides CeO2, PrO2 and TbO2: An ab initio study.” Journal of Magnetism and Magnetic Materials 324 (7): 1397-1405."
+  },
+  {
+   "id": 427,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.2514/6.2003-2879",
+   "text": "Brand, J., Sampath, S., Shum, F., Bayt, R., & Cohen, J. (2003). Potential Use of Hydrogen In Air Propulsion. In AIAA International Air and Space Symposium and Exposition: The Next 100 Years. https://doi.org/10.2514/6.2003-2879"
+  },
+  {
+   "id": 430,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/j.febslet.2010.04.071",
+   "text": "Paulusma, C. C., & Oude Elferink, R. P. J. (2010). P4 ATPases – The physiological relevance of lipid flipping transporters. FEBS Letters, 584(13), 2708-2716. https://doi.org/10.1016/j.febslet.2010.04.071"
+  },
+  {
+   "id": 433,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1063/1.3657819",
+   "text": "Laadhari, F.. “An apparent symmetry property of the mean velocity gradient in turbulent Poiseuille flows and its implications.” Physics of Fluids, vol. 23, no. 10, 2011."
+  },
+  {
+   "id": 436,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1049/iet-cta:20060203",
+   "text": "Lee SM, Won SC. Robust constrained predictive control using a sector bounded nonlinear model. IET Control Theory & Applications. 2007;1(4):999-1007."
+  },
+  {
+   "id": 439,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1002/(sici)1099-0801(199809/10)12:5<255::aid-bmc743>3.0.co;2-e",
+   "text": "Williamson, Brian L., Andy J. Tomlinson, Kyle M. Hurth, Manuel Posada de la Paz, Gerald J. Gleich, and Stephen Naylor. 1998. “Rapid HPLC screening method for contaminants found in implicatedL-tryptophan associated with eosinophilia myalgia syndrome and adulterated rapeseed oil associated with toxic oil syndrome.” Biomedical Chromatography 12 (5): 255-261."
+  },
+  {
+   "id": 442,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/j.jnca.2014.01.015",
+   "text": "Lu X, Yu Z, Guo B, Zhou X. Predicting the content dissemination trends by repost behavior modeling in mobile social networks. Journal of Network and Computer Applications. 2014;42:197-207."
+  },
+  {
+   "id": 445,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1080/15551020802639913",
+   "text": "Sands, Susan. 2008. “The Concept of Multiple Self States: Clinical Advantages.” International Journal of Psychoanalytic Self Psychology 4 (1): 122-124."
+  },
+  {
+   "id": 448,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1111/imj.14629",
+   "text": "Wilson, Brooke E., Kelly Mok, Belinda E. Kiely, Rebecca Nguyen, and Eugene Moylan. 2019. “Association between ribociclib and changes in creatinine in patients with hormone receptor positive metastatic breast cancer.” Internal Medicine Journal 49 (11): 1438-1442."
+  },
+  {
+   "id": 451,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.2514/6.2005-7355",
+   "text": "Butterfield, J., Mawhinney, P., Crosby, S., Price, M., Curran, R., Armstrong, C., & Raghunathan, R. (2005). An Integrated Approach to the Conceptual Development of Aircraft Structures Focusing on Manufacturing Simulation and Cost. In AIAA 5th ATIO and16th Lighter-Than-Air Sys Tech. and Balloon Systems Conferences. https://doi.org/10.2514/6.2005-7355"
+  },
+  {
+   "id": 454,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.2514/6.1995-1213",
+   "text": "Zapfe, J., Lesieutre, G., & Wodtke, H. (1995). Damping analysis of composite sandwich beams using a discrete layer finite element with comparison to experimental data. In 36th Structures, Structural Dynamics and Materials Conference. https://doi.org/10.2514/6.1995-1213"
+  },
+  {
+   "id": 457,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.4271/2005-24-022",
+   "text": "Siano D, Iadevaia M. Mixed 3D numerical approach on the exhaust radiated noise prediction. SAE Technical Paper Series. 2005;1."
+  },
+  {
+   "id": 460,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1109/eurcon.2005.1630174",
+   "text": "Krumov AV. Model and Stability of a Class of Time-varying Linear Systems. EUROCON 2005 - The International Conference on \"Computer as a Tool\". 2005:1216-1219."
+  },
+  {
+   "id": 463,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1089/clm.1992.10.83",
+   "text": "Castro, D. J., Saxton, R. E., Fetterman, H. R., Castro, D. J., & Ward, P. H. (1992). Rhodamine-123 as a New Chemosensitizing Versus Toxic Agent on Human Squamous Carcinoma Cells and Fibroblast Cultures. Journal of Clinical Laser Medicine & Surgery, 10(2), 83-90. https://doi.org/10.1089/clm.1992.10.83"
+  },
+  {
+   "id": 466,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1109/tste.2012.2194725",
+   "text": "Saleh SA, Ahshan R, Moloney CR. Wavelet-Based Signal Processing Method for Detecting Ice Accretion on Wind Turbines. IEEE Transactions on Sustainable Energy. 2012;3(3):585-597."
+  },
+  {
+   "id": 469,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/s0014-5793(03)00978-5",
+   "text": "Yan, Jinghua, Jianhua Zhu, Hongjun Zhong, Qiujun Lu, Cuifen Huang, and Qinong Ye. 2003. “BRCA1 interacts with FHL2 and enhances FHL2 transactivation function.” FEBS Letters 553 (1-2): 183-189."
+  },
+  {
+   "id": 472,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1111/j.1399-3089.2007.00421.x",
+   "text": "Yi, K. S., Lee, S., Kang, Y., Bae, Y., Hwang, S. Y., Ha, I., & Kim, H. (2007). Weak response of porcine C5a receptor towards human C5a in miniature pig endothelial cells and PMNs. Xenotransplantation, 14(6), 563-571. https://doi.org/10.1111/j.1399-3089.2007.00421.x"
+  },
+  {
+   "id": 475,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/j.brat.2005.05.005",
+   "text": "Teachman, Bethany A., et al. “Implicit and explicit appraisals of the importance of intrusive thoughts.” Behaviour Research and Therapy, vol. 44, no. 6, 2006, pp. 785-805."
+  },
+  {
+   "id": 478,
+   "label": "real",
+   "kind": "real, restyled",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1111/j.1466-7657.2010.00851.x",
+   "text": "Hinno S, Partanen P, Vehviläinen‐Julkunen K. Hospital nurses' work environment, quality of care provided and career plans. International Nursing Review. 2011;58(2):255-262."
+  },
+  {
+   "id": 481,
+   "label": "bad",
+   "kind": "other authors",
+   "verdict": "details wrong",
+   "why": "the record names other authors: Rathleff, Roos and Olesen and others",
+   "match": "https://doi.org/10.2519/jospt.2013.4383",
+   "text": "Tapachès, E., Salas, D., Perier-Muzet, M., Mauran, S., & Aussel, D. (2013). Lower Mechanical Pressure Pain Thresholds in Female Adolescents With Patellofemoral Pain Syndrome. Journal of Orthopaedic & Sports Physical Therapy, 43(6), 414-421. https://doi.org/10.2519/jospt.2013.4383"
+  },
+  {
+   "id": 484,
+   "label": "bad",
+   "kind": "other authors",
+   "verdict": "details wrong",
+   "why": "the record names other authors: Zheng, Li and Ling and others",
+   "match": "https://doi.org/10.1016/j.apt.2021.05.027",
+   "text": "Nishimune, Naoyuki, Shin-ichi Onodera, Tomohiro Naruoka, and Moch D. Birmano. 2021. “Research on microwave drying technology in the procedure of preparation of V2O5 from ammonium polyvanadate (APV).” Advanced Powder Technology 32 (7): 2530-2542."
+  },
+  {
+   "id": 487,
+   "label": "bad",
+   "kind": "other authors",
+   "verdict": "details wrong",
+   "why": "the record names other authors: Morlet and Goldberg",
+   "match": "https://doi.org/10.1111/j.1442-9071.1993.tb00967.x",
+   "text": "Dethlefs, N., Hastie, H., Cuayáhuitl, H., Yu, Y., & Rieser, V. (1993). Sturge‐Weber syndrome and secondary glaucoma. Australian and New Zealand Journal of Ophthalmology, 21(4), 271-272. https://doi.org/10.1111/j.1442-9071.1993.tb00967.x"
+  },
+  {
+   "id": 490,
+   "label": "bad",
+   "kind": "other authors",
+   "verdict": "details wrong",
+   "why": "the record names other authors: Hirsh",
+   "match": "https://doi.org/10.1017/s0140525x13002033",
+   "text": "Balakrishnan, S.S.. 2014. “Mapping the goal space: Personality integration and higher-order goals.” Behavioral and Brain Sciences 37 (2): 144-145."
+  },
+  {
+   "id": 493,
+   "label": "bad",
+   "kind": "other authors",
+   "verdict": "details wrong",
+   "why": "the record names other authors: Hager, Hasenfus and Stachon and others",
+   "match": "https://doi.org/10.1007/s00417-015-3189-6",
+   "text": "Chen, Mengyun, Yaxing Wu, Wenjing Li, Xiaowei Zhang, and Lei Chen. 2016. “Crosslinking and corneal cryotherapy in acanthamoeba keratitis — a histological study.” Graefe's Archive for Clinical and Experimental Ophthalmology 254 (1): 149-153."
+  },
+  {
+   "id": 496,
+   "label": "bad",
+   "kind": "other authors",
+   "verdict": "details wrong",
+   "why": "the record names other authors: Liu, Su and Tong and others",
+   "match": "https://doi.org/10.1016/j.egypro.2011.10.435",
+   "text": "Mellon SH, Deschepper CF. Low-grade Waste Heat Utilization In Activated Carbon Production. Energy Procedia. 2011;11:1596-1601."
+  },
+  {
+   "id": 499,
+   "label": "bad",
+   "kind": "other authors",
+   "verdict": "details wrong",
+   "why": "the record names other authors: Wright",
+   "match": "https://doi.org/10.1097/01.nhl.0000277200.09240.1e",
+   "text": "Sidahmed, A. S. (2007). Voluntary Overtime, Unsafe Nursing Practice, and the Quest for Institutional Accountability. JONA's Healthcare Law, Ethics, and Regulation, 9(2), 50-53. https://doi.org/10.1097/01.nhl.0000277200.09240.1e"
+  },
+  {
+   "id": 502,
+   "label": "bad",
+   "kind": "other authors",
+   "verdict": "details wrong",
+   "why": "the record names other authors: Xia, Liu and Zhang and others",
+   "match": "https://doi.org/10.1186/s12935-019-0801-6",
+   "text": "Malik, Husnain, Gregoire S. Larue, Andry Rakotonirainy, and Frederic Maire. 2019. “A new Schiff base coordinated copper(II) compound induces apoptosis and inhibits tumor growth in gastric cancer.” Cancer Cell International 19 (1)."
+  },
+  {
+   "id": 505,
+   "label": "bad",
+   "kind": "other authors",
+   "verdict": "could not check",
+   "why": "No service knows it, but that proves nothing for this kind of work.",
+   "text": "Oyediran, Isaac O., B. Wade French, Thomas L. Clark, Kenton E. Dashiell, and Bruce E. Hibbard. 1998. “Matching the Model: Plastic Light Fiber Extraction Targeted at SAE Specifications.” SAE Technical Paper Series 1."
+  },
+  {
+   "id": 508,
+   "label": "bad",
+   "kind": "other authors",
+   "verdict": "details wrong",
+   "why": "the record names other authors: Buffington and Enns",
+   "match": "https://doi.org/10.2514/6.1996-3834",
+   "text": "Kitade Y, Akao Y. Flight control for mixed amplitude commands. Guidance, Navigation, and Control Conference. 1996."
+  },
+  {
+   "id": 511,
+   "label": "bad",
+   "kind": "other authors",
+   "verdict": "could not check",
+   "why": "The title could not be read with certainty.",
+   "text": "DAVILA, C., & JOHNSON, E. (2000). SANSICOM-combination of GNSS satellite navigation and multi-standard communication for road applications. In IEEE/AFCEA EUROCOMM 2000. Information Systems for Enhanced Public Safety and Security (Cat. No.00EX405) (pp. 106-110). https://doi.org/10.1109/eurcom.2000.874782"
+  },
+  {
+   "id": 514,
+   "label": "bad",
+   "kind": "other authors",
+   "verdict": "details wrong",
+   "why": "the record names other authors: Bas, Vicent and Alcántara and others",
+   "match": "https://doi.org/10.1016/0958-2592(94)90039-6",
+   "text": "Vattulainen, J., Hernberg, R., & Kytölä, J. (1994). Complete dislocation of the talus: a report of 5 cases. The Foot, 4(2), 102-105. https://doi.org/10.1016/0958-2592(94)90039-6"
+  },
+  {
+   "id": 517,
+   "label": "bad",
+   "kind": "other authors",
+   "verdict": "details wrong",
+   "why": "the record names other authors: Berger",
+   "match": "https://doi.org/10.1353/is.2002.0010",
+   "text": "Dhanani, Sonny, Laura Hornby, Roxanne Ward, Andrew Baker, and Peter Dodek. 2002. “Sleep, Teddy Bear, Sleep Independence Park, Petach Tikva: An Israeli Realm of Memory.” Israel Studies 7 (2): 1-32."
+  },
+  {
+   "id": 520,
+   "label": "bad",
+   "kind": "other authors",
+   "verdict": "details wrong",
+   "why": "the record names other authors: Huang and Chang",
+   "match": "https://doi.org/10.1109/tce.2016.7448565",
+   "text": "Schulz RP. An area and power efficient adder-based stepwise linear interpolation for digital signal processing. IEEE Transactions on Consumer Electronics. 2016;62(1):69-75."
+  },
+  {
+   "id": 521,
+   "label": "bad",
+   "kind": "wrong year",
+   "verdict": "details wrong",
+   "why": "the record says 2015, the reference says 2008",
+   "match": "https://doi.org/10.1007/s40670-015-0130-x",
+   "text": "A. A. Dmytriw, P. S. Mok, N. Gorelik, J. Kavanaugh, and P. Brown, “Radiology in the Undergraduate Medical Curriculum: Too Little, Too Late?,” Medical Science Educator, vol. 25, no. 3, pp. 223-227, 2008."
+  },
+  {
+   "id": 524,
+   "label": "bad",
+   "kind": "wrong year",
+   "verdict": "details wrong",
+   "why": "the record says 2004, the reference says 2011",
+   "match": "https://doi.org/10.2514/6.2004-6042",
+   "text": "Akin, David. “Robotic Servicing for Hubble Space Telescope and Beyond.” Space 2004 Conference and Exhibit, 2011."
+  },
+  {
+   "id": 527,
+   "label": "bad",
+   "kind": "wrong year",
+   "verdict": "details wrong",
+   "why": "the record says 2013, the reference says 2009",
+   "match": "https://doi.org/10.1017/s0954579413000102",
+   "text": "Kouros, Chrystyna D., et al. “Dynamic temporal relations between anxious and depressive symptoms across adolescence.” Development and Psychopathology, vol. 25, no. 3, 2009, pp. 683-697."
+  },
+  {
+   "id": 530,
+   "label": "bad",
+   "kind": "wrong year",
+   "verdict": "details wrong",
+   "why": "the record says 2007 or 2008, the reference says 2001",
+   "match": "https://doi.org/10.1016/j.jmb.2007.11.086",
+   "text": "Aleem, Ansari M., et al. “Human Platelet 12-Lipoxygenase, New Findings about Its Activity, Membrane Binding and Low-resolution Structure.” Journal of Molecular Biology, vol. 376, no. 1, 2001, pp. 193-209."
+  },
+  {
+   "id": 533,
+   "label": "bad",
+   "kind": "wrong year",
+   "verdict": "details wrong",
+   "why": "the record says 2014, the reference says 2007",
+   "match": "https://doi.org/10.3389/fpsyg.2014.00762",
+   "text": "W. M. Bart, “On the effect of chess training on scholastic achievement,” Frontiers in Psychology, vol. 5, 2007."
+  },
+  {
+   "id": 536,
+   "label": "bad",
+   "kind": "wrong year",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.2514/3.49019",
+   "text": "DAVILA, C. and JOHNSON, E. (1988) ‘Analysis for delamination initiation in postbuckled dropped-ply laminates’, 33rd Structures, Structural Dynamics and Materials Conference."
+  },
+  {
+   "id": 539,
+   "label": "bad",
+   "kind": "wrong year",
+   "verdict": "details wrong",
+   "why": "the record says 2016, the reference says 2009",
+   "match": "https://doi.org/10.1097/icl.0000000000000186",
+   "text": "DeLoss, K.S., Le, H.G., Gire, A., Chiu, G.B. and Jacobs, D.S. (2009) ‘PROSE Treatment for Ocular Chronic Graft-Versus-Host Disease as a Clinical Network Expands’, Eye & Contact Lens: Science & Clinical Practice, 42(4), pp. 262-266."
+  },
+  {
+   "id": 542,
+   "label": "bad",
+   "kind": "wrong year",
+   "verdict": "details wrong",
+   "why": "the record says 1999, the reference says 2003",
+   "match": "https://doi.org/10.1073/pnas.96.9.5141",
+   "text": "Apostolou, I., et al. “Murine natural killer cells contribute to the granulomatous reaction caused by mycobacterial cell walls.” Proceedings of the National Academy of Sciences, vol. 96, no. 9, 2003, pp. 5141-5146."
+  },
+  {
+   "id": 545,
+   "label": "bad",
+   "kind": "wrong year",
+   "verdict": "details wrong",
+   "why": "the record says 2019, the reference says 2015",
+   "match": "https://doi.org/10.1371/journal.pcbi.1007245",
+   "text": "Magzoub, Majed Mohamed, et al. “The impact of DNA methylation on the cancer proteome.” PLOS Computational Biology, vol. 15, no. 7, 2015, pp. e1007245."
+  },
+  {
+   "id": 548,
+   "label": "bad",
+   "kind": "wrong year",
+   "verdict": "details wrong",
+   "why": "the record says 2014, the reference says 2009",
+   "match": "https://doi.org/10.1182/blood-2014-05-576017",
+   "text": "D. Schneidawind et al., “CD4+ invariant natural killer T cells protect from murine GVHD lethality through expansion of donor CD4+CD25+FoxP3+ regulatory T cells,” Blood, vol. 124, no. 22, pp. 3320-3328, 2009."
+  },
+  {
+   "id": 551,
+   "label": "bad",
+   "kind": "wrong year",
+   "verdict": "details wrong",
+   "why": "the record says 2007, the reference says 2011",
+   "match": "https://doi.org/10.1016/j.polymdegradstab.2007.01.029",
+   "text": "Liu, Binyuan, et al. “Thermal characterization and thermal degradation of poly(norbornene-2,3-dicarboxylic acid dialkyl esters) synthesized by vinyl addition polymerization.” Polymer Degradation and Stability, vol. 92, no. 5, 2011, pp. 868-875."
+  },
+  {
+   "id": 554,
+   "label": "bad",
+   "kind": "wrong year",
+   "verdict": "details wrong",
+   "why": "the record says 2012, the reference says 2008",
+   "match": "https://doi.org/10.1093/nar/gks389",
+   "text": "McDade, S.S., Henry, A.E., Pivato, G.P., Kozarewa, I. and Mitsopoulos, C. (2008) ‘Genome-wide analysis of p63 binding sites identifies AP-2 factors as co-regulators of epidermal differentiation’, Nucleic Acids Research, 40(15), pp. 7190-7206."
+  },
+  {
+   "id": 557,
+   "label": "bad",
+   "kind": "wrong year",
+   "verdict": "details wrong",
+   "why": "the record says 2011 or 2012, the reference says 2008",
+   "match": "https://doi.org/10.1007/s10856-011-4522-1",
+   "text": "Obradovic, B., Stojkovska, J., Jovanovic, Z. and Miskovic-Stankovic, V. (2008) ‘Novel alginate based nanocomposite hydrogels with incorporated silver nanoparticles’, Journal of Materials Science: Materials in Medicine, 23(1), pp. 99-107."
+  },
+  {
+   "id": 560,
+   "label": "bad",
+   "kind": "wrong year",
+   "verdict": "details wrong",
+   "why": "the record says 2012, the reference says 2007",
+   "match": "https://doi.org/10.1016/j.proeng.2012.01.959",
+   "text": "Naresh Kumar, A. and Jayakrishnan, G. (2007) ‘Application Of Ica For Separation Of Artifacts In Meg/Eeg Signals By Blind Source Separation Using Improved Particle Swarm Optimizer’, Procedia Engineering, 30, pp. 1020-1028."
+  },
+  {
+   "id": 561,
+   "label": "bad",
+   "kind": "half of another title",
+   "verdict": "details wrong",
+   "why": "the record by Rodríguez-Rodríguez and others has another title: “Modification of Iron Status in Young Overweight/Mildly Obese Women by Two Dietary Interventions Designed to Achieve Weight Loss”",
+   "match": "https://doi.org/10.1159/000107680",
+   "text": "Rodríguez-Rodríguez, E., López-Sobaler, A.M., Andrés, P., Aparicio, A. and Navia, B. (2007) ‘Modification of Iron Status in Young Overweight/Mildly Obese Women plasmon resonance imaging system’, Annals of Nutrition and Metabolism, 51(4), pp. 367-373."
+  },
+  {
+   "id": 564,
+   "label": "bad",
+   "kind": "half of another title",
+   "verdict": "details wrong",
+   "why": "the record by Zhivotovsky and others has another title: “Involvement of Cellular Proteolytic Machinery in Apoptosis”",
+   "match": "https://doi.org/10.1006/bbrc.1996.6016",
+   "text": "Zhivotovsky, B., Burgess, D.H., Vanags, D.M. and Orrenius, S. (1997) ‘Involvement of Cellular Proteolytic Venlafaxine for Hot Flashes After Breast Cancer’, Biochemical and Biophysical Research Communications, 230(3), pp. 481-488."
+  },
+  {
+   "id": 567,
+   "label": "bad",
+   "kind": "half of another title",
+   "verdict": "not found",
+   "why": "Crossref lists 3,487 articles that Review of Scientific Instruments published from 2011 to 2013, and none has this title.",
+   "text": "Ren, H.T., Peng, S.X., Lu, P.N., Yan, S. and Zhou, Q.F. (2012) ‘Intense beams from gases generated by a ternary bromide phase with a univalent bismuth impurity center’, Review of Scientific Instruments, 83(2)."
+  },
+  {
+   "id": 570,
+   "label": "bad",
+   "kind": "half of another title",
+   "verdict": "details wrong",
+   "why": "the record by Rieping and others has another title: “Validation of archived chemical shifts through atomic coordinates”",
+   "match": "https://doi.org/10.1002/prot.22756",
+   "text": "Rieping, Wolfgang, and Wim F. Vranken. “Validation of archived chemical of the Texas-Louisiana continental shelf.” Proteins: Structure, Function, and Bioinformatics, vol. 78, no. 11, 2010, pp. 2482-2489."
+  },
+  {
+   "id": 573,
+   "label": "bad",
+   "kind": "half of another title",
+   "verdict": "details wrong",
+   "why": "the record by Lazzarino and others has another title: “The relevance of malondialdehyde as a biochemical index of lipid peroxidation of postischemic tissues in the rat and human beings”",
+   "match": "https://doi.org/10.1007/bf02790114",
+   "text": "Lazzarino, G., et al. “The relevance of malondialdehyde as a biochemical index of lipid new GnRH antagonist: part II. In vivo performance.” Biological Trace Element Research, vol. 47, no. 1-3, 1995, pp. 165-170."
+  },
+  {
+   "id": 576,
+   "label": "bad",
+   "kind": "half of another title",
+   "verdict": "details wrong",
+   "why": "the record by Romanov and others has another title: “NIR photoluminescence of bismuth-doped CsCdBr3 – The first ternary bromide phase with a univalent bismuth impurity center”",
+   "match": "https://doi.org/10.1016/j.jlumin.2015.07.020",
+   "text": "Romanov, Alexey N., et al. “NIR photoluminescence of bismuth-doped CsCdBr3 – The first ternary GVHD lethality through expansion of donor CD4+CD25+FoxP3+ regulatory T cells.” Journal of Luminescence, vol. 167, 2015, pp. 371-375."
+  },
+  {
+   "id": 579,
+   "label": "bad",
+   "kind": "half of another title",
+   "verdict": "details wrong",
+   "why": "the record by Гаин and others has another title: “Laser Coagulation and Curettage of Pilonidal Sinus – a New Minimally Invasive Method of Treatmentof Patients in \"One-Day Surgery\" Regimen”",
+   "match": "https://doi.org/10.34883/pi.2020.9.3.022",
+   "text": "Гаин, М.Ю., et al. “Laser Coagulation and Curettage of Pilonidal Sinus – a New Isomorphous Transition II.” Хирургия. Восточная Европа, no. 3, 2020, pp. 250-265."
+  },
+  {
+   "id": 582,
+   "label": "bad",
+   "kind": "half of another title",
+   "verdict": "could not check",
+   "why": "This looks like a conference paper. Many proceedings are in no open index.",
+   "text": "WEN, JOHN, and STEVE MURPHY. “Position/force control in Chicken Breeds under Commercial Conditions by GC–MS.” Space Programs and Technologies Conference, 1992."
+  },
+  {
+   "id": 585,
+   "label": "bad",
+   "kind": "half of another title",
+   "verdict": "details wrong",
+   "why": "the DOI leads to a work of these authors with another title: “Slender RC Columns Strengthened with a Novel Hybrid Strengthening System of External Longitudinal and Transverse FRPs”",
+   "match": "https://doi.org/10.1061/(asce)st.1943-541x.0003142",
+   "text": "K. Khorramian and P. Sadeghian, “Slender RC Columns Strengthened with a Novel Hybrid data in distance sampling estimation of breeding bird abundance,” Journal of Structural Engineering, vol. 147, no. 10, 2021, doi: 10.1061/(asce)st.1943-541x.0003142."
+  },
+  {
+   "id": 588,
+   "label": "bad",
+   "kind": "half of another title",
+   "verdict": "details wrong",
+   "why": "the record by Medel-Herrero and others has another title: “Changing trends in hospitalization rates associated with psychosis: Spain, 1980–2009”",
+   "match": "https://doi.org/10.1007/s00127-015-1128-9",
+   "text": "Medel-Herrero, A., Amate, J.M., Saz-Parkinson, Z. and Gómez-Beneyto, M. (2015) ‘Changing trends in hospitalization rates non-thermal desorption on amorphous solid water’, Social Psychiatry and Psychiatric Epidemiology, 50(12), pp. 1843-1855."
+  },
+  {
+   "id": 591,
+   "label": "bad",
+   "kind": "half of another title",
+   "verdict": "details wrong",
+   "why": "the record by ELLIS and others has another title: “Direct atomic force microscopy observations of monovalent ion induced binding of DNA to mica”",
+   "match": "https://doi.org/10.1111/j.0022-2720.2004.01379.x",
+   "text": "ELLIS, J. S., et al. “Direct atomic force microscopy observations of monovalent for kidney transplant recipients.” Journal of Microscopy, vol. 215, no. 3, 2004, pp. 297-301."
+  },
+  {
+   "id": 594,
+   "label": "bad",
+   "kind": "half of another title",
+   "verdict": "details wrong",
+   "why": "the DOI leads to a work of these authors with another title: “Phase relaxation of one-particle states in closed quantum dots”",
+   "match": "https://doi.org/10.1016/s0960-0779(02)00303-x",
+   "text": "K. Held, E. Eisenberg, and B. L. Altshuler, “Phase relaxation of one-particle states acanthamoeba keratitis — a histological study,” Chaos, Solitons & Fractals, vol. 16, no. 3, pp. 417-429, 2003, doi: 10.1016/s0960-0779(02)00303-x."
+  },
+  {
+   "id": 597,
+   "label": "bad",
+   "kind": "half of another title",
+   "verdict": "details wrong",
+   "why": "the DOI leads to a work of these authors with another title: “A New Ignition System for Pulse Detonation Engine”",
+   "match": "https://doi.org/10.2514/6.2004-308",
+   "text": "H. Shimada, Y. Kenmoku, H. Sato, and A. K. Hayashi, “A New Ignition System An Integrated Approach to Improve Training,” in 42nd AIAA Aerospace Sciences Meeting and Exhibit, 2004, doi: 10.2514/6.2004-308."
+  },
+  {
+   "id": 600,
+   "label": "bad",
+   "kind": "half of another title",
+   "verdict": "details wrong",
+   "why": "the DOI leads to a work of these authors with another title: “Rotordynamics and bearing design of turbochargers”",
+   "match": "https://doi.org/10.1016/j.ymssp.2011.07.025",
+   "text": "W. J. Chen, “Rotordynamics and bearing of the Texas-Louisiana continental shelf,” Mechanical Systems and Signal Processing, vol. 29, pp. 77-89, 2012, doi: 10.1016/j.ymssp.2011.07.025."
+  },
+  {
+   "id": 601,
+   "label": "bad",
+   "kind": "DOI of another work",
+   "verdict": "details wrong",
+   "why": "the DOI 10.1291/hypres.24.159 belongs to another work: “A-6G Variant of the Angiotensinogen Gene and Essential Hypertension in Han, Tibetan, and Yi Populations.” (LIU, 2001)",
+   "match": "https://doi.org/10.1016/s0887-8994(02)00440-x",
+   "text": "Sztriha, L.ászló, Yvonne J Vos, Edwin Verlind, Johan Johansen, and Bertel Berg. 2002. “X-linked hydrocephalus: a novel missense mutation in the L1CAM gene.” Pediatric Neurology 27 (4): 293-296. https://doi.org/10.1291/hypres.24.159."
+  },
+  {
+   "id": 604,
+   "label": "bad",
+   "kind": "DOI of another work",
+   "verdict": "details wrong",
+   "why": "the DOI 10.1007/s10826-013-9712-7 belongs to another work: “Number of Children Associated with Mothers’ Perceived Need for Behavior Support: Implications for Parenting Interventions” (Edwards, 2014)",
+   "match": "https://doi.org/10.1021/jm960881d",
+   "text": "Mounetou, E., Debiton, E., Buchdahl, C., Gardette, D., Gramain, J. C., Maurizis, J. C., & Veyre, A. (1997). O6-(Alkyl/aralkyl)guanosine and 2‘-Deoxyguanosine Derivatives: Synthesis and Ability To Enhance Chloroethylnitrosourea Antitumor Action. Journal of Medicinal Chemistry, 40(18), 2902-2909. https://doi.org/10.1007/s10826-013-9712-7"
+  },
+  {
+   "id": 607,
+   "label": "bad",
+   "kind": "DOI of another work",
+   "verdict": "details wrong",
+   "why": "the DOI 10.1093/icesjms/fsp254 belongs to another work: “Trophic ecology of blue whiting in the Barents Sea” (Dolgov, 2010)",
+   "match": "https://europepmc.org/article/PPR/PPR274319",
+   "text": "Antal, Claudia, Tudor Cioara, Marcel Antal, and Ionut Anghel. 2021. “Blockchain Platform For COVID-19 Vaccine Supply Management.” IEEE Open Journal of the Computer Society 2: 164-178. https://doi.org/10.1093/icesjms/fsp254."
+  },
+  {
+   "id": 610,
+   "label": "bad",
+   "kind": "DOI of another work",
+   "verdict": "details wrong",
+   "why": "the DOI 10.1016/j.csl.2015.11.001 belongs to another work: “Information density and overlap in spoken dialogue” (Dethlefs, 2016)",
+   "match": "https://doi.org/10.1186/s13660-017-1454-4",
+   "text": "Ciurte A, Nedevschi S, Rasa I. Systems of nonlinear algebraic equations with positive solutions. Journal of Inequalities and Applications. 2017;2017(1). doi: 10.1016/j.csl.2015.11.001"
+  },
+  {
+   "id": 613,
+   "label": "bad",
+   "kind": "DOI of another work",
+   "verdict": "details wrong",
+   "why": "the DOI 10.1182/blood-2014-05-576017 belongs to another work: “CD4+ invariant natural killer T cells protect from murine GVHD lethality through expansion of donor CD4+CD25+FoxP3+ regulatory T cells” (Schneidawind, 2014)",
+   "match": "https://doi.org/10.1007/s10151-012-0967-6",
+   "text": "Benjelloun, E. B., Souiki, T., & El Abkari, M. (2014). Endoanal ultrasound in anal fistulas. Is there any influence on postoperative outcome?. Techniques in Coloproctology, 18(4), 405-406. https://doi.org/10.1182/blood-2014-05-576017"
+  },
+  {
+   "id": 616,
+   "label": "bad",
+   "kind": "DOI of another work",
+   "verdict": "details wrong",
+   "why": "the DOI 10.1016/j.appet.2015.07.028 belongs to another work: “Sweet promises: Candy advertising to children and implications for industry self-regulation” (Harris, 2015)",
+   "match": "https://doi.org/10.1145/1090785.1090812",
+   "text": "Hawkey K, Inkpen KM, Rockwood K, McAllister M, Slonim J. Requirements gathering with alzheimer's patients and caregivers. Proceedings of the 7th international ACM SIGACCESS conference on Computers and accessibility. 2005:142-149. doi: 10.1016/j.appet.2015.07.028"
+  },
+  {
+   "id": 619,
+   "label": "bad",
+   "kind": "DOI of another work",
+   "verdict": "details wrong",
+   "why": "the DOI 10.1016/j.jallcom.2017.03.027 belongs to another work: “Phase stability and segregation behavior of nickel-based nanoalloys based on theory and simulation” (Zhao, 2017)",
+   "match": "https://doi.org/10.1002/app.48394",
+   "text": "Deng, H., Yuan, L., Gu, A., & Liang, G. (2020). Facile strategy and mechanism of greatly toughening epoxy resin using polyethersulfone through controlling phase separation with microwave‐assisted thermal curing technique. Journal of Applied Polymer Science, 137(8). https://doi.org/10.1016/j.jallcom.2017.03.027"
+  },
+  {
+   "id": 622,
+   "label": "bad",
+   "kind": "DOI of another work",
+   "verdict": "details wrong",
+   "why": "the DOI 10.1016/j.jcis.2012.03.002 belongs to another work: “Adsorptive characteristics of phosphate from aqueous solutions by MIEX resin” (Ding, 2012)",
+   "match": "https://doi.org/10.1016/j.scispo.2018.03.042",
+   "text": "Filleul, Valentine, Charlène Falzon, Amélie Fuchs, Raphaëlle Ladune, Laurent Mely, Jean-Marc Vallier, Mathieu Gruet, and Fabienne d’Arripe-Longueville. 2018. “L’activité physique adaptée chez les patients atteints de mucoviscidose : étude qualitative des barrières et facilitateurs.” Science & Sports 33: S29. https://doi.org/10.1016/j.jcis.2012.03.002."
+  },
+  {
+   "id": 625,
+   "label": "bad",
+   "kind": "DOI of another work",
+   "verdict": "details wrong",
+   "why": "the DOI 10.1097/icl.0000000000000186 belongs to another work: “PROSE Treatment for Ocular Chronic Graft-Versus-Host Disease as a Clinical Network Expands” (DeLoss, 2016)",
+   "match": "https://doi.org/10.1016/j.jhazmat.2011.12.017",
+   "text": "Ramanjaneyulu, P. S., Kumar, A. N., Sayi, Y. S., Ramakumar, K. L., Nayak, S. K., & Chattopadhyay, S. (2012). A new ion selective electrode for cesium (I) based on calix[4]arene-crown-6 compounds. Journal of Hazardous Materials, 205-206, 81-88. https://doi.org/10.1097/icl.0000000000000186"
+  },
+  {
+   "id": 628,
+   "label": "bad",
+   "kind": "DOI of another work",
+   "verdict": "details wrong",
+   "why": "the DOI 10.2514/6.1998-7 belongs to another work: “Numerical simulation of bow-shock/disturbance interactions in Mach-4 flows past a hemisphere” (Dunn, 1998)",
+   "match": "https://doi.org/10.1002/fld.739",
+   "text": "Holloway, D. S., Walters, D. K., & Leylek, J. H. (2004). Prediction of unsteady, separated boundary layer over a blunt body for laminar, turbulent, and transitional flow. International Journal for Numerical Methods in Fluids, 45(12), 1291-1315. https://doi.org/10.2514/6.1998-7"
+  },
+  {
+   "id": 631,
+   "label": "bad",
+   "kind": "DOI of another work",
+   "verdict": "details wrong",
+   "why": "the DOI 10.1603/0046-225x(2008)37[247:pgahot]2.0.co;2 belongs to another work: “Prairie Grasses as Hosts of the Northern Corn Rootworm (Coleoptera: Chrysomelidae)” (Oyediran, 2008)",
+   "match": "https://doi.org/10.1007/s11182-010-9467-1",
+   "text": "Kaloshin, A. E., and I. V. Potapov. 2010. “Neutino propagator in a medium: algebraic aspects.” Russian Physics Journal 53 (6): 643-647. https://doi.org/10.1603/0046-225x(2008)37[247:pgahot]2.0.co;2."
+  },
+  {
+   "id": 634,
+   "label": "bad",
+   "kind": "DOI of another work",
+   "verdict": "details wrong",
+   "why": "the DOI 10.1007/s10534-010-9340-2 belongs to another work: “2-(3,5-Dibromo-4-hydroxyphenyl)imidazo[4,5-f][1,10]phenanthrolinoruthenium(II) complexes: synthesis, characterization, cytotoxicity, apoptosis, DNA-binding and antioxidant activity” (Liu, 2010)",
+   "match": "https://doi.org/10.4103/ijccm.ijccm_437_17",
+   "text": "Demirdal, T., Sen, P., & Nemli, S. A. (2018). Diagnostic Value of Procalcitonin in Predicting Bacteremia in Intensive Care Unit. Indian Journal of Critical Care Medicine, 22(2), 78-84. https://doi.org/10.1007/s10534-010-9340-2"
+  },
+  {
+   "id": 637,
+   "label": "bad",
+   "kind": "DOI of another work",
+   "verdict": "details wrong",
+   "why": "the DOI 10.1016/j.gene.2020.144964 belongs to another work: “Loss-of-function variants in FSIP1 identified by targeted sequencing are associated with one particular subtype of mucosal melanoma” (Chen, 2020)",
+   "match": "https://doi.org/10.1007/s10730-012-9207-8",
+   "text": "Swetz, Keith M., Mary E. Crowley, and T. Dean Maines. 2013. “What Makes a Catholic Hospital “Catholic” in an Age of Religious-Secular Collaboration? The Case of the Saint Marys Hospital and the Mayo Clinic.” HEC Forum 25 (2): 95-107. https://doi.org/10.1016/j.gene.2020.144964."
+  },
+  {
+   "id": 640,
+   "label": "bad",
+   "kind": "DOI of another work",
+   "verdict": "details wrong",
+   "why": "the DOI 10.1007/s10826-013-9712-7 belongs to another work: “Number of Children Associated with Mothers’ Perceived Need for Behavior Support: Implications for Parenting Interventions” (Edwards, 2014)",
+   "match": "https://doi.org/10.2118/88701-ms",
+   "text": "Sweatman, Ron, Hong Wang, and Harry Xenakis. 2004. “Wellbore Stabilization Increases Fracture Gradients and Controls Losses/Flows During Drilling.” Abu Dhabi International Conference and Exhibition. https://doi.org/10.1007/s10826-013-9712-7."
+  },
+  {
+   "id": 641,
+   "label": "bad",
+   "kind": "invented article + made-up DOI",
+   "verdict": "not found",
+   "why": "The DOI 10.1016/j.561477421 is not registered anywhere. Crossref lists 719 articles that Journal of Applied Ecology published from 2016 to 2018, and none has this title.",
+   "text": "Perkins G, Salazar J, Meyer U. Bumblebee foraging in the shadow of solar parks. Journal of Applied Ecology. 2017;54(5):1512-1520. doi: 10.1016/j.561477421"
+  },
+  {
+   "id": 644,
+   "label": "bad",
+   "kind": "invented article + made-up DOI",
+   "verdict": "not found",
+   "why": "The DOI 10.1093/956630746 is not registered anywhere. Crossref lists 2,473 articles that Biosensors and Bioelectronics published from 2020 to 2022, and none has this title.",
+   "text": "Nolan S, Hamid R, Vogel T. Boron-doped nanodiamond electrodes for continuous cortisol sensing in sweat. Biosensors and Bioelectronics. 2021;178:113041. doi: 10.1093/956630746"
+  },
+  {
+   "id": 647,
+   "label": "bad",
+   "kind": "invented article + made-up DOI",
+   "verdict": "not found",
+   "why": "The DOI 10.1177/379214021 is not registered anywhere. Crossref lists 289 articles that Population and Development Review published from 2011 to 2013, and none has this title.",
+   "text": "Parsons, H. R., & Levy, G. (2012). Grandmothers, distance, and the timing of second births. Population and Development Review, 38(3), 463-487. https://doi.org/10.1177/379214021"
+  },
+  {
+   "id": 650,
+   "label": "bad",
+   "kind": "invented article + made-up DOI",
+   "verdict": "not found",
+   "why": "The DOI 10.1016/j.091647263 is not registered anywhere. Crossref lists 546 articles that Epidemiology published from 2014 to 2016, and none has this title.",
+   "text": "Fleming, A., and J. Botha. 2015. “Groundwater nitrate and thyroid nodules in rural women.” Epidemiology 26 (4): 533-541. https://doi.org/10.1016/j.091647263."
+  },
+  {
+   "id": 653,
+   "label": "bad",
+   "kind": "invented article + made-up DOI",
+   "verdict": "not found",
+   "why": "The DOI 10.1080/950214159 is not registered anywhere. Crossref lists 2,627 articles that Marine Pollution Bulletin published from 2017 to 2019, and none has this title.",
+   "text": "Barrett, N., et al. “Microplastic ingestion by juvenile herring along the Norwegian shelf.” Marine Pollution Bulletin, vol. 134, 2018, pp. 102-110. doi:10.1080/950214159."
+  },
+  {
+   "id": 656,
+   "label": "bad",
+   "kind": "invented article + made-up DOI",
+   "verdict": "not found",
+   "why": "The DOI 10.1016/j.038723010 is not registered anywhere. Crossref lists 814 articles that Journal of Chemical Information and Modeling published from 2015 to 2017, and none has this title.",
+   "text": "O. Klein and T. Sharma, “Learning molecular solubility from noisy textbook tables,” Journal of Chemical Information and Modeling, vol. 56, no. 11, pp. 2162-2171, 2016, doi: 10.1016/j.038723010."
+  },
+  {
+   "id": 659,
+   "label": "bad",
+   "kind": "invented article + made-up DOI",
+   "verdict": "not found",
+   "why": "The DOI 10.1016/j.521305756 is not registered anywhere. Crossref lists 584 articles that Environmental Health Perspectives published from 2017 to 2019, and none has this title.",
+   "text": "D. Hughes, P. Alvarez, and S. Kim, “Urban tree loss and asthma admissions in midsized cities,” Environmental Health Perspectives, vol. 126, no. 7, pp. 077004, 2018, doi: 10.1016/j.521305756."
+  },
+  {
+   "id": 662,
+   "label": "bad",
+   "kind": "invented article + made-up DOI",
+   "verdict": "not found",
+   "why": "The DOI 10.1093/556096301 is not registered anywhere. Crossref lists 266 articles that Journal of Water and Health published from 2019 to 2021, and none has this title.",
+   "text": "Morrow, J., and C. Tembo. “Ceramic filters with moringa coating against protozoan cysts.” Journal of Water and Health, vol. 18, no. 5, 2020, pp. 742-753. doi:10.1093/556096301."
+  },
+  {
+   "id": 665,
+   "label": "bad",
+   "kind": "invented article + made-up DOI",
+   "verdict": "not found",
+   "why": "The DOI 10.1080/865511940 is not registered anywhere. Crossref lists 427 articles that Aging Cell published from 2015 to 2017, and none has this title.",
+   "text": "Burke, H., et al. “Transcriptomic aging clocks in captive and wild house mice.” Aging Cell, vol. 15, no. 6, 2016, pp. 1034-1043. doi:10.1080/865511940."
+  },
+  {
+   "id": 668,
+   "label": "bad",
+   "kind": "invented article + made-up DOI",
+   "verdict": "not found",
+   "why": "The DOI 10.1111/412917927 is not registered anywhere. Crossref lists 294 articles that American Journal of Critical Care published from 2016 to 2018, and none has this title.",
+   "text": "Lawson, B., and E. Cruz. 2017. “Nurse staffing and night-time noise in cardiac step-down units.” American Journal of Critical Care 26 (4): 295-303. https://doi.org/10.1111/412917927."
+  },
+  {
+   "id": 670,
+   "label": "bad",
+   "kind": "invented article + DOI of a real work",
+   "verdict": "not found",
+   "why": "The DOI 10.1108/raf-02-2017-0028 belongs to another work: “Abnormal lending and risk in Swedish financial institutions” (Papadamou, 2018). Crossref lists 257 articles that Journal of Economic Psychology published from 2015 to 2017, and none has this title.",
+   "text": "Dixon E, Lopes A. Status anxiety and conspicuous charity. Journal of Economic Psychology. 2016;56:142-155. doi: 10.1108/raf-02-2017-0028"
+  },
+  {
+   "id": 673,
+   "label": "bad",
+   "kind": "invented article + DOI of a real work",
+   "verdict": "not found",
+   "why": "The DOI 10.3189/172756411799096330 belongs to another work: “Sensitivity of the frozen/melted basal boundary to perturbations of basal traction and geothermal heat flux: Isunnguata Sermia, western Greenland” (Brinkerhoff, 2011). Crossref lists 569 articles that Public Administration Review published from 2009 to 2011, and none has this title.",
+   "text": "R. Underwood and P. Jovanovic, “Corruption perceptions and the length of public forms,” Public Administration Review, vol. 70, no. 6, pp. 888-899, 2010, doi: 10.3189/172756411799096330."
+  },
+  {
+   "id": 676,
+   "label": "bad",
+   "kind": "invented article + DOI of a real work",
+   "verdict": "not found",
+   "why": "The DOI 10.2118/22911-ms belongs to another work: “Coordinated Laboratory Studies in Support of Hydraulic Fracturing of Coalbed Methane” (Penny, 1991). Crossref lists 176 articles that Discourse & Society published from 2006 to 2008, and none has this title.",
+   "text": "Daniels, P.. 2007. “Weather metaphors in financial journalism.” Discourse & Society 18 (6): 735-757. https://doi.org/10.2118/22911-ms."
+  },
+  {
+   "id": 679,
+   "label": "bad",
+   "kind": "invented article + DOI of a real work",
+   "verdict": "not found",
+   "why": "The DOI 10.1016/j.csl.2015.11.001 belongs to another work: “Information density and overlap in spoken dialogue” (Dethlefs, 2016). Crossref lists 300 articles that Memory & Cognition published from 2013 to 2015, and none has this title.",
+   "text": "Francis L, Nowak J. Spaced retrieval of foreign names in older adults. Memory & Cognition. 2014;42(7):1090-1101. doi: 10.1016/j.csl.2015.11.001"
+  },
+  {
+   "id": 682,
+   "label": "bad",
+   "kind": "invented article + DOI of a real work",
+   "verdict": "not found",
+   "why": "The DOI 10.1117/1.2957047 belongs to another work: “Well-conditioned multiple laser Mueller matrix ellipsometer” (Stabo-Eeg, 2008). Crossref lists 10,530 articles that Alzheimer s & Dementia published from 2018 to 2020, and none has this title.",
+   "text": "Stark, M., and O. Bello. 2019. “Predictors of wandering in dementia: A wearable sensor cohort.” Alzheimer's & Dementia 15 (11): 1422-1431. https://doi.org/10.1117/1.2957047."
+  },
+  {
+   "id": 685,
+   "label": "bad",
+   "kind": "invented article + DOI of a real work",
+   "verdict": "not found",
+   "why": "The DOI 10.2995/jacsurg.19.693 belongs to another work: “A case of pleural metastasis from breast cancer with 16-year disease-free interval” (Ohsugi, 2005). Crossref lists 1,132 articles that Geoderma published from 2015 to 2017, and none has this title.",
+   "text": "Fischer, H., & Oduya, N. (2016). Soil crust recovery after drought in temperate vineyards. Geoderma, 272, 88-97. https://doi.org/10.2995/jacsurg.19.693"
+  },
+  {
+   "id": 688,
+   "label": "bad",
+   "kind": "invented article + DOI of a real work",
+   "verdict": "not found",
+   "why": "The DOI 10.1016/j.appet.2015.07.028 belongs to another work: “Sweet promises: Candy advertising to children and implications for industry self-regulation” (Harris, 2015). Crossref lists 323 articles that Computers Environment and Urban Systems published from 2018 to 2020, and none has this title.",
+   "text": "Lancaster G, Rojas V. Inferring informal bus routes from phone pings. Computers, Environment and Urban Systems. 2019;77:101351. doi: 10.1016/j.appet.2015.07.028"
+  },
+  {
+   "id": 691,
+   "label": "bad",
+   "kind": "invented article + DOI of a real work",
+   "verdict": "not found",
+   "why": "The DOI 10.1145/634067.634344 belongs to another work: “Transforming the UI for anyone. anywhere: enabling an increased variety of users, devices, and tasks through interface transformations” (Wiecha, 2001). Crossref lists 1,876 articles that International Journal of Epidemiology published from 2014 to 2016, and none has this title.",
+   "text": "Sutton, E. and Okoro, V. (2015) ‘Rooftop rainwater and enteric infection in schoolchildren’, International Journal of Epidemiology, 44(5), pp. 1577-1587. doi: 10.1145/634067.634344"
+  },
+  {
+   "id": 694,
+   "label": "bad",
+   "kind": "invented article + DOI of a real work",
+   "verdict": "not found",
+   "why": "The DOI 10.1016/j.appet.2015.07.028 belongs to another work: “Sweet promises: Candy advertising to children and implications for industry self-regulation” (Harris, 2015). Crossref lists 579 articles that Urban Studies published from 2007 to 2009, and none has this title.",
+   "text": "Bennett, F., and G. Owusu. 2008. “Remittances and housing quality in secondary cities of Ghana.” Urban Studies 45 (12): 2519-2541. https://doi.org/10.1016/j.appet.2015.07.028."
+  },
+  {
+   "id": 697,
+   "label": "bad",
+   "kind": "invented article + DOI of a real work",
+   "verdict": "not found",
+   "why": "The DOI 10.14336/ad.2015.1022 belongs to another work: “The Role of Oxidative Stress in Etiopathogenesis of Chemotherapy Induced Cognitive Impairment (CICI)-“Chemobrain”” (Gaman, 2016). Crossref lists 326 articles that Language in Society published from 2016 to 2018, and none has this title.",
+   "text": "J. Holt and R. Fernandes, “Dual-language street signs and perceived belonging,” Language in Society, vol. 46, no. 3, pp. 375-398, 2017, doi: 10.14336/ad.2015.1022."
+  },
+  {
+   "id": 699,
+   "label": "bad",
+   "kind": "invented preprint",
+   "verdict": "could not check",
+   "why": "Not every service answered (arXiv: answered with status 429). Try again later.",
+   "text": "Weaver, C., and S. Lim. “Nasal microbiome shifts during mask mandates.” bioRxiv, 2020."
+  },
+  {
+   "id": 702,
+   "label": "bad",
+   "kind": "invented preprint",
+   "verdict": "could not check",
+   "why": "Not every service answered (arXiv: answered with status 429). Try again later.",
+   "text": "Harlow, B., and D. Sen. 2021. “Token recycling for streaming language models.” arXiv preprint arXiv:2103.09871."
+  },
+  {
+   "id": 705,
+   "label": "bad",
+   "kind": "invented book",
+   "verdict": "could not check",
+   "why": "This looks like a book. Many books are in no open index.",
+   "text": "Vickers D. After the harvest moon: Labor and migration in the northern plains. Routledge; 2020."
+  },
+  {
+   "id": 708,
+   "label": "bad",
+   "kind": "invented book",
+   "verdict": "could not check",
+   "why": "This looks like a book. Many books are in no open index.",
+   "text": "Merritt, J., & Kaur, P. (2012). Designing gentle machines. Springer."
+  },
+  {
+   "id": 711,
+   "label": "bad",
+   "kind": "invented book",
+   "verdict": "could not check",
+   "why": "This looks like a book. Many books are in no open index.",
+   "text": "Hayward, T. (2014). The patient city: Slowness and public space after the car. Oxford University Press."
+  },
+  {
+   "id": 714,
+   "label": "bad",
+   "kind": "invented book",
+   "verdict": "could not check",
+   "why": "This looks like a book. Many books are in no open index.",
+   "text": "Stroud E. The unread terms: Consent in the age of the scroll. MIT Press; 2019."
+  },
+  {
+   "id": 715,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 928 articles that Estuarine Coastal and Shelf Science published from 2012 to 2014, and none has this title.",
+   "text": "Silva, R., M. Jennings, and A. Qureshi. 2013. “Salt marsh accretion under repeated winter storms.” Estuarine, Coastal and Shelf Science 131: 56-65."
+  },
+  {
+   "id": 718,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 896 articles that Environment International published from 2014 to 2016, and none has this title.",
+   "text": "Bates R, Uddin K. Arsenic, tea drinking, and skin lesions in Bangladesh. Environment International. 2015;84:113-121."
+  },
+  {
+   "id": 721,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 188 articles that Journal of Marketing Research published from 2014 to 2016, and none has this title.",
+   "text": "L. M. Harding and X. Zhou, “Counterfactual thinking and regret after online returns,” Journal of Marketing Research, vol. 52, no. 6, pp. 844-858, 2015."
+  },
+  {
+   "id": 724,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 1,184 articles that Neuropsychologia published from 2011 to 2013, and none has this title.",
+   "text": "Sharp N, Kaplan R. Sarcasm comprehension after right hemisphere stroke in bilinguals. Neuropsychologia. 2012;50(14):3511-3520."
+  },
+  {
+   "id": 727,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 359 articles that Developmental Science published from 2012 to 2014, and none has this title.",
+   "text": "Kendall, R., and S. Oh. 2013. “Gaze aversion and lying in seven-year-olds.” Developmental Science 16 (6): 918-928."
+  },
+  {
+   "id": 730,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 179 articles that Journal of Environmental Psychology published from 2008 to 2010, and none has this title.",
+   "text": "Payne, D., and E. Kovacs. 2009. “Office plants and sustained attention: A within-subjects study.” Journal of Environmental Psychology 29 (4): 455-462."
+  },
+  {
+   "id": 733,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "could not check",
+   "why": "No service knows it, and no journal called “Journal of Communication” is in Crossref. Check first whether this journal exists.",
+   "text": "Barton, P. and Suleiman, A. (2015) ‘Rumor correction in refugee camps by text message’, Journal of Communication, 65(6), pp. 998-1020."
+  },
+  {
+   "id": 736,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 893 articles that Supportive Care in Cancer published from 2010 to 2012, and none has this title.",
+   "text": "Hendricks, T. and Aziz, N. (2011) ‘Turmeric gel for radiation dermatitis: A double-blind trial’, Supportive Care in Cancer, 19(10), pp. 1623-1631."
+  },
+  {
+   "id": 739,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 291 articles that Water Policy published from 2013 to 2015, and none has this title.",
+   "text": "Forbes, L., and N. Tshabalala. “Rainwater harvesting and girls' school attendance in Limpopo.” Water Policy, vol. 16, no. 5, 2014, pp. 894-909."
+  },
+  {
+   "id": 742,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 10,308 articles that Medicine & Science in Sports & Exercise published from 2018 to 2020, and none has this title.",
+   "text": "Ortega, M., J. Wells, and S. Dutta. 2019. “Gut permeability in ultramarathon runners supplemented with bovine colostrum.” Medicine & Science in Sports & Exercise 51 (8): 1703-1711."
+  },
+  {
+   "id": 745,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 657 articles that Management Science published from 2015 to 2017, and none has this title.",
+   "text": "Cunningham, R., & Vu, T. (2016). The price of patience: Queue length and tipping in coffee shops. Management Science, 62(9), 2633-2648."
+  },
+  {
+   "id": 748,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 283 articles that The Leadership Quarterly published from 2010 to 2012, and none has this title.",
+   "text": "Stewart PA, Ivanova D. Quiet leadership and voice behavior in hospital teams. The Leadership Quarterly. 2011;22(4):701-715."
+  },
+  {
+   "id": 751,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 1,517 articles that Forest Ecology and Management published from 2010 to 2012, and none has this title.",
+   "text": "Hubbard, K., & Lindqvist, T. (2011). Wood ash and mycorrhizal colonization of birch seedlings. Forest Ecology and Management, 262(8), 1521-1530."
+  },
+  {
+   "id": 754,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 119 articles that Research in Higher Education published from 2013 to 2015, and none has this title.",
+   "text": "Larsen, E., et al. “Peer mentoring and first-year retention among commuter students.” Research in Higher Education, vol. 55, no. 6, 2014, pp. 562-581."
+  },
+  {
+   "id": 757,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 310 articles that Ear & Hearing published from 2012 to 2014, and none has this title.",
+   "text": "E. Marsh and A. Gutierrez, “Early cochlear implantation and musical pitch in tonal language speakers,” Ear and Hearing, vol. 34, no. 5, pp. 612-622, 2013."
+  },
+  {
+   "id": 760,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 297 articles that Journal of Educational Psychology published from 2016 to 2018, and none has this title.",
+   "text": "Price, D. L., and K. Nakamura. “Handwriting fluency and working memory in second grade.” Journal of Educational Psychology, vol. 109, no. 6, 2017, pp. 802-815."
+  },
+  {
+   "id": 763,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 3,456 articles that Vaccine published from 2013 to 2015, and none has this title.",
+   "text": "Rahman, I. and Ward, E. (2014) ‘Hepatitis B vaccine hesitancy among dental students in five countries’, Vaccine, 32(38), pp. 4901-4907."
+  },
+  {
+   "id": 766,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 502 articles that Child Development published from 2014 to 2016, and none has this title.",
+   "text": "Brennan, K. L., and M. Sato. 2015. “Bilingual siblings and the speed of vocabulary growth in early childhood.” Child Development 86 (5): 1471-1486."
+  },
+  {
+   "id": 769,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 1,867 articles that BJOG An International Journal of Obstetrics & Gynaecology published from 2014 to 2016, and none has this title.",
+   "text": "E. A. Swanson and P. Bose, “Antenatal yoga and the length of the second stage of labour,” BJOG: An International Journal of Obstetrics & Gynaecology, vol. 122, no. 11, pp. 1502-1510, 2015."
+  },
+  {
+   "id": 772,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 5,352 articles that JAMA published from 2019 to 2021, and none has this title.",
+   "text": "Moretti, G., Shaw, L. and Banerjee, A. (2020) ‘Remote triage of chest pain by smartphone electrocardiography: A randomized trial’, JAMA, 323(14), pp. 1368-1377."
+  },
+  {
+   "id": 775,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 1,736 articles that Diabetes Research and Clinical Practice published from 2012 to 2014, and none has this title.",
+   "text": "Goodwin, M. L., and S. Haddad. “Prayer times and glycemic control among adolescents with type 1 diabetes.” Diabetes Research and Clinical Practice, vol. 101, no. 3, 2013, pp. 288-295."
+  },
+  {
+   "id": 778,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 1,146 articles that Gut published from 2015 to 2017, and none has this title.",
+   "text": "Glover, C., and N. Petit. 2016. “Oral vancomycin before colectomy and pouchitis risk.” Gut 65 (7): 1159-1166."
+  },
+  {
+   "id": 781,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 1,019 articles that Soil Biology and Biochemistry published from 2016 to 2018, and none has this title.",
+   "text": "Bauer, T. and Chukwu, E. (2017) ‘Coffee husk biochar and nitrous oxide from tropical Oxisols’, Soil Biology and Biochemistry, 113, pp. 82-91."
+  },
+  {
+   "id": 784,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 120 articles that Journal of Empirical Legal Studies published from 2010 to 2012, and none has this title.",
+   "text": "Benson S, Kruger L. Forgiveness norms and small claims litigation. Journal of Empirical Legal Studies. 2011;8(4):760-789."
+  },
+  {
+   "id": 787,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 182 articles that Law & Society Review published from 2008 to 2010, and none has this title.",
+   "text": "Dawson, E. R.. 2009. “Silence as evidence in nineteenth-century courtrooms.” Law & Society Review 43 (3): 489-516."
+  },
+  {
+   "id": 790,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 1,607 articles that Transfusion published from 2017 to 2019, and none has this title.",
+   "text": "Blake, C., and H. Farah. 2018. “Hemoglobin recovery after blood donation in endurance-trained women.” Transfusion 58 (10): 2391-2399."
+  },
+  {
+   "id": 793,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 1,066 articles that Transportation Research Part C Emerging Technologies published from 2019 to 2021, and none has this title.",
+   "text": "Novak, P., Reyes, M. and Turner, L. (2020) ‘Graph kernels for forecasting bicycle demand under rain’, Transportation Research Part C: Emerging Technologies, 118, pp. 102711."
+  },
+  {
+   "id": 796,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 993 articles that Cement and Concrete Composites published from 2019 to 2021, and none has this title.",
+   "text": "Maxwell, A., and D. Tiwari. “Self-healing asphalt with steel wool from waste tires.” Cement and Concrete Composites, vol. 112, 2020, pp. 103671."
+  },
+  {
+   "id": 799,
+   "label": "bad",
+   "kind": "invented article",
+   "verdict": "not found",
+   "why": "Crossref lists 204 articles that Information Systems Research published from 2012 to 2014, and none has this title.",
+   "text": "J. McCarthy and B. Aydin, “Trust repair after data breaches in online banking,” Information Systems Research, vol. 24, no. 4, pp. 1045-1062, 2013."
+  },
+  {
+   "id": 801,
+   "label": "bad",
+   "kind": "invented article in an invented journal",
+   "verdict": "could not check",
+   "why": "No service knows it, and no journal called “International Journal of Generative Pedagogy” is in Crossref. Check first whether this journal exists.",
+   "text": "Ingram, E., and M. Sow. “Prompt literacy among trainee teachers.” International Journal of Generative Pedagogy, vol. 2, 2021, pp. 1-18."
+  },
+  {
+   "id": 804,
+   "label": "bad",
+   "kind": "invented article in an invented journal",
+   "verdict": "could not check",
+   "why": "No service knows it, and no journal called “Journal of Virtual Community Psychology” is in Crossref. Check first whether this journal exists.",
+   "text": "Neal, T. and Sari, D. (2012) ‘Narrative identity in online support groups’, Journal of Virtual Community Psychology, 4(3), pp. 177-195."
+  },
+  {
+   "id": 807,
+   "label": "bad",
+   "kind": "invented article in an invented journal",
+   "verdict": "could not check",
+   "why": "No service knows it, and no journal called “European Archives of Interactive Rehabilitation” is in Crossref. Check first whether this journal exists.",
+   "text": "Chandler A, Mueller J. Gamified rehabilitation after ankle sprain. European Archives of Interactive Rehabilitation. 2019;23(2):145-156."
+  },
+  {
+   "id": 810,
+   "label": "bad",
+   "kind": "invented article in an invented journal",
+   "verdict": "could not check",
+   "why": "No service knows it, and no journal called “International Review of Sustainable Grid Science” is in Crossref. Check first whether this journal exists.",
+   "text": "Tucker, J., and F. Iqbal. “Resilience metrics for rural microgrids.” International Review of Sustainable Grid Science, vol. 9, no. 2, 2016, pp. 88-104."
+  },
+  {
+   "id": 811,
+   "label": "bad",
+   "kind": "invented conference paper",
+   "verdict": "could not check",
+   "why": "This looks like a conference paper. Many proceedings are in no open index.",
+   "text": "Malone, C., & Verma, K. (2018). Learning to defer to tired experts. In Proceedings of the 35th International Conference on Machine Learning (pp. 3391-3400)."
+  },
+  {
+   "id": 814,
+   "label": "bad",
+   "kind": "invented conference paper",
+   "verdict": "could not check",
+   "why": "This looks like a conference paper. Many proceedings are in no open index.",
+   "text": "J. Blackwell and H. Tan, “Bandit scheduling of hospital elevators,” in Proceedings of the AAAI Conference on Artificial Intelligence, vol. 30, pp. 1602-1608, 2016."
+  },
+  {
+   "id": 817,
+   "label": "bad",
+   "kind": "invented conference paper",
+   "verdict": "could not check",
+   "why": "No service knows it, and no journal called “Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition” is in Crossref. Check first whether this journal exists.",
+   "text": "Sullivan, R., and D. Choi. “Neural radiance caching for shadow puppetry capture.” Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2021, pp. 11204-11213."
+  },
+  {
+   "id": 820,
+   "label": "bad",
+   "kind": "invented conference paper",
+   "verdict": "could not check",
+   "why": "This looks like a conference paper. Many proceedings are in no open index.",
+   "text": "Knight, S. and Zhao, P. (2019) ‘Query sketches for join-heavy telemetry’, Proceedings of the 2019 International Conference on Management of Data, pp. 903-918."
+  },
+  {
+   "id": 823,
+   "label": "real",
+   "kind": "real, full first names",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/s0924-7963(97)00019-5",
+   "text": "D.C. Biggs and L.L. Sanchez. Nutrient enhanced primary productivity of the Texas-Louisiana continental shelf. Journal of Marine Systems, 11(3-4):237-247, 1997."
+  },
+  {
+   "id": 826,
+   "label": "real",
+   "kind": "real, full first names",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1016/j.jpurol.2018.08.021",
+   "text": "R.L.P. Nascimento, I.M. de Andrade Mesquita, R. Gondim, R.A.A.C. dos Apóstolos, M.B. Toralles, L.B. de Oliveira, A.K. Canguçu-Campinho, and U. Barroso. Gender identity in patients with 5-alpha reductase deficiency raised as females. Journal of Pediatric Urology, 14(5):419.e1-419.e6, 2018."
+  },
+  {
+   "id": 829,
+   "label": "real",
+   "kind": "real, full first names",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.3389/fpls.2016.00560",
+   "text": "Zuzana Jendželovská, Rastislav Jendželovský, Barbora Kuchárová, and Peter Fedoročko. Hypericin in the Light and in the Dark: Two Sides of the Same Coin. Frontiers in Plant Science, 7, 2016."
+  },
+  {
+   "id": 832,
+   "label": "real",
+   "kind": "real, full first names",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.14336/ad.2015.1022",
+   "text": "Amelia Maria Gaman, Adriana Uzoni, Aurel Popa-Wagner, Anghel Andrei, and Eugen-Bogdan Petcu. The Role of Oxidative Stress in Etiopathogenesis of Chemotherapy Induced Cognitive Impairment (CICI)-“Chemobrain”. Aging and disease, 7(3):307, 2016."
+  },
+  {
+   "id": 835,
+   "label": "real",
+   "kind": "real, full first names",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1080/18186874.2010.500034",
+   "text": "Abdel Salam Sidahmed. Institutional reform and political party engagement: Challenges to democratic transformation in post-CPA Sudan. International Journal of African Renaissance Studies - Multi-, Inter- and Transdisciplinarity, 5(1):19-35, 2010."
+  },
+  {
+   "id": 838,
+   "label": "real",
+   "kind": "real, full first names",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.3189/172756411799096330",
+   "text": "Douglas J. Brinkerhoff, Toby W. Meierbachtol, Jesse V. Johnson, and Joel T. Harper. Sensitivity of the frozen/melted basal boundary to perturbations of basal traction and geothermal heat flux: Isunnguata Sermia, western Greenland. Annals of Glaciology, 52(59):43-50, 2011."
+  },
+  {
+   "id": 841,
+   "label": "real",
+   "kind": "real, full first names",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.2995/jacsurg.19.693",
+   "text": "Jun Ohsugi, Ryuzo Kanno, Koichi Fujiu, Hiroyuki Suzuki, Yutaka Shio, Mitsunori Higuthi, and Mitsukazu Gotoh. A case of pleural metastasis from breast cancer with 16-year disease-free interval. The Journal of the Japanese Associtation for Chest Surgery, 19(5):693-696, 2005."
+  },
+  {
+   "id": 844,
+   "label": "real",
+   "kind": "real, full first names",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1109/ohan.1993.588652",
+   "text": "R.Y. Hussain. Network requirements for open access networks. In Proceedings of 5th Conference on Optical Hybrid Access Networks, pages 7.04/01-7.04/04, 1993."
+  },
+  {
+   "id": 847,
+   "label": "real",
+   "kind": "real, full first names",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.2118/22911-ms",
+   "text": "G. S. Penny, M. W. Conway, and R. McBane. Coordinated Laboratory Studies in Support of Hydraulic Fracturing of Coalbed Methane. In SPE Annual Technical Conference and Exhibition, 1991."
+  },
+  {
+   "id": 850,
+   "label": "real",
+   "kind": "real, full first names",
+   "verdict": "found",
+   "why": "",
+   "match": "https://doi.org/10.1002/pen.21661",
+   "text": "Alireza Javadi, Adam J. Kramschuster, Srikanth Pilla, Jungjoo Lee, Shaoqin Gong, and Lih‐Sheng Turng. Processing and characterization of microcellular PHBV/PBAT blends. Polymer Engineering & Science, 50(7):1440-1448, 2010."
+  }
+ ]
+}

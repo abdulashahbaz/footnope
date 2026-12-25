@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { checkAll, checkReference, DETAILS, FOUND, NOT_FOUND, UNCHECKED } from "../skills/footnope/scripts/check.mjs";
+import { checkAll, checkReference, compare, DETAILS, FOUND, NOT_FOUND, UNCHECKED } from "../skills/footnope/scripts/check.mjs";
 import { parseReference } from "../skills/footnope/scripts/parse.mjs";
 import { Services } from "../skills/footnope/scripts/services.mjs";
 import { world } from "./world.mjs";
@@ -123,4 +123,9 @@ test("a journal that the journal search does not show is found through its artic
   const r = await setup({ hidden: true }).check(INVENTED);
   assert.equal(r.verdict, NOT_FOUND);
   assert.match(r.reason, /270 articles that Journal of Marriage and Family/);
+});
+test("a title may be cited without its long subtitle", () => {
+  const rec = { title: "The Tragedy of the Commons: The population problem has no technical solution; it requires a fundamental extension in morality.", authors: [{ family: "Hardin", given: "Garrett" }], years: [1968], venue: ["Science"], volume: "162", pages: "1243-1248", type: "journal-article" };
+  assert.equal(compare(parseReference("Hardin, G. (1968). The tragedy of the commons. Science, 162(3859), 1243-1248."), rec).kind, "same");
+  assert.equal(compare(parseReference("Hardin, G. (1968). The tragedy of the oceans. Science, 162(3859), 1243-1248."), rec).kind, "details");
 });
