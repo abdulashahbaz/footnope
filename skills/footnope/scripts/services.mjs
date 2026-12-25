@@ -25,8 +25,8 @@ class Queue {
 
 export class Services {
   // cache: { get(key), set(key, value) }. mailto and openalexKey belong to the person who runs the tool and are off by default.
-  constructor({ cache, mailto, openalexKey, offline = false, browser = false, fetch: f = globalThis.fetch, disable = [] } = {}) {
-    Object.assign(this, { cache, mailto, openalexKey, offline, browser, fetch: (...a) => f(...a), disable: new Set(disable) });
+  constructor({ cache, mailto, openalexKey, offline = false, browser = false, fetch: f = globalThis.fetch, disable = [], pause = 1500 } = {}) {
+    Object.assign(this, { cache, mailto, openalexKey, offline, browser, pause, fetch: (...a) => f(...a), disable: new Set(disable) });
     this.queues = {
       Crossref: new Queue("Crossref", mailto ? 350 : 1000),   // 1 query a second without an address, 3 with one
       DataCite: new Queue("DataCite", 700),                     // 500 in 5 minutes
@@ -64,10 +64,10 @@ export class Services {
           this.failed[service] = `answered with status ${r.status}`;
           if (![429, 500, 502, 503, 504].includes(r.status)) return { ok: false };
           const after = Math.min(+r.headers.get("retry-after") || 0, 30) * 1000;
-          await sleep(Math.max(after, 1500 * 2 ** attempt));
+          await sleep(Math.max(after, this.pause * 2 ** attempt));
         } catch (e) {
           this.failed[service] = e?.name === "TimeoutError" ? "did not answer in time" : "could not be reached";
-          if (attempt < 2) await sleep(1000 * 2 ** attempt);
+          if (attempt < 2) await sleep(this.pause * 2 ** attempt);
         }
       }
       q.failures++;

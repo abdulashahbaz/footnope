@@ -1,0 +1,96 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { checkAll, checkReference, DETAILS, FOUND, NOT_FOUND, UNCHECKED } from "../skills/footnope/scripts/check.mjs";
+import { parseReference } from "../skills/footnope/scripts/parse.mjs";
+import { Services } from "../skills/footnope/scripts/services.mjs";
+import { world } from "./world.mjs";
+
+function setup(options) {
+  const w = world(options);
+  const s = new Services({ fetch: w.fetch, pause: 1 });
+  for (const q of Object.values(s.queues)) q.gap = 0;
+  return { ...w, services: s, check: (text) => checkReference(parseReference(text), s) };
+}
+const FAMILY = "Garcia, A., Miller, T., & Okoye, I. (2014). Work schedules and family meals: A longitudinal study of parents. Journal of Marriage and Family, 76(2), 500-515.";
+const INVENTED = "Whitfield, R. T., & Osei, M. K. (2018). Parental night shifts and the emotional climate of shared breakfasts. Journal of Marriage and Family, 80(4), 912-929.";
+
+test("a correct reference is found", async () => {
+  const r = await setup().check(FAMILY);
+  assert.equal(r.verdict, FOUND);
+  assert.equal(r.match.url, "https://doi.org/10.1111/jomf.12100");
+});
+test("small typing errors do not matter", async () => {
+  assert.equal((await setup().check(FAMILY.replace("longitudinal", "longitudnal").replace("schedules", "schedule"))).verdict, FOUND);
+});
+test("a wrong year is named", async () => {
+  const r = await setup().check(FAMILY.replace("2014", "2009"));
+  assert.equal(r.verdict, DETAILS);
+  assert.match(r.problems[0].text, /the record says 2014, the reference says 2009/);
+});
+test("one year off is normal, online and print often differ", async () => {
+  assert.equal((await setup().check(FAMILY.replace("2014", "2015"))).verdict, FOUND);
+});
+test("other authors are named", async () => {
+  const r = await setup().check(FAMILY.replace("Garcia, A., Miller, T., & Okoye, I.", "Brown, K., Smith, L., & Chen, P."));
+  assert.equal(r.verdict, DETAILS);
+  assert.equal(r.problems[0].kind, "authors");
+});
+test("a DOI that belongs to another work is named", async () => {
+  const r = await setup().check(`${FAMILY} https://doi.org/10.1038/nature14539`);
+  assert.equal(r.verdict, DETAILS);
+  assert.match(r.problems[0].text, /belongs to another work: “Deep learning”/);
+});
+test("an invented article in a journal that is covered is not found, and the reason is a count", async () => {
+  const r = await setup().check(INVENTED);
+  assert.equal(r.verdict, NOT_FOUND);
+  assert.match(r.reason, /Crossref lists 270 articles that Journal of Marriage and Family published from 2017 to 2019, and none has this title/);
+});
+
+// The next tests guard the worst error: accusing a real reference.
+for (const host of ["crossref", "ebi.ac.uk"]) test(`nothing is "not found" while ${host} is down`, async () => {
+  const s = setup({ down: [host] });
+  const r = await s.check(INVENTED);
+  assert.equal(r.verdict, UNCHECKED);
+  assert.match(r.reason, /Not every service answered/);
+});
+test("a journal with thin coverage proves nothing", async () => {
+  const r = await setup().check("Whitfield, R. T., & Osei, M. K. (2017). Parental night shifts and the emotional climate of shared breakfasts. Journal of Thin Coverage, 8(4), 12-29.");
+  assert.equal(r.verdict, UNCHECKED);
+});
+test("an unknown journal proves nothing", async () => {
+  const r = await setup().check("Whitfield, R. T., & Osei, M. K. (2017). Parental night shifts and the emotional climate of shared breakfasts. Annals of Imaginary Breakfasts, 8(4), 12-29.");
+  assert.equal(r.verdict, UNCHECKED);
+  assert.match(r.reason, /no journal called “Annals of Imaginary Breakfasts”/);
+});
+const outside = {
+  book: "Lindqvist, A., & Moreau, P. (2014). Digital nomads before the internet. Boston: Harbor University Press.",
+  thesis: "Lindqvist, A. (2014). Digital nomads before the internet (Doctoral dissertation). University of Oslo, Norway.",
+  "web page": "World Health Organization. Coronavirus dashboard. https://covid19.who.int (accessed 3 May 2021).",
+  law: "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons. Official Journal L 119, 1-88.",
+  "German article": "Hoffmann, K. & Wagner, T. (2016). Die Bedeutung der gemeinsamen Mahlzeiten für berufstätige Eltern. Journal of Marriage and Family, 78(2), 12-29.",
+};
+for (const [kind, text] of Object.entries(outside)) test(`a ${kind} that nobody knows is "could not check"`, async () => {
+  assert.equal((await setup().check(text)).verdict, UNCHECKED);
+});
+
+test("no e-mail address and no private detail leaves the computer", async () => {
+  const s = setup();
+  await s.check(INVENTED);
+  assert.ok(s.calls.length > 2);
+  for (const c of s.calls) {
+    assert.doesNotMatch(decodeURIComponent(c.url), /@|mailto/);
+    assert.match(c.init.headers["user-agent"], /^footnope\/\d/);
+    assert.doesNotMatch(c.init.headers["user-agent"], /@/);
+  }
+});
+test("every service gets one request at a time", async () => {
+  const w = world(), open = {};
+  let most = 0;
+  const s = new Services({ fetch: async (url, init) => { const h = new URL(url).host; open[h] = (open[h] ?? 0) + 1; most = Math.max(most, open[h]); await new Promise((r) => setTimeout(r, 2)); const a = await w.fetch(url, init); open[h]--; return a; } });
+  for (const q of Object.values(s.queues)) q.gap = 0;
+  const seen = [];
+  const out = await checkAll([FAMILY, INVENTED, outside.book, FAMILY.replace("2014", "2009")].map(parseReference), s, { onResult: (i) => seen.push(i) });
+  assert.equal(most, 1);
+  assert.deepEqual(out.map((r) => r.verdict), [FOUND, NOT_FOUND, UNCHECKED, DETAILS]);
+  assert.equal(seen.length, 4);
+});

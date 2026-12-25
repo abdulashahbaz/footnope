@@ -1,0 +1,45 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { parseReference, readReferences } from "../skills/footnope/scripts/parse.mjs";
+
+const refs = [
+  "Ahmadian, M., & Patricio, P. S. (2004). Effect of panhard rod cab suspensions on heavy truck ride measurements. SAE Technical Paper Series, 12(3), 45-58.",
+  "Butterfield, J., Mawhinney, P., & Crosby, S. (2005). An integrated approach to the conceptual development of aircraft structures focusing on manufacturing simulation and cost. Journal of Aircraft, 42(1), 10-19.",
+  "Kahneman, D., & Tversky, A. (1979). Prospect theory: An analysis of decision under risk. Econometrica, 47(2), 263-291.",
+  "van der Berg, H. (2011). Soil water in the dry season. Geoderma, 160(3), 201-210. https://doi.org/10.1016/j.geoderma.2010.09.012",
+];
+const wrap = (text, indent = "") => { const out = [""]; for (const w of text.split(" ")) { if (out.at(-1).length + w.length > 60) out.push(indent + w); else out[out.length - 1] += (out.at(-1) ? " " : "") + w; } return out.join("\n"); };
+const plain = (s) => s.replace(/\s/g, "");
+const same = (text, want = refs) => assert.deepEqual(readReferences(text).map((r) => plain(r.raw)), want.map(plain));
+
+test("one reference on each line", () => same(refs.join("\n")));
+test("blank lines between", () => same(refs.map((r) => wrap(r)).join("\n\n")));
+test("hanging indent", () => same(refs.map((r) => wrap(r, "    ")).join("\n")));
+test("broken lines without any sign", () => same(refs.map((r) => wrap(r)).join("\n")));
+test("numbers in brackets", () => same(refs.map((r, i) => wrap(`[${i + 1}] ${r}`)).join("\n")));
+test("numbers with a dot", () => same(refs.map((r, i) => wrap(`${i + 1}. ${r}`)).join("\n")));
+test("all in one paragraph", () => same(refs.map((r, i) => `[${i + 1}] ${r}`).join(" ")));
+test("Markdown bullets and a heading", () => same(`# A paper\n\nText by Smith (2014).\n\n## References\n\n${refs.map((r) => `- ${r}`).join("\n")}\n`));
+test("the text before the heading and the appendix after it are left alone", () => same(`Introduction\nAs Jones (1999) wrote, it rains.\n\nReferences\n${refs.join("\n")}\n\nAppendix A\nMore text.`));
+test("words that a PDF broke with a hyphen", () => {
+  const [r] = readReferences("References\n[1] Kahneman, D., & Tversky, A. (1979). Prospect theory: An analy-\nsis of decision under risk. Econometrica, 47(2), 263-291.");
+  assert.match(r.raw, /An analysis of decision/);
+});
+test("BibTeX", () => {
+  const [r] = readReferences('@article{lecun, title={Deep {L}earning}, author={LeCun, Yann and Bengio, Yoshua and Hinton, Geoffrey}, journal={Nature}, volume=521, pages={436--444}, year={2015}, doi={10.1038/nature14539}}');
+  assert.deepEqual([r.title, r.year, r.doi, r.venue, r.authors.length, r.type], ["Deep Learning", 2015, "10.1038/nature14539", "Nature", 3, "article"]);
+});
+
+const read = {
+  APA: refs[2],
+  MLA: "Kahneman, Daniel, and Amos Tversky. “Prospect Theory: An Analysis of Decision under Risk.” Econometrica, vol. 47, no. 2, 1979, pp. 263-91.",
+  Chicago: "Kahneman, Daniel, and Amos Tversky. 1979. “Prospect Theory: An Analysis of Decision under Risk.” Econometrica 47 (2): 263-91.",
+  IEEE: "D. Kahneman and A. Tversky, “Prospect theory: An analysis of decision under risk,” Econometrica, vol. 47, no. 2, pp. 263-291, 1979.",
+  Vancouver: "Kahneman D, Tversky A. Prospect theory: an analysis of decision under risk. Econometrica. 1979;47(2):263-91.",
+  Harvard: "Kahneman, D. and Tversky, A. (1979) ‘Prospect theory: an analysis of decision under risk’, Econometrica, 47(2), pp. 263-291.",
+};
+for (const [style, text] of Object.entries(read)) test(`${style} is taken apart`, () => {
+  const r = parseReference(text);
+  assert.equal(r.title.toLowerCase().replace(/[,.]$/, ""), "prospect theory: an analysis of decision under risk");
+  assert.deepEqual([r.year, r.volume, r.type, /^Econometrica/.test(r.venue), /Kahneman/.test(r.authors[0])], [1979, "47", "article", true, true]);
+});
