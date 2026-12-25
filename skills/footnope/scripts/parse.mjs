@@ -287,7 +287,8 @@ export function parseReference(input) {
   if (ref.url && /doi\.org\//i.test(ref.url)) ref.url = null;
 
   // Text without links and access dates, for everything that follows.
-  const s = raw.replace(/\b(?:doi|https?|www)\b[:.]?\s*\S*(?:10\.\d{4,9}\/\S+)?/gi, " ").replace(DOI, " ").replace(/\b(?:retrieved|accessed|zugriff|consulté|cited|last checked|visited)(?: on)?[^.;)\]]*?\b20\d\d\b(?:,? from)?[^\s]*/gi, " ").replace(/\s+/g, " ").trim();
+  const s = raw.replace(/\b(?:doi|https?|www)\b[:.]?\s*\S*(?:10\.\d{4,9}\/\S+)?/gi, " ").replace(DOI, " ").replace(/\b(?:retrieved|accessed|zugriff|consulté|cited|last checked|visited)(?: on)?[^.;)\]]*?\b20\d\d\b(?:,? from)?[^\s]*/gi, " ")
+    .replace(/\b(?:acesso em|acess?ado em|acedido em|consultado (?:el|en|em)|consulté le|abgerufen am|zugriff am|zuletzt|besucht am|consultato il|fecha de consulta)\b.{0,30}?\b20\d\d\b\.?/gi, " ").replace(/\b(?:disponível em|disponible en|available (?:at|from)|verfügbar unter):?(?=\s|$)/gi, " ").replace(/,?\s*\[?s\. ?[ln]\.\]?(?=[\s,.;:])/gi, "").replace(/\s+/g, " ").trim();
 
   const { names, end, etal } = readAuthors(s);
   ref.authors = names;
@@ -303,6 +304,10 @@ export function parseReference(input) {
   ref.year = ranked[0]?.y ?? null;
   ref.years = [...new Set(all.map((m) => +m[1]))];
 
+  // Physics style without a title: "A.V. Radyushkin, Phys. Rev. D 58, 114008 (1998)".
+  const bare = names.length && /^[\s,.:]*((?:\p{Lu}[\p{L}.&]*\.? ?){1,7}?)\s*,?\s*(?:vol\.? ?)?([A-H]?\d{1,4})(?:\s?\([\d-]+\))?\s*,\s*(?:pp?\.? ?)?([A-Z]?\d{1,7})(?:\s?[-–]\s?\w+)?\s*,?\s*\((1[5-9]\d\d|20\d\d)\)/u.exec(s.slice(end));
+  if (bare) return Object.assign(ref, { title: "", titleSure: false, venue: bare[1].trim(), volume: bare[2], pages: bare[3], year: +bare[4], type: "article", lang: "en" });
+
   // Title: quoted, or after the bracketed year, or the sentence after the authors.
   let title = "", rest = "", sure = false;
   const q = /(?:^|[\s,.(])["“„«]\s?(.{12,400}?)[,.?!]?\s?["”“»](?=[\s,.;:]|$)/u.exec(s) ?? /(?:^|[\s,.])[‘'](\p{Lu}.{15,400}?)[,.?!]?['’](?=[\s,.;]\s?|$)(?! \p{Ll})/u.exec(s);
@@ -311,7 +316,7 @@ export function parseReference(input) {
     title = q[1]; rest = s.slice(q.index + q[0].length); sure = true;
   } else {
     let from = end;
-    if (y && words(s.slice(y.at)).length > 5) { const close = /^[a-z]?[^)\s]{0,3}(?:,? [\p{L}]+\.? ?\d{0,2}(?:[-–]\d+)?)?\)?/u.exec(s.slice(y.at + 4)); from = y.at + 4 + (s[y.at - 1] === "(" ? close[0].length : 0); sure = names.length > 0 || s[y.at - 1] === "("; }
+    if (y && words(s.slice(y.at)).length > 2) { const close = /^[a-z]?[^)\s]{0,3}(?:,? [\p{L}]+\.? ?\d{0,2}(?:[-–]\d+)?)?\)?/u.exec(s.slice(y.at + 4)); from = y.at + 4 + (s[y.at - 1] === "(" ? close[0].length : 0); sure = names.length > 0 || s[y.at - 1] === "("; }
     const tail = s.slice(from).replace(/^[\s.,:;)\]]+/, "");
     const stop = sentenceEnd(tail);
     // Elsevier and physics style: only commas between title and journal.
@@ -325,12 +330,15 @@ export function parseReference(input) {
     }
     else { title = tail; }
   }
+  // "Cement chemistry, Thomas Telford": nothing follows, so the last part is the publisher.
+  const pub = !/\w/.test(rest) && /^(.*\p{L}{3,}.*\s.+?), ((?:\p{Lu}[\p{L}.&'’-]*\s?){1,5})\.?$/u.exec(title);
+  if (pub && names.length) { title = pub[1]; rest = `${pub[2]}. `; }
   title = title.replace(/\s*\[(?:internet|online|preprint|in [a-z]+|electronic version|abstract|phd|doctoral)[^\]]*\]\s*$/i, "").replace(/^[\s.,:;]+|[\s.,:;]+$/g, "").trim();
   ref.title = title;
   ref.titleSure = sure && words(title).length >= 3 && words(title).length <= 45;
   rest = rest.replace(/^[\s.,;:”"]+/, "");
 
-  const spelled = /\bvol(?:ume)?\.?\s*(\d{1,4})(?:,? (?:no|issue|iss)\.? ?(\d+))?(?:.{0,30}?\bpp?\.? ?([a-z]?\d+(?:\s?[-–—]\s?[a-z]?\d+)?))?/i.exec(rest);
+  const spelled = /\bv(?:ol(?:ume)?)?\.?\s*(\d{1,4})(?:,? (?:no|n|issue|iss)\.? ?(\d+))?(?:.{0,30}?\bpp?\.? ?([a-z]?\d+(?:\s?[-–—]\s?[a-z]?\d+)?))?/i.exec(rest);
   const v = spelled ?? /\b(\d{1,4})\s?\((?:issue |no\.? ?|suppl\.? ?)?([\w\-–/ .]{1,14})\)\s*[:,]?\s*(?:pp?\.? ?|article )?([a-z]?\d+(?:\s?[-–—]\s?[a-z]?\d+)?)?/i.exec(rest) ?? /(?:^|[\s,;.])(?!(?:1[5-9]|20)\d\d\b)(\d{1,4})()\s?[:,]\s?(?:pp?\.? ?)?([a-z]?\d+(?:\s?[-–—]\s?[a-z]?\d+)?)/i.exec(rest);
   if (v) { ref.volume = v[1]; ref.issue = v[2] || undefined; ref.pages = v[3]?.replace(/\s/g, "").replace(/[–—]/g, "-"); }
   ref.venue = venueOf(rest, v);
@@ -342,7 +350,7 @@ export function parseReference(input) {
 
 function venueOf(rest, v) {
   let t = rest.replace(/^in:?\s+/i, "");
-  const cut = [v ? t.indexOf(v[0].trim()) : -1, t.search(/[,.]?\s*(?:\bvol(?:ume)?\b|\bpp?\.|\(?\b(?:1[5-9]|20)\d\d\b|\bno\. ?\d|\bdoi\b|\bpmid\b|\d)/i)].filter((n) => n > 0);
+  const cut = [v ? t.indexOf(v[0].trim()) : -1, t.search(/[,.]?\s*(?:\bvol(?:ume)?\b|\bv\. ?\d|\bpp?\.|\(?\b(?:1[5-9]|20)\d\d\b|\bno\. ?\d|\bdoi\b|\bpmid\b|\d)/i)].filter((n) => n > 0);
   if (cut.length) t = t.slice(0, Math.min(...cut));
   return t.replace(/\s*\((?:\w+\.?|online|print)?\)?\s*$/i, "").replace(/^[\s.,;:]+|[\s,;:(]+$/g, "").replace(/\s*\[internet\]\.?$/i, "").slice(0, 160);
 }
@@ -350,7 +358,7 @@ function venueOf(rest, v) {
 function typeOf(ref, s, rest) {
   const paged = ref.volume && (ref.pages || ref.issue);
   if (/\b(?:thesis|dissertation|diss\.|ph\.?\s?d\.?,|doktorarbeit|masterarbeit|habilitation|tesis|th[eè]se de|tese de)\b/i.test(s) && !paged) return "thesis";
-  if (/\bv\.? [A-Z][a-z]+.*\b\d+ (?:U\.?\s?S\.?|F\.|S\. ?Ct)|\bU\.S\.C\b|§|\bBGBl?\b|\bEuropean (?:Parliament|Commission|Union)\b|\b(?:Directive|Regulation) (?:\(E[UC]\)|\d)|\bpatent\b|\bPublic Law\b|\bAct (?:of )?\d{4}\b/.test(s) && !paged) return "law";
+  if (/\bv\.? [A-Z][a-z]+.*\b\d+ (?:U\.?\s?S\.?|F\.|S\. ?Ct)|\bU\.S\.C\b|§|\bBGBl?\b|\bEuropean (?:Parliament|Commission|Union)\b|\b(?:Directive|Regulation) (?:\(E[UC]\)|\d)|\b[Pp]atent\b|\bPublic Law\b|\bAct (?:of )?\d{4}\b/.test(s) && !paged) return "law";
   if (ref.arxiv || /\b(?:arxiv|biorxiv|medrxiv|chemrxiv|psyarxiv|osf preprints|research square|ssrn)\b/i.test(s)) return "preprint";
   if (/\b(?:abstract|suppl(?:ement)?\.?|poster|letter to the editor)\b/i.test(rest) && !ref.doi) ref.minor = true;
   if (REAL_JOURNAL.test(rest)) return "article";

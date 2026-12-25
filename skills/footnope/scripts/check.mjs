@@ -57,7 +57,9 @@ export function compare(ref, rec) {
   const years = rec.years ?? [];
   c.year = !ref.year || !years.length ? "unknown" : near(ref.year, years) || ref.years.some((y) => y !== ref.year && near(y, years, 0) && !new RegExp(`\\b${y}\\b`).test(ref.title ?? "")) ? "ok" : "off";
   c.venue = !ref.venue || !rec.venue?.length ? "unknown" : rec.venue.some((v) => sameJournal(ref.venue, v) || venueOverlap(ref.venue, v)) ? "ok" : "off";
-  c.slot = Boolean(ref.volume && rec.volume && ref.volume === String(rec.volume) && ref.pages && firstPage(ref.pages) === firstPage(rec.pages));
+  // Same volume and page. Some records keep the article number only in the DOI: 10.1103/PhysRevD.58.114008
+  const page = firstPage(ref.pages);
+  c.slot = Boolean(page && ref.volume && rec.volume && ref.volume.replace(/^[a-z]/i, "") === String(rec.volume) && (page === firstPage(rec.pages) || (!rec.pages && page.length > 3 && rec.doi?.endsWith(`.${page}`))));
 
   const who = people.length ? `${people[0].family}${people.length > 1 ? " and others" : ""}` : "";
   const strongTitle = c.title >= 0.9 || (c.title >= 0.8 && c.authors === "ok" && c.year !== "off");
@@ -82,8 +84,8 @@ export function compare(ref, rec) {
     c.kind = ref.lang !== "en" ? "same" : "details";
     (c.kind === "same" ? c.notes : c.problems).push({ kind: "title", text: `the record by ${who} has another title: “${rec.title}”` });
   } else if (c.slot && c.authors === "ok" && c.year === "ok") {
-    c.kind = ref.lang !== "en" ? "same" : "details";
-    (c.kind === "same" ? c.notes : c.problems).push({ kind: "title", text: `at this place in the journal the record has the title “${rec.title}”` });
+    c.kind = ref.lang !== "en" || !ref.title ? "same" : "details";
+    if (ref.title) (c.kind === "same" ? c.notes : c.problems).push({ kind: "title", text: `at this place in the journal the record has the title “${rec.title}”` });
   } else c.kind = "other";
   c.rank = (c.kind === "same" ? 100 : c.kind === "details" ? 50 : 0) + c.title * 10 - c.problems.length * 5 - c.notes.length * 2 + (c.venue === "ok" ? 2 : 0) + (c.authors === "ok" ? 2 : 0) + (c.year === "ok" ? 1 : 0);
   return c;
@@ -167,7 +169,7 @@ export async function checkReference(ref, services) {
   // 3. Does a service cover this journal in this year? Only then is silence a proof.
   let proof = null;
   const solid = ref.titleSure && content(ref.title).length >= 4 && ref.lang === "en" && !ref.minor && ref.year;
-  if (ref.type === "article" && ref.venue && ref.year && t?.kind !== "details") {
+  if (searchable && ref.type === "article" && ref.venue && ref.year && t?.kind !== "details") {
     const cover = await coverage(ref, pool, services);
     asked.add("Crossref");
     if (!cover.ok) silent.add("Crossref");
@@ -229,6 +231,7 @@ function why(ref, silent, services, badId, notes) {
   const kind = { book: "This looks like a book. Many books are in no open index", chapter: "This looks like a chapter in a book. Many are in no open index", thesis: "This looks like a thesis. Most are only in the library of the university", web: "This is a web page. Open the link yourself", law: "This looks like a law, a court decision or a patent. Scholarly services do not list them", report: "This looks like a report. Many are in no open index", conference: "This looks like a conference paper. Many proceedings are in no open index", preprint: "This looks like a preprint, but it names no number that could be checked" }[ref.type];
   if (ref.lang !== "en" && !["web", "law"].includes(ref.type)) return "No service knows it, but works in this language are only partly covered.";
   if (kind) return `${kind}.`;
+  if (!ref.title) return "The entry has no title that could be compared, and no record fits its journal, volume and page.";
   if (ref.minor) return "Abstracts, letters and supplements are often not listed one by one.";
   const journal = notes.find((n) => /^no journal called|^Crossref has too few/.test(n));
   if (journal) return `No service knows it, and ${journal}${journal.startsWith("no") ? ". Check first whether this journal exists" : ", so this is no proof"}.`;

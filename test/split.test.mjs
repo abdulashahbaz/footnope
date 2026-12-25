@@ -43,3 +43,14 @@ for (const [style, text] of Object.entries(read)) test(`${style} is taken apart`
   assert.equal(r.title.toLowerCase().replace(/[,.]$/, ""), "prospect theory: an analysis of decision under risk");
   assert.deepEqual([r.year, r.volume, r.type, /^Econometrica/.test(r.venue), /Kahneman/.test(r.authors[0])], [1979, "47", "article", true, true]);
 });
+
+test("awkward entries from real papers", () => {
+  const phys = parseReference("[7] A.V. Radyushkin, Phys. Rev. D 58, 114008 (1998)");
+  assert.deepEqual([phys.title, phys.venue, phys.volume, phys.pages, phys.year, phys.type], ["", "Phys. Rev. D", "58", "114008", 1998, "article"]);
+  const abnt = parseReference("PONTES JÚNIOR, J.; TÁLAMO, M. F. M. Alfabetização digital: proposição de parâmetros. Informação & Sociedade, [s.l.], v. 19, n. 2, p. 81-98, 2009. Disponível em: http://www.brapci.ufpr.br/x.php?dd0=1. Acesso em: 13 ago. 2019.");
+  assert.deepEqual([abnt.year, abnt.volume, abnt.venue], [2009, "19", "Informação & Sociedade"]);
+  assert.notEqual(abnt.lang, "en");
+  const book = parseReference("Taylor, H.F.W. (1997). Cement Chemistry, Thomas Telford.");
+  assert.deepEqual([book.title, book.year], ["Cement Chemistry", 1997]);
+  assert.equal(parseReference("Hunkeler, D.J. (2003). Polymer flocculants with improved dewatering characteristics. (6,667,374 B1), U.S. Patent.").type, "law");
+});
