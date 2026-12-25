@@ -241,7 +241,8 @@ async function coverage(ref, pool, services) {
   const window = [];
   for (let y = ref.year - 5; y <= ref.year + 5; y++) if (j.perYear[y]) window.push(j.perYear[y]);
   const usual = window.sort((a, b) => a - b)[Math.floor(window.length / 2)] ?? 0;
-  const enough = [ref.year - 1, ref.year, ref.year + 1].every((y) => (j.perYear[y] ?? 0) >= Math.max(8, usual * 0.4) || y > new Date().getFullYear() - 1);
+  const now = new Date().getFullYear();   // the running year is not complete yet
+  const enough = [ref.year - 1, ref.year, ref.year + 1].every((y) => y > now || (j.perYear[y] ?? 0) >= (y === now ? 8 : Math.max(8, usual * 0.4)));
   const cited = words(ref.venue).join("") === words(j.title).join("");
   return { ok: true, journal: cited ? ref.venue : j.title, issn: j.issn[0], count, enough };
 }
