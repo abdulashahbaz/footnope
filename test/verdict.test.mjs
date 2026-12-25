@@ -67,6 +67,10 @@ test("a copy that somebody registered years later does not make the year wrong",
   assert.equal(r.verdict, FOUND);
   assert.match(r.notes.join(), /the record says 2025/);
 });
+test("a similar title by the same author in another journal is not taken for the same work", async () => {
+  const r = await setup().check("Garcia, A., Miller, T., & Okoye, I. (2014). Work schedules and family dinners: A cross-sectional study of parents. Annals of Imaginary Breakfasts, 6(2), 5-15.");
+  assert.equal(r.verdict, UNCHECKED);
+});
 const outside = {
   book: "Lindqvist, A., & Moreau, P. (2014). Digital nomads before the internet. Boston: Harbor University Press.",
   thesis: "Lindqvist, A. (2014). Digital nomads before the internet (Doctoral dissertation). University of Oslo, Norway.",

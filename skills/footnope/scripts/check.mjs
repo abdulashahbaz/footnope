@@ -80,7 +80,7 @@ export function compare(ref, rec) {
     // Same title, other people, other year: a namesake and not this work.
     const namesake = c.authors === "none" && (c.year === "off" || bookish || content(rec.title).length < 5) && !c.slot;
     c.kind = namesake && (content(rec.title).length < 6 || bookish) ? "other" : c.problems.length ? "details" : "same";
-  } else if ((c.title >= 0.45 || tooLong) && ["ok", "order"].includes(c.authors) && c.year === "ok" && (tooLong || c.venue === "ok" || c.slot || c.title >= 0.6)) {
+  } else if ((c.title >= 0.45 || tooLong) && ["ok", "order"].includes(c.authors) && c.year === "ok" && (tooLong || c.venue === "ok" || c.slot)) {
     c.kind = ref.lang !== "en" ? "same" : "details";
     (c.kind === "same" ? c.notes : c.problems).push({ kind: "title", text: `the record by ${who} has another title: “${rec.title}”` });
   } else if (c.slot && c.authors === "ok" && c.year === "ok") {
