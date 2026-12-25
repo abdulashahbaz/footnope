@@ -233,3 +233,19 @@ function why(ref, silent, services, badId, notes) {
   if (!ref.titleSure) return "The title could not be read with certainty.";
   return "No service knows it, but that proves nothing for this kind of work.";
 }
+
+// Checks a list. Several references are in work at once, but every service still gets one request at a time.
+export async function checkAll(refs, services, { atOnce = 6, onResult = () => {} } = {}) {
+  const results = new Array(refs.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < refs.length) {
+      const i = next++;
+      try { results[i] = await checkReference(refs[i], services); }
+      catch (e) { results[i] = { verdict: UNCHECKED, reason: `This entry could not be handled (${e.message}).`, problems: [], notes: [], asked: [], silent: [] }; }
+      onResult(i, results[i]);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(atOnce, refs.length) }, worker));
+  return results;
+}

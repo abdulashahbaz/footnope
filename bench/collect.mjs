@@ -16,6 +16,7 @@ async function get(url) {
       const r = await fetch(url, { headers: ua, signal: AbortSignal.timeout(120000) });
       if (r.ok) return (await r.json()).message;
       console.error(r.status, url.slice(0, 120));
+      if (r.status !== 429 && r.status < 500) return null;   // our mistake, asking again will not help
     } catch (e) { console.error(String(e)); }
     await wait(5000 * (i + 1));
   }
@@ -36,7 +37,7 @@ for (const [i, type] of ["journal-article", "journal-article", "journal-article"
   const f = new URL(`works-${i}.json`, dir);
   if (existsSync(f)) continue;
   const [from, to] = [["1990", "2005"], ["2006", "2014"], ["2015", "2021"]][i % 3];
-  const m = await get(`https://api.crossref.org/works?filter=type:${type},has-references:true,from-pub-date:${from},until-pub-date:${to}&sample=80&select=DOI,title,subtitle,author,publisher,container-title,short-container-title,issued,published-print,volume,issue,page,type,language`);
+  const m = await get(`https://api.crossref.org/works?filter=type:${type},has-references:true,from-pub-date:${from},until-pub-date:${to}&sample=80&select=DOI,title,subtitle,author,publisher,container-title,short-container-title,issued,published-print,volume,issue,page,type`);
   if (m) writeFileSync(f, JSON.stringify(m.items));
   console.log("works", i, type, m?.items.length);
   await wait(1500);

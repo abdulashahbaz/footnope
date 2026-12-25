@@ -1,0 +1,186 @@
+# References that do not exist. Written by a language model (Claude) for this
+# test, in the way such models invent them: real journals, plausible volumes
+# and pages, common surnames. No real person is meant.
+# type | authors | year | title | journal, conference or publisher | volume | issue | pages
+article | Carter, J. M.; Nguyen, T. H. | 2017 | Weekend catch-up sleep and glycemic variability in shift-working nurses | Diabetes Care | 40 | 9 | 1214-1221
+article | Okafor, C.; Lindgren, S.; Patel, R. | 2019 | Kitchen lighting and unplanned snacking: Evidence from a field experiment | Appetite | 138 | 2 | 45-53
+article | Brennan, K. L.; Sato, M. | 2015 | Bilingual siblings and the speed of vocabulary growth in early childhood | Child Development | 86 | 5 | 1471-1486
+article | Hughes, D.; Alvarez, P.; Kim, S. | 2018 | Urban tree loss and asthma admissions in midsized cities | Environmental Health Perspectives | 126 | 7 | 077004
+article | Walker, R. J. | 2012 | The rhetoric of apology in corporate recall letters | Journal of Business Communication | 49 | 3 | 211-233
+article | Moretti, G.; Shaw, L.; Banerjee, A. | 2020 | Remote triage of chest pain by smartphone electrocardiography: A randomized trial | JAMA | 323 | 14 | 1368-1377
+article | Fischer, H.; Oduya, N. | 2016 | Soil crust recovery after drought in temperate vineyards | Geoderma | 272 | 1 | 88-97
+article | Larsen, E.; Cho, Y.; Mitchell, B. | 2014 | Peer mentoring and first-year retention among commuter students | Research in Higher Education | 55 | 6 | 562-581
+article | Whitman, A.; Desai, V. | 2013 | Metformin timing and postprandial lipid clearance in older adults | The Journal of Clinical Endocrinology & Metabolism | 98 | 8 | 3344-3352
+article | Romero, L.; Beck, T.; Hassan, F. | 2021 | Shared gardens and neighborhood trust after flooding | Landscape and Urban Planning | 207 | 3 | 104012
+article | Stewart, P. A.; Ivanova, D. | 2011 | Quiet leadership and voice behavior in hospital teams | The Leadership Quarterly | 22 | 4 | 701-715
+article | Greene, M.; Takahashi, R.; Osei, K. | 2019 | Predicting sepsis from nursing notes with sparse attention networks | Critical Care Medicine | 47 | 11 | 1539-1546
+article | Collins, S.; Petrov, I. | 2010 | Price rounding and perceived honesty in farmers markets | Journal of Consumer Research | 37 | 2 | 318-331
+article | Barrett, N.; Lin, C.; Fraser, J. | 2018 | Microplastic ingestion by juvenile herring along the Norwegian shelf | Marine Pollution Bulletin | 134 | 1 | 102-110
+article | Dawson, E. R. | 2009 | Silence as evidence in nineteenth-century courtrooms | Law & Society Review | 43 | 3 | 489-516
+article | Mehta, S.; Grant, W.; Olsen, H. | 2016 | Early physiotherapy after rib fracture: A stepped-wedge cluster trial | BMJ | 353 | 1 | i2218
+article | Young, C.; Abebe, T. | 2015 | Mobile money and seasonal hunger in smallholder households | World Development | 74 | 1 | 233-246
+article | Novak, P.; Reyes, M.; Turner, L. | 2020 | Graph kernels for forecasting bicycle demand under rain | Transportation Research Part C: Emerging Technologies | 118 | 1 | 102711
+article | Hoffman, J.; Yilmaz, E. | 2014 | Do open offices change who speaks first? | Organization Science | 25 | 5 | 1390-1404
+article | Price, D. L.; Nakamura, K. | 2017 | Handwriting fluency and working memory in second grade | Journal of Educational Psychology | 109 | 6 | 802-815
+article | Silva, R.; Jennings, M.; Qureshi, A. | 2013 | Salt marsh accretion under repeated winter storms | Estuarine, Coastal and Shelf Science | 131 | 1 | 56-65
+article | Ellis, T.; Park, J. H. | 2018 | Citizen complaints and the timing of police body camera adoption | Criminology | 56 | 4 | 733-762
+article | Murray, S.; Delgado, F. | 2012 | Loneliness and inflammatory markers in recently widowed adults | Brain, Behavior, and Immunity | 26 | 7 | 1105-1111
+article | Kowalski, A.; Reed, B.; Amin, Z. | 2019 | Low-dose ketamine for procedural anxiety in pediatric burn care | Pediatrics | 144 | 3 | e20183921
+article | Simmons, O.; Lund, K. | 2016 | Grain boundary wetting in sodium-ion cathodes during slow cooling | Acta Materialia | 109 | 1 | 187-196
+article | Vargas, D.; Cooper, H.; Ito, N. | 2021 | Wastewater signals of influenza preceding school absences | Water Research | 201 | 1 | 117338
+article | Bennett, F.; Owusu, G. | 2008 | Remittances and housing quality in secondary cities of Ghana | Urban Studies | 45 | 12 | 2519-2541
+article | Harding, L. M.; Zhou, X. | 2015 | Counterfactual thinking and regret after online returns | Journal of Marketing Research | 52 | 6 | 844-858
+article | Perkins, G.; Salazar, J.; Meyer, U. | 2017 | Bumblebee foraging in the shadow of solar parks | Journal of Applied Ecology | 54 | 5 | 1512-1520
+article | Rahman, I.; Ward, E. | 2014 | Hepatitis B vaccine hesitancy among dental students in five countries | Vaccine | 32 | 38 | 4901-4907
+article | Foster, C. W.; Nilsson, B. | 2011 | Teacher humor and mathematics anxiety in lower secondary school | Learning and Instruction | 21 | 5 | 640-649
+article | Tran, H.; Gallagher, S.; Moore, D. | 2020 | Automated detection of retinal hemorrhage in premature infants using federated learning | Ophthalmology | 127 | 10 | 1345-1354
+article | Boyd, R. N.; Castillo, A. | 2013 | Voluntary turnover after layoffs in family firms | Academy of Management Journal | 56 | 4 | 1127-1149
+article | Webb, J.; Oyelaran, F.; Singh, P. | 2018 | Phosphorus legacy and algal bloom onset in shallow reservoirs | Limnology and Oceanography | 63 | 4 | 1622-1637
+article | Keller, M.; Tanaka, S. | 2010 | Motor imagery and grip recovery after radial nerve injury | Archives of Physical Medicine and Rehabilitation | 91 | 9 | 1388-1394
+article | Gordon, T. E.; Rossi, C. | 2016 | Municipal broadband and small business formation | Research Policy | 45 | 8 | 1589-1602
+article | Jensen, K.; Morales, E.; Byrne, A. | 2019 | Chewing gum after cesarean delivery and the return of bowel function in twin pregnancies | Obstetrics & Gynecology | 133 | 5 | 921-928
+article | Hart, B.; Suzuki, Y. | 2012 | Bargaining over household chores: A diary-based structural model | Journal of Political Economy | 120 | 5 | 881-917
+article | Fleming, A.; Botha, J. | 2015 | Groundwater nitrate and thyroid nodules in rural women | Epidemiology | 26 | 4 | 533-541
+article | Chapman, L.; Iyer, V.; Stone, D. | 2021 | Forecasting intensive care demand with hospital laundry data | PLOS ONE | 16 | 4 | e0249913
+article | Ramos, C.; Wheeler, P. | 2014 | Museum benches and the duration of attention to paintings | Psychology of Aesthetics, Creativity, and the Arts | 8 | 3 | 291-300
+article | Grady, M. J.; Lam, W. | 2017 | Cyclic loading fatigue of bamboo laminates in humid climates | Construction and Building Materials | 152 | 1 | 640-651
+article | Saunders, R.; Adeyemi, T. | 2018 | Community radio and antenatal clinic attendance in northern Nigeria | Social Science & Medicine | 211 | 1 | 164-172
+article | Burke, H.; Leung, K.; Ahmadi, S. | 2016 | Transcriptomic aging clocks in captive and wild house mice | Aging Cell | 15 | 6 | 1034-1043
+article | Payne, D.; Kovacs, E. | 2009 | Office plants and sustained attention: A within-subjects study | Journal of Environmental Psychology | 29 | 4 | 455-462
+article | Mills, G.; Hernandez, O. | 2013 | Tax amnesties and the persistence of late filing | Journal of Public Economics | 104 | 1 | 72-85
+article | Curtis, S. L.; Bhatt, N. | 2020 | Voice assistants and medication adherence after stroke | Stroke | 51 | 8 | 2417-2424
+article | Rhodes, E.; Fujita, H.; Clark, M. | 2011 | Ant colonies regulate nest humidity by moving charcoal | Animal Behaviour | 82 | 3 | 551-558
+article | Lowe, A.; Pereira, J. | 2015 | Cloud adoption and audit quality in small accounting practices | Accounting, Organizations and Society | 46 | 1 | 39-54
+article | Vaughn, T.; Mbeki, L. | 2019 | Conditional cash transfers and adolescent sleep in informal settlements | The Lancet Global Health | 7 | 10 | e1391-e1400
+article | Norris, K. P.; Wu, D. | 2012 | Superhydrophobic coatings from recycled eggshell membrane | Langmuir | 28 | 30 | 11127-11134
+article | Holt, J.; Fernandes, R. | 2017 | Dual-language street signs and perceived belonging | Language in Society | 46 | 3 | 375-398
+article | Malik, U.; Donovan, C.; Berg, S. | 2020 | Vitamin K2 and arterial stiffness in peritoneal dialysis: A crossover trial | Kidney International | 98 | 2 | 412-421
+article | Spencer, W.; Choi, E. | 2014 | Learning to rank pathology slides by teaching value | Medical Image Analysis | 18 | 7 | 1159-1171
+article | Hopkins, R.; Diallo, M. | 2016 | School uniforms and girls' secondary enrollment in Senegal | Economics of Education Review | 53 | 1 | 190-203
+article | Bishop, V.; Tan, L.; Eriksen, J. | 2018 | Thermal refuges for stream salmonids created by abandoned beaver dams | Freshwater Biology | 63 | 11 | 1409-1421
+article | Daniels, P. | 2007 | Weather metaphors in financial journalism | Discourse & Society | 18 | 6 | 735-757
+article | Marsh, E.; Gutierrez, A. | 2013 | Early cochlear implantation and musical pitch in tonal language speakers | Ear and Hearing | 34 | 5 | 612-622
+article | Nolan, S.; Hamid, R.; Vogel, T. | 2021 | Boron-doped nanodiamond electrodes for continuous cortisol sensing in sweat | Biosensors and Bioelectronics | 178 | 1 | 113041
+article | Barker, C. J.; Mwangi, P. | 2015 | Livestock theft and the spacing of settlements in pastoral Kenya | Journal of Development Economics | 115 | 1 | 98-111
+article | Flynn, M.; Santos, B. | 2019 | Telling patients about uncertainty: Trust in genetic counselling by video | Patient Education and Counseling | 102 | 9 | 1688-1696
+article | Pearson, L. K.; Demir, A. | 2010 | Childhood pets and adult blood pressure reactivity | Psychosomatic Medicine | 72 | 8 | 774-781
+article | Watts, H.; Cho, M.; Ferrari, L. | 2018 | Reinforcement learning for irrigation gates with delayed feedback | Water Resources Research | 54 | 9 | 6411-6428
+article | Lambert, D.; Obi, S. | 2016 | Night buses and late-shift employment in London | Journal of Transport Geography | 57 | 1 | 145-156
+article | Sharp, N.; Kaplan, R. | 2012 | Sarcasm comprehension after right hemisphere stroke in bilinguals | Neuropsychologia | 50 | 14 | 3511-3520
+article | Higgins, T.; Rao, S.; Lindholm, P. | 2017 | Exercise snacks and insulin sensitivity in office workers with prediabetes | Diabetologia | 60 | 12 | 2437-2446
+article | Cole, F.; Matsuda, J. | 2014 | Repair cafes and the meaning of ownership | Journal of Consumer Culture | 14 | 3 | 302-321
+article | Woods, A. B.; Gebremariam, H. | 2020 | Locust swarms and child stunting in the Horn of Africa | Global Environmental Change | 64 | 1 | 102139
+article | Reeves, C.; Pham, L. | 2011 | Anonymous grading and the gender gap in introductory physics | Physical Review Special Topics - Physics Education Research | 7 | 2 | 020112
+article | McCarthy, J.; Aydin, B. | 2013 | Trust repair after data breaches in online banking | Information Systems Research | 24 | 4 | 1045-1062
+article | Hale, G.; Mendes, C.; Roberts, I. | 2019 | Sourdough fermentation and the bioavailability of zinc in children | The American Journal of Clinical Nutrition | 109 | 6 | 1588-1597
+article | Sutton, E.; Okoro, V. | 2015 | Rooftop rainwater and enteric infection in schoolchildren | International Journal of Epidemiology | 44 | 5 | 1577-1587
+article | Drake, S. M.; Hwang, J. | 2018 | Explaining black-box triage to nurses: A think-aloud study | International Journal of Medical Informatics | 119 | 1 | 58-67
+article | Kerr, P.; Alonso, D. | 2016 | Sea level fingerprints in medieval harbour sediments | Quaternary Science Reviews | 147 | 1 | 201-214
+article | Quinn, B.; Rasheed, O. | 2009 | Dowry inflation and sibling composition in rural Punjab | Demography | 46 | 4 | 811-830
+article | Todd, W.; Mori, A.; Jacobs, K. | 2021 | Ventilation, singing, and particle decay in small choir rooms | Indoor Air | 31 | 5 | 1421-1433
+article | Francis, L.; Nowak, J. | 2014 | Spaced retrieval of foreign names in older adults | Memory & Cognition | 42 | 7 | 1090-1101
+article | Bauer, T.; Chukwu, E. | 2017 | Coffee husk biochar and nitrous oxide from tropical Oxisols | Soil Biology and Biochemistry | 113 | 1 | 82-91
+article | Parsons, H. R.; Levy, G. | 2012 | Grandmothers, distance, and the timing of second births | Population and Development Review | 38 | 3 | 463-487
+article | Maxwell, A.; Tiwari, D. | 2020 | Self-healing asphalt with steel wool from waste tires | Cement and Concrete Composites | 112 | 1 | 103671
+article | Russo, F.; Gibson, N. | 2018 | Sibling voice recognition in newborn piglets | Applied Animal Behaviour Science | 205 | 1 | 71-78
+article | Pratt, C.; Yamada, T.; Ali, M. | 2015 | Prone positioning in awake patients with severe pneumonia: A pilot study | Intensive Care Medicine | 41 | 9 | 1612-1619
+article | Benson, S.; Kruger, L. | 2011 | Forgiveness norms and small claims litigation | Journal of Empirical Legal Studies | 8 | 4 | 760-789
+article | Wolfe, J.; Zaman, R. | 2019 | Zero-tillage and earthworm corridors under maize | Agriculture, Ecosystems & Environment | 281 | 1 | 44-53
+article | Cunningham, R.; Vu, T. | 2016 | The price of patience: Queue length and tipping in coffee shops | Management Science | 62 | 9 | 2633-2648
+article | Goodwin, M. L.; Haddad, S. | 2013 | Prayer times and glycemic control among adolescents with type 1 diabetes | Diabetes Research and Clinical Practice | 101 | 3 | 288-295
+article | Erikson, D.; Vega, P.; Osborne, C. | 2021 | Low-cost acoustic monitoring of illegal logging with recycled phones | Conservation Biology | 35 | 3 | 948-958
+article | Steele, K.; Nwosu, I. | 2017 | Shared decision making and statin discontinuation in the last year of life | JAMA Internal Medicine | 177 | 10 | 1489-1496
+article | Garner, E.; Popescu, M. | 2010 | Border crossings and the price of bread | Journal of International Economics | 81 | 2 | 247-260
+article | Lyons, P.; Kang, S. | 2014 | Tactile maps and route confidence in children with low vision | Journal of Visual Impairment & Blindness | 108 | 5 | 391-404
+article | Fox, A. T.; Bergman, H. | 2018 | Spin relaxation in twisted trilayers of molybdenum disulfide | Physical Review B | 98 | 15 | 155421
+article | Hudson, G.; Amara, N. | 2012 | Reading aloud in prison: Literacy circles and institutional misconduct | Punishment & Society | 14 | 5 | 551-572
+article | Ortega, M.; Wells, J.; Dutta, S. | 2019 | Gut permeability in ultramarathon runners supplemented with bovine colostrum | Medicine & Science in Sports & Exercise | 51 | 8 | 1703-1711
+article | Klein, O.; Sharma, T. | 2016 | Learning molecular solubility from noisy textbook tables | Journal of Chemical Information and Modeling | 56 | 11 | 2162-2171
+article | Bates, R.; Uddin, K. | 2015 | Arsenic, tea drinking, and skin lesions in Bangladesh | Environment International | 84 | 1 | 113-121
+article | Shelton, J.; Mora, L. | 2020 | Humor in crisis tweets by public health agencies | Public Understanding of Science | 29 | 7 | 713-729
+article | Finch, C.; Baptiste, A. | 2008 | Carnival labor and informal credit in Port of Spain | American Ethnologist | 35 | 4 | 591-608
+article | Newton, H.; Kimura, F. | 2013 | Snowpack chemistry downwind of highway tunnels | Atmospheric Environment | 77 | 1 | 640-649
+article | Lawson, B.; Cruz, E. | 2017 | Nurse staffing and night-time noise in cardiac step-down units | American Journal of Critical Care | 26 | 4 | 295-303
+article | Strand, I.; Mahmoud, Y.; Perry, D. | 2021 | Contrastive pretraining for low-field MRI of the infant brain | NeuroImage | 237 | 1 | 118120
+article | Potter, S.; Dlamini, Z. | 2014 | Land titles and tree planting after resettlement | Land Use Policy | 38 | 1 | 604-613
+article | Griffin, W. E.; Sorensen, A. | 2011 | Mirror exposure and eating restraint in adolescent rowers | International Journal of Eating Disorders | 44 | 6 | 512-519
+article | Booth, T.; Rana, K. | 2018 | Fiber-optic sensing of root growth in compacted clay | Plant and Soil | 430 | 1 | 171-185
+article | Avery, N.; Colombo, G. | 2015 | Gestures that slow speech: Evidence from simultaneous interpreters | Journal of Memory and Language | 83 | 1 | 97-113
+article | Sheridan, M.; Tesfaye, B. | 2019 | Household solar lamps and evening study time: A cluster randomized trial | Energy Policy | 132 | 1 | 318-327
+article | Hammond, J. P.; Ikeda, R. | 2012 | Fetal growth and maternal exposure to brick kiln smoke | Environmental Research | 118 | 1 | 77-84
+article | Dixon, E.; Lopes, A. | 2016 | Status anxiety and conspicuous charity | Journal of Economic Psychology | 56 | 1 | 142-155
+article | Bright, S.; Ncube, T. | 2020 | Point-of-care ferritin testing in village clinics | Clinical Chemistry | 66 | 9 | 1188-1197
+article | Cameron, L.; Thapa, R.; Hoffmann, G. | 2017 | Glacier lake drainage and the memory of downstream villages | Climatic Change | 144 | 3 | 487-501
+article | Horton, A.; Zuniga, M. | 2013 | Speech rate and perceived competence of nonnative customer service agents | Journal of Service Research | 16 | 4 | 520-534
+article | Blake, C.; Farah, H. | 2018 | Hemoglobin recovery after blood donation in endurance-trained women | Transfusion | 58 | 10 | 2391-2399
+article | Underwood, R.; Jovanovic, P. | 2010 | Corruption perceptions and the length of public forms | Public Administration Review | 70 | 6 | 888-899
+article | Leach, D.; Mensah, K. | 2016 | Bacteriophage rinses for biofilm on urinary catheters | Journal of Hospital Infection | 94 | 3 | 249-256
+article | Schroeder, T.; Goh, W. | 2021 | Uncertainty-aware pruning of speech recognizers for hearing aids | Speech Communication | 131 | 1 | 24-36
+article | Abbott, V.; Nair, G. | 2014 | School gardens and the acceptance of bitter vegetables | Journal of Nutrition Education and Behavior | 46 | 6 | 508-516
+article | Hogan, P.; Diaz, R. | 2015 | Voting by mail and the split-ticket voter | American Journal of Political Science | 59 | 4 | 912-928
+article | Stark, M.; Bello, O. | 2019 | Predictors of wandering in dementia: A wearable sensor cohort | Alzheimer's & Dementia | 15 | 11 | 1422-1431
+article | Farrell, J.; Hayashi, M. | 2012 | Fluid inclusion evidence for repeated boiling in epithermal veins of northern Honshu | Economic Geology | 107 | 7 | 1431-1447
+article | Goldberg, E.; Mutua, J. | 2017 | Faith leaders and HIV self-testing among truck drivers | AIDS and Behavior | 21 | 12 | 3344-3353
+article | Rowe, S.; Pinto, F. | 2018 | Mindful pauses and diagnostic error in simulated emergencies | BMJ Quality & Safety | 27 | 9 | 711-719
+article | Hubbard, K.; Lindqvist, T. | 2011 | Wood ash and mycorrhizal colonization of birch seedlings | Forest Ecology and Management | 262 | 8 | 1521-1530
+article | Vance, B.; Ochieng, L. | 2020 | Teaching statistics with misprinted newspaper graphs | Journal of Statistics Education | 28 | 2 | 201-211
+article | Glover, C.; Petit, N. | 2016 | Oral vancomycin before colectomy and pouchitis risk | Gut | 65 | 7 | 1159-1166
+article | Osborn, L.; Khatun, S. | 2013 | Fish market closure and dietary diversity in the Sundarbans | Food Policy | 43 | 1 | 175-184
+article | Hicks, G.; Lehtonen, E. | 2019 | Bright light in winter classrooms and reading speed | Lighting Research & Technology | 51 | 7 | 1071-1086
+article | Barton, P.; Suleiman, A. | 2015 | Rumor correction in refugee camps by text message | Journal of Communication | 65 | 6 | 998-1020
+article | Mercer, D.; Yoon, H. | 2021 | Nanocellulose aerogels for passive cooling of vaccine boxes | Advanced Functional Materials | 31 | 33 | 2102417
+article | Everett, T.; Ramirez, C. | 2010 | Tort reform and defensive imaging in emergency departments | Health Affairs | 29 | 9 | 1711-1718
+article | Pollard, N.; Asante, D. | 2017 | Informal recyclers and the value of trust in Accra | Waste Management | 68 | 1 | 721-730
+article | Kirby, A.; Nemeth, Z. | 2014 | Sleep position and nocturnal reflux in third-trimester pregnancy | American Journal of Obstetrics and Gynecology | 211 | 5 | 524-531
+article | Rowland, H.; Achieng, M. | 2018 | Early warning of coral disease from amateur photographs | Coral Reefs | 37 | 4 | 1015-1027
+article | Doyle, F.; Karimi, B. | 2012 | Algorithmic pricing and the memory of loyal customers | Marketing Science | 31 | 5 | 783-799
+article | Whitaker, S.; Lund, O. | 2016 | Paternal leave and school performance ten years later | Journal of Labor Economics | 34 | 4 | 1021-1053
+article | Morrow, J.; Tembo, C. | 2020 | Ceramic filters with moringa coating against protozoan cysts | Journal of Water and Health | 18 | 5 | 742-753
+article | Kendall, R.; Oh, S. | 2013 | Gaze aversion and lying in seven-year-olds | Developmental Science | 16 | 6 | 918-928
+article | Swanson, E. A.; Bose, P. | 2015 | Antenatal yoga and the length of the second stage of labour | BJOG: An International Journal of Obstetrics & Gynaecology | 122 | 11 | 1502-1510
+article | Lancaster, G.; Rojas, V. | 2019 | Inferring informal bus routes from phone pings | Computers, Environment and Urban Systems | 77 | 1 | 101351
+article | Hendricks, T.; Aziz, N. | 2011 | Turmeric gel for radiation dermatitis: A double-blind trial | Supportive Care in Cancer | 19 | 10 | 1623-1631
+article | Bradshaw, M.; Kato, E. | 2017 | Family dinners in one-parent homes and adolescent help seeking | Journal of Family Psychology | 31 | 7 | 901-911
+article | Forbes, L.; Tshabalala, N. | 2014 | Rainwater harvesting and girls' school attendance in Limpopo | Water Policy | 16 | 5 | 894-909
+article | Nash, C.; Eklund, J. | 2018 | Attention residue after switching between paid platforms | Computers in Human Behavior | 87 | 1 | 340-349
+article | Beasley, R.; Mitra, A. | 2016 | Smokeless stoves and cataract incidence in hill villages | British Journal of Ophthalmology | 100 | 8 | 1108-1114
+article | Copeland, D.; Ruiz, H. | 2021 | Bicycle couriers, injury, and the design of loading zones | Accident Analysis & Prevention | 156 | 1 | 106142
+article | Walton, K.; Suzuki, A. | 2013 | Cherry blossom dates and the persistence of regional droughts | International Journal of Climatology | 33 | 13 | 2861-2873
+newjournal | Ferguson, P.; Adler, M. | 2018 | Cognitive offloading in hybrid classrooms | Journal of Advanced Learning Dynamics | 12 | 3 | 201-219
+newjournal | Tucker, J.; Iqbal, F. | 2016 | Resilience metrics for rural microgrids | International Review of Sustainable Grid Science | 9 | 2 | 88-104
+newjournal | Lowry, S.; Castro, D. | 2020 | Emotional labor in telehealth encounters | Quarterly Journal of Digital Care Practice | 5 | 1 | 33-49
+newjournal | Banks, R.; Osman, H. | 2014 | Pricing trust in peer platforms | Journal of Collaborative Market Behavior | 7 | 4 | 310-328
+newjournal | Chandler, A.; Mueller, J. | 2019 | Gamified rehabilitation after ankle sprain | European Archives of Interactive Rehabilitation | 23 | 2 | 145-156
+newjournal | Neal, T.; Sari, D. | 2012 | Narrative identity in online support groups | Journal of Virtual Community Psychology | 4 | 3 | 177-195
+newjournal | Pope, C.; Hosseini, L. | 2017 | Blockchain provenance for small fisheries | Annals of Marine Supply Analytics | 3 | 1 | 12-27
+newjournal | Ingram, E.; Sow, M. | 2021 | Prompt literacy among trainee teachers | International Journal of Generative Pedagogy | 2 | 1 | 1-18
+newjournal | Barlow, H.; Reyes, T. | 2015 | Edible coatings and avocado shelf life in informal markets | Journal of Applied Postharvest Innovation | 8 | 2 | 95-107
+newjournal | Decker, W.; Musa, A. | 2013 | Leadership humility in volunteer fire brigades | Review of Nonprofit Leadership Studies | 11 | 4 | 266-284
+conference | Wells, D.; Agarwal, N.; Brandt, S. | 2020 | Sparse mixture routing for low-resource speech translation | Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics |  |  | 4122-4133
+conference | Huang, T.; Frost, E. | 2019 | Curvature-aware dropout for graph transformers | Advances in Neural Information Processing Systems | 32 |  | 7714-7725
+conference | Malone, C.; Verma, K. | 2018 | Learning to defer to tired experts | Proceedings of the 35th International Conference on Machine Learning | 80 |  | 3391-3400
+conference | Sullivan, R.; Choi, D. | 2021 | Neural radiance caching for shadow puppetry capture | Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition |  |  | 11204-11213
+conference | Pierce, L.; Rahimi, S. | 2017 | Haptic doorways: Low-energy wayfinding for low-vision commuters | Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems |  |  | 2811-2822
+conference | Blackwell, J.; Tan, H. | 2016 | Bandit scheduling of hospital elevators | Proceedings of the AAAI Conference on Artificial Intelligence | 30 |  | 1602-1608
+conference | Reid, M.; Chowdhury, A. | 2015 | Weakly supervised parsing of handwritten recipes | Proceedings of the 2015 Conference on Empirical Methods in Natural Language Processing |  |  | 1188-1197
+conference | Knight, S.; Zhao, P. | 2019 | Query sketches for join-heavy telemetry | Proceedings of the 2019 International Conference on Management of Data |  |  | 903-918
+conference | Lindsey, F.; Kumar, V. | 2018 | Gripper morphology search with contact-implicit priors | IEEE International Conference on Robotics and Automation |  |  | 5120-5127
+conference | Cross, B.; Watanabe, K. | 2020 | Few-shot diarization of courtroom audio | Proc. Interspeech |  |  | 3051-3055
+conference | Hines, A.; Oliveira, P. | 2014 | Side channels in smart irrigation controllers | Proceedings of the 23rd USENIX Security Symposium |  |  | 641-656
+conference | Moss, G.; Jain, R. | 2021 | Calibrated abstention for legal question answering | International Conference on Learning Representations |  |  | 
+book | Hayward, T. | 2014 | The patient city: Slowness and public space after the car | Oxford University Press |  |  | 
+book | Langley, R.; Moyo, S. | 2017 | Measuring what matters in rural clinics | Cambridge University Press |  |  | 
+book | Ashford, C. | 2009 | Paper weather: A history of the forecast | University of Chicago Press |  |  | 
+book | Stroud, E. | 2019 | The unread terms: Consent in the age of the scroll | MIT Press |  |  | 
+book | Merritt, J.; Kaur, P. | 2012 | Designing gentle machines | Springer |  |  | 
+book | Vickers, D. | 2020 | After the harvest moon: Labor and migration in the northern plains | Routledge |  |  | 
+book | Halloran, M. | 2005 | Teaching with doubt | Harvard University Press |  |  | 
+book | Beckford, A.; Lind, O. | 2016 | Economics for a finite kitchen | Princeton University Press |  |  | 
+book | Rusk, P. | 2011 | Cities of salt and glass | Yale University Press |  |  | 
+book | Tillman, S. | 2018 | Statistical thinking for museum professionals | Wiley |  |  | 
+preprint | Harlow, B.; Sen, D. | 2021 | Token recycling for streaming language models | arXiv preprint arXiv:2103.09871 |  |  | 
+preprint | Foley, K.; Zhu, L. | 2020 | Provable robustness of lazy ensembles under label drift | arXiv preprint arXiv:2006.14402 |  |  | 
+preprint | Neville, S.; Gupta, R. | 2019 | Compositional priors for sketch-based retrieval | arXiv preprint arXiv:1911.07713 |  |  | 
+preprint | Orr, M.; Bianchi, F. | 2018 | Attention sinks in deep recurrent encoders | arXiv preprint arXiv:1805.02237 |  |  | 
+preprint | Tate, H.; Okonkwo, J. | 2021 | Serial interval of variant infections in university dormitories | medRxiv |  |  | 
+preprint | Weaver, C.; Lim, S. | 2020 | Nasal microbiome shifts during mask mandates | bioRxiv |  |  | 
