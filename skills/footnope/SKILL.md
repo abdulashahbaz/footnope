@@ -23,7 +23,7 @@ node "<folder of this skill>/scripts/footnope.mjs" paper.docx --json
 
 ## Report the result
 
-Each entry in the JSON has `verdict`, `problems`, `reason`, `closest` and `match.url`.
+Each entry in the JSON has `verdict`, `problems`, `reason`, `closest` and `match.url`. If `skipped` is not empty, name those lines: they stood in the list and could not be read as a reference.
 
 | verdict | say |
 |---|---|
@@ -46,7 +46,7 @@ Whenever you wrote a text with a reference list or sources from memory:
 1. Save the list to a temporary file and run the check.
 2. Take out every entry that is `not found`, together with the claim it was meant to support, or find a real source for the claim and check that one too.
 3. Correct every entry that is `details wrong` from `match`.
-4. Mark every entry that `could not check` as unverified in the text you hand over.
+4. Mark every entry with the verdict `could not check` as unverified in the text you hand over.
 5. Tell the person in one line what the check found.
 
 A reference that exists can still say something else than the text claims. This program does not read the works.

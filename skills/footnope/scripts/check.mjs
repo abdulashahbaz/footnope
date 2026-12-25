@@ -111,7 +111,7 @@ function venueOverlap(a, b) {
 const best = (ref, items) => items.map((r) => compare(ref, r)).sort((a, b) => b.rank - a.rank)[0];
 const brief = (rec) => ({ title: rec.title, authors: (rec.authors ?? []).slice(0, 6).map((a) => a.family), year: rec.years?.[0] ?? null, venue: rec.venue?.[0] ?? null, url: rec.url, source: rec.source });
 
-export async function checkReference(ref, services) {
+export async function checkReference(ref, services, list = []) {
   const pool = [], silent = new Set(), asked = new Set(), notes = [];
   const add = (name, r) => { if (r.off) return []; asked.add(name); if (!r.ok) silent.add(name); pool.push(...r.items); return r.items; };
   const top = () => best(ref, pool);
@@ -131,6 +131,8 @@ export async function checkReference(ref, services) {
       if (!ref.title && !ref.authors.length) return good({ ...c, problems: [], notes: [] });
       if (["ok", "order"].includes(c.authors) && c.year === "ok" && (ref.lang !== "en" || c.venue === "ok")) return good({ ...c, problems: ref.lang === "en" ? [{ kind: "title", text: `the DOI leads to a work of these authors with another title: “${r.item.title}”` }] : [], notes: [{ text: `the record has the title “${r.item.title}”` }] });
       badId = { kind: "doi", text: `the DOI ${ref.doi} belongs to another work: “${r.item.title}”${r.item.authors?.[0]?.family ? ` (${r.item.authors[0].family}, ${r.item.years?.[0] ?? "no year"})` : ""}` };
+      // In a list that was cut in the wrong place, this DOI may be the one of the neighbour.
+      if (list.some((o) => o !== ref && compare(o, r.item).kind === "same")) { badId.stray = true; badId.text += ", which is another entry of this list"; }
     } else if (r.registered) notes.push(`the DOI ${ref.doi} is registered, but its agency gives no details`);
     else badId = { kind: "doi", text: `the DOI ${ref.doi} is not registered anywhere`, unregistered: true };
   }
@@ -205,11 +207,12 @@ export async function checkReference(ref, services) {
   } else if (services.openalexKey && searchable) { add("OpenAlex", await services.openAlex(title)); t = top(); if (t?.kind === "same" || t?.kind === "details") return settle(t); }
 
   const closest = t && t.title >= 0.4 ? brief(t.rec) : null;
-  if (badId && solid) proof = proof ? { ...proof, text: `${cap(badId.text)}. ${proof.text}` } : { kind: badId.kind, text: `${cap(badId.text)}, and no service knows a work with this title.` };
+  // A wrong DOI speaks against an article. For a book it may be a slip, and nobody can tell whether the book exists.
+  if (badId && !badId.stray && solid && ["article", "conference", "preprint"].includes(ref.type)) proof = proof ? { ...proof, text: `${cap(badId.text)}. ${proof.text}` } : { kind: badId.kind, text: `${cap(badId.text)}, and no service knows a work with this title.` };
   // A known title stands elsewhere in the entry, so it was probably taken apart wrongly.
   if (pool.some((r) => compare(ref, r).elsewhere)) return answer(UNCHECKED, { reason: "The title could not be read with certainty.", closest, problems: [] });
   if (proof && solid && !silent.size) return answer(NOT_FOUND, { reason: proof.text, proof: proof.kind, closest });
-  return answer(UNCHECKED, { reason: why(ref, silent, services, badId, notes), closest, problems: badId ? [badId] : [] });
+  return answer(UNCHECKED, { reason: `${badId ? `${cap(badId.text)}. ` : ""}${why(ref, silent, services, notes)}`, closest, problems: badId ? [badId] : [] });
 }
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
@@ -239,7 +242,7 @@ async function coverage(ref, pool, services) {
   return { ok: true, journal: j.title, issn: j.issn[0], count, enough };
 }
 
-function why(ref, silent, services, badId, notes) {
+function why(ref, silent, services, notes) {
   if (silent.size) return `Not every service answered (${[...silent].map((s) => `${s}: ${services.failed[s] ?? "no answer"}`).join("; ")}). Try again later.`;
   const kind = { book: "This looks like a book. Many books are in no open index", chapter: "This looks like a chapter in a book. Many are in no open index", thesis: "This looks like a thesis. Most are only in the library of the university", web: "This is a web page. Open the link yourself", law: "This looks like a law, a court decision or a patent. Scholarly services do not list them", report: "This looks like a report. Many are in no open index", conference: "This looks like a conference paper. Many proceedings are in no open index", preprint: "This looks like a preprint, but it names no number that could be checked" }[ref.type];
   if (ref.lang !== "en" && !["web", "law"].includes(ref.type)) return "No service knows it, but works in this language are only partly covered.";
@@ -259,7 +262,7 @@ export async function checkAll(refs, services, { atOnce = 6, onResult = () => {}
   const worker = async () => {
     while (next < refs.length) {
       const i = next++;
-      try { results[i] = await checkReference(refs[i], services); }
+      try { results[i] = await checkReference(refs[i], services, refs); }
       catch (e) { results[i] = { verdict: UNCHECKED, reason: `This entry could not be handled (${e.message}).`, problems: [], notes: [], asked: [], silent: [] }; }
       onResult(i, results[i]);
     }

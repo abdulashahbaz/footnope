@@ -117,4 +117,4 @@ else {
   if (down.length) console.log(`\nSome services had trouble: ${down.map(([n, w]) => `${n} ${w}`).join(", ")}. Run it again later, finished answers are kept.`);
   console.log(`\n${wrap(CAUTION, 0)}\n`);
 }
-process.exitCode = summary.notFound || summary.detailsWrong ? 1 : 0;
+process.exitCode = results.some((r) => r.verdict === NOT_FOUND || r.problems?.length) ? 1 : 0;

@@ -46,7 +46,7 @@ li.no::before{font-weight:600}
 .na .txt{color:var(--grey)}
 .wait::before{animation:wait 1.2s infinite alternate}
 @keyframes wait{to{opacity:.15}}
-#care{max-width:62rem;margin:1.6rem 0 0}
+#care,#skipped{max-width:62rem;margin:1.6rem 0 0}
 footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--grey);font-size:.86rem;max-width:62rem}
 footer a{color:var(--ink)}
 @media (max-width:52rem){body{font-size:.9rem}header p{font-size:1rem}.refs li{grid-template-columns:minmax(0,1fr);padding-left:2.7rem}.side{grid-column:1}.refs li::before{width:1.8rem}.no .ring{left:-.4rem;width:2.5rem}}

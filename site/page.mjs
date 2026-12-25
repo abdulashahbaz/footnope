@@ -32,7 +32,9 @@ let entries = [], run = 0;
 async function check() {
   const refs = readReferences($("list").value);
   if (!refs.length) { $("say").textContent = "No references found in this text. One reference on each line always works."; return; }
-  const mine = ++run;
+  const mine = ++run, skipped = refs.skipped ?? [];
+  $("skipped").hidden = !skipped.length;
+  $("skipped").textContent = `These lines could not be read as a reference: ${skipped.map((l) => `“${l.slice(0, 160)}”`).join(" ")}`;
   $("say").textContent = "";
   $("write").hidden = true; $("read").hidden = false; $("save").hidden = true;
   entries = refs.map((r) => ({ text: r.raw }));
