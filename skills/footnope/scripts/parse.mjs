@@ -357,6 +357,7 @@ function venueOf(rest, v) {
 
 function typeOf(ref, s, rest) {
   const paged = ref.volume && (ref.pages || ref.issue);
+  if (/\bU\.? ?S\.? [Pp]at(?:ent|\.)|\b(?:European|German|Japanese|Chinese|Korean|International|World) [Pp]atent\b|\b[Pp]atent (?:[Nn]o|[Aa]pplication|[A-Z]{0,2} ?\d)/.test(s)) return "law";
   if (/\b(?:thesis|dissertation|diss\.|ph\.?\s?d\.?,|doktorarbeit|masterarbeit|habilitation|tesis|th[eè]se de|tese de)\b/i.test(s) && !paged) return "thesis";
   if (/\bv\.? [A-Z][a-z]+.*\b\d+ (?:U\.?\s?S\.?|F\.|S\. ?Ct)|\bU\.S\.C\b|§|\bBGBl?\b|\bEuropean (?:Parliament|Commission|Union)\b|\b(?:Directive|Regulation) (?:\(E[UC]\)|\d)|\b[Pp]atent\b|\bPublic Law\b|\bAct (?:of )?\d{4}\b/.test(s) && !paged) return "law";
   if (ref.arxiv || /\b(?:arxiv|biorxiv|medrxiv|chemrxiv|psyarxiv|osf preprints|research square|ssrn)\b/i.test(s)) return "preprint";
