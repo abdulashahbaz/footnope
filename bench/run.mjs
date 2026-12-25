@@ -30,6 +30,19 @@ for (const label of ["real", "bad"]) {
   console.log(`${(label === "real" ? "REAL REFERENCES" : "INVENTED OR DAMAGED").padEnd(40)}${String(rows.length).padStart(5)}   ${table(rows)}`);
   for (const k of [...new Set(rows.map((r) => r.kind))]) { const rs = rows.filter((r) => r.kind === k); console.log(`  ${k.padEnd(38)}${String(rs.length).padStart(5)}   ${table(rs)}`); }
 }
+
+// The simplest alternatives, on the same entries and the same answers.
+const real = all.filter((r) => r.label === "real"), bad = all.filter((r) => r.label === "bad"), invented = bad.filter((r) => r.kind.startsWith("invented"));
+const share = (rows, test) => `${rows.filter(test).length} of ${rows.length} (${((100 * rows.filter(test).length) / rows.length).toFixed(1)}%)`;
+const dead = new Set();
+for (const [i, r] of refs.entries()) if (r.doi) { const d = await services.doi(r.doi); if (d.ok && d.item === null) dead.add(set[i].id); }
+const line = (name, red) => console.log(`${name.padEnd(48)}invented caught ${share(invented, red)}, real wrongly accused ${share(real, red)}`);
+console.log();
+line("footnope, red only", (r) => r.verdict === NOT_FOUND);
+line("every miss counts as invented", (r) => [NOT_FOUND, UNCHECKED].includes(r.verdict));
+line("only asking whether the DOI exists", (r) => dead.has(r.id));
+console.log(`${"footnope, red or wrong details".padEnd(48)}invented or damaged caught ${share(bad, (r) => [NOT_FOUND, DETAILS].includes(r.verdict))}`);
+
 const calls = Object.values(services.queues).filter((q) => q.calls).map((q) => `${q.name} ${q.calls} (${Math.round(q.ms / q.calls)} ms each)`).join(", ");
 console.log(`\n${seconds.toFixed(0)} s, ${(seconds / set.length).toFixed(1)} s for each reference. Requests: ${calls || "none, all answers came from the cache"}`);
 if (Object.keys(services.failed).length) console.log("Trouble:", services.failed, "silent in", all.filter((r) => r.silent.length).length, "references");

@@ -3,13 +3,13 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import test from "node:test";
+import test, { after } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const tool = fileURLToPath(new URL("../skills/footnope/scripts/footnope.mjs", import.meta.url));
 const stub = new URL("./stub.mjs", import.meta.url).href;
 const dir = mkdtempSync(join(tmpdir(), "footnope-test-"));
-test.after(() => rmSync(dir, { recursive: true, force: true }));
+after(() => rmSync(dir, { recursive: true, force: true }));
 const run = (args, input = "") => spawnSync(process.execPath, ["--import", stub, tool, ...args], { input, encoding: "utf8", env: { ...process.env, FOOTNOPE_CACHE: join(dir, "cache"), FORCE_COLOR: "", NO_COLOR: "1", OPENALEX_API_KEY: "" } });
 
 const list = `References

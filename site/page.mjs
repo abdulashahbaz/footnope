@@ -8,19 +8,17 @@ const $ = (id) => document.getElementById(id);
 const answers = new Map();   // kept until the page is closed
 const services = new Services({ browser: true, cache: { get: (k) => answers.get(k), set: (k, v) => answers.set(k, v) } });
 
-// Seven real works, one of them with a wrong year, and three that were made up for this example.
+// Five real works, one of them with a wrong year, and three that were made up for this example.
 const EXAMPLE = `References
 
 Curcio, G., Ferrara, M., & De Gennaro, L. (2006). Sleep loss, learning capacity and academic performance. Sleep Medicine Reviews, 10(5), 323-337.
-Dewald, J. F., Meijer, A. M., Oort, F. J., Kerkhof, G. A., & Bögels, S. M. (2010). The influence of sleep quality, sleep duration and sleepiness on school performance in children and adolescents: A meta-analytic review. Sleep Medicine Reviews, 14(3), 179-189. https://doi.org/10.1016/j.smrv.2009.10.004
 Diekelmann, S., & Born, J. (2010). The memory function of sleep. Nature Reviews Neuroscience, 11(2), 114-126.
 Hartley, M. J., & Osei, P. (2016). Phone curfews and sleep debt in first-year students: A randomized trial. Sleep, 39(8), 1533-1541.
-Lindgren, K., Alvarez, T., & Shah, N. (2019). Weekend catch-up sleep and exam recall in secondary schools. Journal of Adolescent Health, 64(5), 611-618. https://doi.org/10.1016/j.smrv.2009.10.004
 Moreno, D., & Whitlock, E. (2014). Dormitory noise and the overnight consolidation of vocabulary. Journal of Sleep Research, 23(4), 402-410.
 Rasch, B., & Born, J. (2009). About sleep's role in memory. Physiological Reviews, 93(2), 681-766.
 Stickgold, R. (2005). Sleep-dependent memory consolidation. Nature, 437(7063), 1272-1278.
-Walker, M. (2017). Why we sleep: Unlocking the power of sleep and dreams. Scribner.
-Wolfson, A. R., & Carskadon, M. A. (1998). Sleep schedules and daytime functioning in adolescents. Child Development, 69(4), 875-887.`;
+Vance, K., Alvarez, T., & Shah, N. (2019). Weekend catch-up sleep and exam recall in secondary schools. Journal of Adolescent Health, 64(5), 611-618. https://doi.org/10.1038/nature04286
+Walker, M. (2017). Why we sleep: Unlocking the power of sleep and dreams. Scribner.`;
 
 async function inflate(bytes, raw) {
   const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream(raw ? "deflate-raw" : "deflate")).getReader();
