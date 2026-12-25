@@ -69,13 +69,21 @@ function byNumber(lines) {
 }
 
 // Page numbers and running heads that a PDF copy leaves between the lines.
-const trimNoise = (ls) => ls.filter((l) => !/^\s*(?:page\s*)?\d{1,4}(?:\s*(?:of|\/)\s*\d+)?\s*$/i.test(l));
+const trimNoise = (ls) => ls.filter((l, i) => /[-–,:(/]\s*$/.test(ls[i - 1] ?? "") || !/^\s*(?:page\s*)?\d{1,4}(?:\s*(?:of|\/)\s*\d+)?\s*$/i.test(l));
 
 function byLine(lines) {
   const kept = trimNoise(lines);
   const indents = kept.filter((l) => l.trim()).map((l) => /^ */.exec(l)[0].length);
   const min = Math.min(...indents), hanging = indents.some((n) => n >= min + 2) && indents.filter((n) => n === min).length >= 2;
   const out = [];
+  // Some lines are far longer than any page is wide: nobody wrapped this text, so each line is an entry.
+  const long = kept.filter((l) => l.trim().length > 130).length;
+  if (long >= 2 || (long && kept.length < 4)) {
+    for (const l of kept.map((x) => x.trim().replace(/^[-*•▪]\s+/, "")).filter(Boolean)) {
+      if (!out.length || looksLikeReference(l) || looksLikeStart(l)) out.push(l); else out[out.length - 1] = join([out.at(-1), l]);
+    }
+    return out;
+  }
   let cur = [];
   const push = () => { if (cur.length) out.push(join(cur)); cur = []; };
   kept.forEach((line, i) => {

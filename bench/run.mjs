@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { parseReference } from "../skills/footnope/scripts/parse.mjs";
 import { Services } from "../skills/footnope/scripts/services.mjs";
 import { checkAll, DETAILS, FOUND, NOT_FOUND, UNCHECKED } from "../skills/footnope/scripts/check.mjs";
-import { DiskCache } from "./cache.mjs";
+import { DiskCache } from "../skills/footnope/scripts/cache.mjs";
 
 const opt = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i < 0 ? d : process.argv[i + 1]; };
 const part = opt("part", "final");
@@ -14,7 +14,7 @@ let set = JSON.parse(readFileSync(new URL("./set.json", import.meta.url), "utf8"
 const sample = +opt("sample", 0);
 if (sample) set = set.map((r) => [Math.random(), r]).sort((a, b) => a[0] - b[0]).slice(0, sample).map((x) => x[1]);
 
-const services = new Services({ cache: new DiskCache(new URL("./.cache/", import.meta.url)) });
+const services = new Services({ cache: new DiskCache(new URL("./.cache/", import.meta.url), 3650) });
 const start = Date.now();
 let done = 0;
 const refs = set.map((r) => parseReference(r.text));

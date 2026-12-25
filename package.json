@@ -1,0 +1,13 @@
+{
+  "name": "footnope",
+  "version": "1.0.0",
+  "description": "Finds references that do not exist. For lists from chatbots, students and colleagues.",
+  "type": "module",
+  "bin": { "footnope": "skills/footnope/scripts/footnope.mjs" },
+  "files": ["skills", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test", "bench": "node bench/run.mjs" },
+  "keywords": ["references", "citations", "bibliography", "crossref", "claude-skill", "agent-skill", "hallucination"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/abdulashahbaz/footnope.git" }
+}

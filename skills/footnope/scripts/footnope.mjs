@@ -1,0 +1,114 @@
+#!/usr/bin/env node
+// footnope: finds references that do not exist. Command line tool.
+import { readFileSync, writeFileSync } from "node:fs";
+import { basename } from "node:path";
+import { constants, inflateRawSync, inflateSync } from "node:zlib";
+import { DiskCache } from "./cache.mjs";
+import { checkAll, DETAILS, FOUND, NOT_FOUND, UNCHECKED } from "./check.mjs";
+import { readReferences } from "./parse.mjs";
+import { textFromFile } from "./read.mjs";
+import { reportHtml } from "./report.mjs";
+import { Services } from "./services.mjs";
+
+const HELP = `footnope finds references that do not exist.
+
+  footnope paper.docx            check the reference list of a file
+  footnope refs.txt more.bib     Word, PDF, Markdown, LaTeX, BibTeX or plain text
+  pbpaste | footnope -           check text from the clipboard
+
+  --html FILE     also write a report that opens in any browser
+  --json          print the result as JSON
+  --only-bad      hide the entries that were found
+  --split         only show how the text was split, ask nobody
+  --no-cache      do not use or keep answers on disk
+  --mailto ADDR   your own address for Crossref, which then answers faster (off by default)
+
+Exit code: 0 nothing suspicious, 1 something to look at, 2 the check could not run.
+The entries go to Crossref, DataCite, Europe PMC, arXiv, Open Library and doi.org.
+Nothing else leaves this computer. With OPENALEX_API_KEY set, OpenAlex is asked too.`;
+
+export const CAUTION = "“Not found” is a reason to look, not a proof. A person has to check before anybody is accused of anything.";
+
+const args = process.argv.slice(2);
+const flag = (n) => { const i = args.indexOf(`--${n}`); if (i < 0) return false; args.splice(i, 1); return true; };
+const value = (n) => { const i = args.indexOf(`--${n}`); if (i < 0) return undefined; const [, v] = args.splice(i, 2); if (v === undefined || v.startsWith("--")) stop(`--${n} needs a value.`); return v; };
+function stop(message) { console.error(`footnope: ${message}`); process.exit(2); }
+
+if (flag("help") || args.includes("-h")) { console.log(HELP); process.exit(0); }
+if (flag("version")) { console.log("footnope 1.0.0"); process.exit(0); }
+const json = flag("json"), onlyBad = flag("only-bad"), split = flag("split"), noCache = flag("no-cache");
+const html = value("html"), mailto = value("mailto") ?? process.env.FOOTNOPE_MAILTO;
+const unknown = args.find((a) => a.startsWith("--"));
+if (unknown) stop(`${unknown} is not an option. See footnope --help.`);
+if (!args.length && process.stdin.isTTY) { console.log(HELP); process.exit(0); }
+
+const inflate = async (bytes, raw) => {
+  const o = { finishFlush: constants.Z_SYNC_FLUSH };
+  try { return new Uint8Array(raw ? inflateRawSync(bytes, o) : inflateSync(bytes, o)); } catch { return new Uint8Array(0); }
+};
+
+const refs = [];
+for (const name of args.length ? args : ["-"]) {
+  let bytes;
+  try { bytes = readFileSync(name === "-" ? 0 : name); } catch (e) { stop(e.code === "ENOENT" ? `there is no file ${name}` : e.code === "EISDIR" ? `${name} is a folder. Name the files in it.` : `${name} could not be read (${e.message})`); }
+  try { refs.push(...readReferences(await textFromFile(new Uint8Array(bytes), basename(name), inflate)).map((r) => ({ ...r, file: name }))); } catch (e) { stop(e.message); }
+}
+if (!refs.length) stop("no references found. The text needs a heading such as “References”, or one reference on each line.");
+
+if (split) {
+  refs.forEach((r, i) => console.log(`${String(i + 1).padStart(3)}  ${r.raw}`));
+  console.error(`\n${refs.length} references. Nobody was asked.`);
+  process.exit(0);
+}
+
+const tty = process.stdout.isTTY, color = process.env.FORCE_COLOR || (tty && !process.env.NO_COLOR);
+const paint = (codes, s) => (color ? `\x1b[${codes}m${s}\x1b[0m` : s);
+const LOOK = { [FOUND]: ["32", "found"], [DETAILS]: ["1;33", "DETAILS WRONG"], [NOT_FOUND]: ["1;97;41", " NOT FOUND "], [UNCHECKED]: ["2", "could not check"] };
+const width = Math.min(process.stdout.columns || 100, 110);
+
+function wrap(text, indent) {
+  const lines = [""];
+  for (const w of text.split(" ")) { if ((lines.at(-1) + w).length + 1 > width - indent && lines.at(-1)) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) ? " " : "") + w; }
+  return lines.join(`\n${" ".repeat(indent)}`);
+}
+function show(i, r) {
+  if (onlyBad && r.verdict === FOUND) return;
+  const [code, label] = LOOK[r.verdict];
+  const pad = " ".repeat(16 - label.length);
+  const say = (codes, text) => console.log(`${" ".repeat(21)}${paint(codes, wrap(text, 21))}`);
+  const loud = r.verdict === NOT_FOUND ? "1;31" : r.verdict === FOUND ? "0" : "0";
+  console.log(`${String(i + 1).padStart(3)}  ${paint(code, label)}${pad}${paint(loud, wrap(refs[i].raw, 21))}`);
+  for (const p of r.problems ?? []) say("33", `→ ${p.text}`);
+  if (r.reason) say(r.verdict === NOT_FOUND ? "31" : "2", `→ ${r.reason}`);
+  if (r.closest) say("2", `closest: “${r.closest.title}” ${r.closest.url}`);
+  for (const n of r.verdict === UNCHECKED ? [] : r.notes ?? []) say("2", `note: ${n}`);
+  if (r.match) say("2", r.match.url);
+  console.log();
+}
+
+const services = new Services({ cache: noCache ? undefined : new DiskCache(), mailto, openalexKey: process.env.OPENALEX_API_KEY });
+if (!json) console.log(`\n${paint("1", "footnope")}  ${refs.length} reference${refs.length === 1 ? "" : "s"}\n`);
+
+const ready = [];
+let next = 0;
+const progress = () => { if (process.stderr.isTTY && !json) process.stderr.write(next < refs.length ? `\r\x1b[2K     asking about ${next + 1} of ${refs.length} …\r` : "\r\x1b[2K"); };
+progress();
+const results = await checkAll(refs, services, { onResult: (i, r) => {
+  ready[i] = r;
+  if (process.stderr.isTTY && !json) process.stderr.write("\r\x1b[2K");
+  while (ready[next]) { if (!json) show(next, ready[next]); next++; }
+  progress();
+} });
+
+const count = (v) => results.filter((r) => r.verdict === v).length;
+const summary = { total: refs.length, found: count(FOUND), detailsWrong: count(DETAILS), notFound: count(NOT_FOUND), couldNotCheck: count(UNCHECKED) };
+const entries = results.map((r, i) => ({ number: i + 1, text: refs[i].raw, ...r }));
+if (html) { writeFileSync(html, reportHtml(entries, summary)); if (!json) console.log(`Report: ${html}\n`); }
+if (json) console.log(JSON.stringify({ tool: "footnope 1.0.0", caution: CAUTION, summary, entries }, null, 2));
+else {
+  console.log(`${paint("32", `${summary.found} found`)}   ${paint("33", `${summary.detailsWrong} with wrong details`)}   ${paint(summary.notFound ? "1;31" : "0", `${summary.notFound} not found`)}   ${paint("2", `${summary.couldNotCheck} could not be checked`)}`);
+  const down = Object.entries(services.failed).filter(([n]) => results.some((r) => r.silent?.includes(n)));
+  if (down.length) console.log(`\nSome services had trouble: ${down.map(([n, w]) => `${n} ${w}`).join(", ")}. Run it again later, finished answers are kept.`);
+  console.log(`\n${wrap(CAUTION, 0)}\n`);
+}
+process.exitCode = summary.notFound || summary.detailsWrong ? 1 : 0;
