@@ -24,7 +24,9 @@ export function compare(ref, rec) {
       if (s < 0.9 && t === rec.title && m !== ref.title && content(m).length >= 4) s = Math.max(s, titleSimilarity(m, t) >= 0.95 ? 0.93 : 0);
     }
     const f = findTitle(t, ref.raw);
-    if (f.coverage >= 0.92 && (at < 0 || !ref.titleSure || Math.abs(f.start - at) < 12)) {
+    // Further back than the place where the title was read, it is more likely the book around a chapter.
+    if (f.coverage >= 0.92 && at >= 0 && ref.titleSure && f.start - at >= 12) c.elsewhere ||= content(t).length >= 4 && !sameJournal(t, ref.venue ?? "");
+    else if (f.coverage >= 0.92) {
       if (!f.goesOn && (f.leadIn ?? 0) <= 2) s = Math.max(s, f.coverage);
       else tooLong = true;
       spot = f;
@@ -195,6 +197,8 @@ export async function checkReference(ref, services) {
 
   const closest = t && t.title >= 0.4 ? brief(t.rec) : null;
   if (badId && solid) proof = proof ? { ...proof, text: `${cap(badId.text)}. ${proof.text}` } : { kind: badId.kind, text: `${cap(badId.text)}, and no service knows a work with this title.` };
+  // A known title stands elsewhere in the entry, so it was probably taken apart wrongly.
+  if (pool.some((r) => compare(ref, r).elsewhere)) return answer(UNCHECKED, { reason: "The title could not be read with certainty.", closest, problems: [] });
   if (proof && solid && !silent.size) return answer(NOT_FOUND, { reason: proof.text, proof: proof.kind, closest });
   return answer(UNCHECKED, { reason: why(ref, silent, services, badId, notes), closest, problems: badId ? [badId] : [] });
 }

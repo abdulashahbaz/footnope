@@ -54,3 +54,10 @@ test("awkward entries from real papers", () => {
   assert.deepEqual([book.title, book.year], ["Cement Chemistry", 1997]);
   assert.equal(parseReference("Hunkeler, D.J. (2003). Polymer flocculants with improved dewatering characteristics. (6,667,374 B1), U.S. Patent.").type, "law");
 });
+test("author lists with full first names", () => {
+  const r = parseReference("[JKP10] Alireza Javadi, Adam J. Kramschuster, Srikanth Pilla, and Laurens van der Maaten. Processing and characterization of blends. Polymer Engineering, 50(7):1440-1448, 2010.");
+  assert.deepEqual(r.authors, ["Javadi", "Kramschuster", "Pilla", "van der Maaten"]);
+  assert.deepEqual([r.title, r.titleSure, r.venue], ["Processing and characterization of blends", true, "Polymer Engineering"]);
+  // An institution or a title is not a list of people.
+  assert.equal(parseReference("Climate Change and Human Health. New York: Springer; 2004.").titleSure, false);
+});

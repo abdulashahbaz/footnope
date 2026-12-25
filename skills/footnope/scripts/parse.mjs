@@ -15,7 +15,7 @@ const STARTS = [
   new RegExp(`^${UP}[^.()]{2,90}[.,]? \\(?(?:1[5-9]|20)\\d\\d[a-z]?\\)`, "u"),      // World Health Organization (2019)
   /^[-–—_]{2,}[.,]/,                                                               // ———. same author again
 ];
-const looksLikeStart = (l) => STARTS.some((r) => r.test(l));
+const looksLikeStart = (l) => STARTS.some((r) => r.test(l)) || (PLAIN_START.test(l) && !NOBODY.test(PLAIN_START.exec(l)[0]));
 const looksLikeReference = (s) => s.length > 25 && words(s).length >= 5 && (YEAR.test(s) || /10\.\d{4,9}\//.test(s) || /arxiv|\bn\.d\.|in press|forthcoming/i.test(s));
 
 export function cleanText(t) {
@@ -232,8 +232,26 @@ const PERSON = [
 const FULLNAME_FIRST = new RegExp(`^${NAME}, ${UP}[\\p{L}'’\\-]+(?: ${UP}[\\p{L}.'’\\-]*)*`, "u");
 const FULLNAME_NEXT = new RegExp(`^${UP}[\\p{L}'’\\-]+(?: ${UP}\\.?| ${UP}[\\p{L}'’\\-]+)*(?= ?(?:,|\\.|;|and\\b|&|$|\\())`, "u");
 
+// "Diederik P. Kingma and Jimmy Ba. Adam: ..." Lists with full first names, as BibTeX and many computer science papers print them.
+const TOKEN = `(?:${UP}[\\p{L}'’‐-]*\\p{Ll}[\\p{L}'’‐-]*|${UP}\\.?(?:-${UP}\\.?)?|(?:van|von|der|den|de|di|da|del|della|la|le|el|al|bin|ibn|dos|du|ter|ten|zu))`;
+const PLAIN = `(?:${TOKEN} ){1,4}(?:[a-z]{2,3}[-'’])?${UP}[\\p{L}'’‐-]*\\p{Ll}[\\p{L}'’‐-]*(?:,? (?:Jr|Sr|II|III)\\b\\.?)?`;
+const PLAIN_LIST = new RegExp(`^(${PLAIN}(?:, ${PLAIN})*(?:,? (?:and|&) ${PLAIN})?)(,? et al\\.?|,? and others\\.?)?(?=\\.? \\(?(?:1[5-9]|20)\\d\\d|\\. ["“‘]?[\\p{Lu}\\d]|[,.]? ?["“‘]|\\s\\()`, "u");
+const PLAIN_START = new RegExp(`^${PLAIN}(?:, | and | & |\\. |,$| and$)`, "u");
+// Words that stand in titles and names of institutions, but hardly in names of people.
+const NOBODY = /\b(?:The|Of|In|On|For|With|From|And|An?|World|Health|Nations?|National|International|European|American|African|Asian|Global|Institute|University|College|School|Department|Ministry|Bureau|Council|Agency|Cent(?:er|re)|Committee|Commission|Association|Society|Organi[sz]ation|Foundation|Federation|Group|Team|Consortium|Collaboration|Network|Office|Government|Bank|Press|Company|Study|Studies|Survey|Report|Review|Handbook|Introduction|Guide|Manual|Principles|Methods?|Models?|Theory|Analysis|Systems?|Learning|Data|Statistics|Statistical|Science|Sciences|Research|Education|Development|Management|Policy|Law|Economics?|Social|Political|Human|Climate|Change|Disease|Diseases|Cancer|Medicine|Medical|Clinical|Care|Food|Water|Energy|Environment(?:al)?|Journal|Proceedings|Software|Computing|Networks?|Deep|Machine|Artificial|Intelligence|Language|History|Culture|Art|Design|Associates|Publish\w*|Springer|Verlag|Wiley|Elsevier|Cambridge|Oxford|Conference|Symposium|Workshop|Transactions|Letters|Annals|Bulletin|Advances|New|Modern|Advanced|Applied|General)\b/;
+function readFullNames(s) {
+  const m = PLAIN_LIST.exec(s);
+  if (!m || NOBODY.test(m[1])) return null;
+  const people = m[1].split(/,? (?:and|&) |, (?!(?:Jr|Sr|II|III)\b)/).map((n) => n.replace(/,? (?:Jr|Sr|II|III)\b\.?$/, "").trim());
+  // At least one first name must be written out, or this is one of the usual styles with initials.
+  if (!people.some((n) => /^\p{Lu}\p{L}*\p{Ll}/u.test(n)) || people.some((n) => /,/.test(n))) return null;
+  return { names: people.map((n) => /(?:^| )((?:(?:van|von|der|den|de|di|da|del|della|la|le|el|al|bin|ibn|dos|du|ter|ten|zu) )*\S+)$/.exec(n)[1]), end: m[0].length, etal: Boolean(m[2]) };
+}
+
 // Reads the author list at the start and returns the surnames and where the list ends.
 function readAuthors(s) {
+  const plain = readFullNames(s);
+  if (plain) return plain;
   const names = [];
   let i = 0, etal = false, full = false;
   for (let guard = 0; guard < 80; guard++) {
@@ -276,7 +294,7 @@ function sentenceEnd(s, from = 0) {
 }
 
 export function parseReference(input) {
-  const raw = decode(input).replace(/^\s*(?:\[\^?\d{1,4}\]:?|\(\d{1,4}\)|\d{1,3}[.)])\s+/, "").replace(/[*_]{1,2}([^*_]+)[*_]{1,2}/g, "$1").trim();
+  const raw = decode(input).replace(/^\s*(?:\[\^?\d{1,4}\]:?|\[[A-Za-z+]{1,12}\d{2,4}[a-z]?\]|\(\d{1,4}\)|\d{1,3}[.)])\s+/, "").replace(/[*_]{1,2}([^*_]+)[*_]{1,2}/g, "$1").trim();
   const ref = { raw };
   ref.doi = readDoi(raw);
   ref.arxiv = (/arxiv(?:\.org\/(?:abs|pdf)\/|[:.\s]*(?:preprint)?[\s:]*(?:arxiv[:.\s]*)?)(\d{4}\.\d{4,5}|[a-z-]+(?:\.[A-Z]{2})?\/\d{7})/i.exec(raw) ?? [])[1] ?? null;
@@ -335,7 +353,9 @@ export function parseReference(input) {
   if (pub && names.length) { title = pub[1]; rest = `${pub[2]}. `; }
   title = title.replace(/\s*\[(?:internet|online|preprint|in [a-z]+|electronic version|abstract|phd|doctoral)[^\]]*\]\s*$/i, "").replace(/^[\s.,:;]+|[\s.,:;]+$/g, "").trim();
   ref.title = title;
-  ref.titleSure = sure && words(title).length >= 3 && words(title).length <= 45;
+  // A "title" that reads like a list of people was cut at the wrong place.
+  const people = new RegExp(`^(?:${PLAIN}|${NAME},? ${INITIALS})(?:, (?:${PLAIN}|${NAME},? ${INITIALS}))*,? (?:and|&) (?:${PLAIN}|${NAME},? ${INITIALS})$`, "u").test(title) && !NOBODY.test(title);
+  ref.titleSure = sure && !people && words(title).length >= 3 && words(title).length <= 45;
   rest = rest.replace(/^[\s.,;:”"]+/, "");
 
   const spelled = /\bv(?:ol(?:ume)?)?\.?\s*(\d{1,4})(?:,? (?:no|n|issue|iss)\.? ?(\d+))?(?:.{0,30}?\bpp?\.? ?([a-z]?\d+(?:\s?[-–—]\s?[a-z]?\d+)?))?/i.exec(rest);

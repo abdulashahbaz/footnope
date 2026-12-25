@@ -95,6 +95,9 @@ for (const group of [real, styled, damaged, invented]) {
   for (const r of shuffle([...group])) (byKind[r.kind] ??= []).push(r);
   for (const rs of Object.values(byKind)) rs.forEach((r, i) => { r.part = r.from ? (side[r.from] ??= rnd() < 0.34 ? "tune" : "final") : i % 3 === 0 ? "tune" : "final"; out.push(r); });
 }
+// Added later: the style of BibTeX "plain", with full first names, common in computer science.
+works.splice(0, 30).forEach((w, i) => out.push({ label: "real", kind: "real, full first names", style: "plain", truth: w.doi, part: i % 3 === 0 ? "tune" : "final",
+  text: `${join(w.a.map((x) => `${x.g} ${x.f}`), w.a.length > 2 ? ", and " : " and ")}. ${w.t}. ${w.type === "conference" ? "In " : ""}${w.j}${w.v ? `, ${w.v}${w.n ? `(${w.n})` : ""}` : ""}${w.p ? `${w.v ? ":" : ", pages "}${w.p}` : ""}, ${w.y}.` }));
 out.forEach((r, i) => { r.id = i + 1; });
 writeFileSync(new URL("./set.json", import.meta.url), "[\n" + out.map((r) => JSON.stringify(r)).join(",\n") + "\n]\n");
 const count = {};
