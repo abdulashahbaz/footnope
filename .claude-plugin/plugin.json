@@ -1,0 +1,10 @@
+{
+  "name": "footnope",
+  "version": "1.0.0",
+  "description": "Finds references that do not exist. Checks a reference list against public scholarly services and says what could not be checked.",
+  "author": { "name": "abdulashahbaz" },
+  "homepage": "https://github.com/abdulashahbaz/footnope",
+  "repository": "https://github.com/abdulashahbaz/footnope",
+  "license": "MIT",
+  "keywords": ["references", "citations", "bibliography", "research"]
+}

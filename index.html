@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>footnope: finds references that do not exist</title>
+<meta name="description" content="Paste a reference list. Every entry is looked up in public scholarly services, and the ones nobody knows are marked in red.">
+<link rel="icon" href="site/icon.svg">
+<link rel="stylesheet" href="site/page.css">
+</head>
+<body>
+<header>
+  <h1 aria-label="footnope">footno<span class="t">t<i>p</i></span>e</h1>
+  <p>Finds references that do not exist.</p>
+</header>
+<main>
+  <section id="write">
+    <label for="list">Paste a reference list, or drop a Word, PDF, BibTeX or text file on it.</label>
+    <textarea id="list" spellcheck="false" autocomplete="off"></textarea>
+    <div class="row">
+      <button id="go" class="go">Check the list</button>
+      <label class="plain">Open a file<input id="file" type="file" accept=".docx,.pdf,.bib,.tex,.md,.txt"></label>
+      <button id="example" class="plain">Use an example</button>
+    </div>
+    <p id="say" role="status"></p>
+  </section>
+  <section id="read" hidden>
+    <p id="sum" role="status"></p>
+    <ol id="refs" class="refs"></ol>
+    <p id="care"><b>Not found is a reason to look, not a proof.</b> A person has to check before anybody is accused. Books, theses, laws and web pages are often in no index, so they end up as “could not check”.</p>
+    <div class="row"><button id="save" class="go" hidden>Save the report</button><button id="again" class="plain">Check another list</button></div>
+  </section>
+</main>
+<footer>
+  <p>Files are read in this browser. Only the text of the references leaves it, and goes to Crossref, Europe PMC, DataCite, Open Library and doi.org. There is no server of ours, no account and no tracking.</p>
+  <p>The services are free and shared, so the list is checked one request at a time. Count on about ten seconds for each entry. For long lists, use the <a href="https://github.com/abdulashahbaz/footnope">command line tool or the Claude skill</a>.</p>
+</footer>
+<script type="module" src="site/page.mjs"></script>
+</body>
+</html>

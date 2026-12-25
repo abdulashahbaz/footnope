@@ -4,6 +4,7 @@ const works = [
   { DOI: "10.1038/nature14539", title: ["Deep learning"], author: [{ family: "LeCun", given: "Yann" }, { family: "Bengio", given: "Yoshua" }, { family: "Hinton", given: "Geoffrey" }], issued: { "date-parts": [[2015, 5, 27]] }, "container-title": ["Nature"], volume: "521", page: "436-444", type: "journal-article", ISSN: ["0028-0836"] },
   { DOI: "10.1111/jomf.12100", title: ["Work schedules and family meals: A longitudinal study of parents"], author: [{ family: "Garcia", given: "Ana" }, { family: "Miller", given: "Tom" }, { family: "Okoye", given: "Ife" }], issued: { "date-parts": [[2014]] }, "container-title": ["Journal of Marriage and Family"], volume: "76", page: "500-515", type: "journal-article", ISSN: ["0022-2445"] },
   { DOI: "10.1037/h0000001", title: ["Reading habits of urban foxes"], author: [{ family: "Fuchs", given: "Rita" }], issued: { "date-parts": [[1999]] }, "container-title": ["Journal of Marriage and Family"], volume: "61", page: "1-9", type: "journal-article", ISSN: ["0022-2445"] },
+  { DOI: "10.65215/copy", title: ["Attention is all you need"], author: [{ family: "Vaswani", given: "Ashish" }, { family: "Shazeer", given: "Noam" }], issued: { "date-parts": [[2025]] }, publisher: "Somebody Else", type: "posted-content" },
 ];
 const journals = {
   "0022-2445": { title: "Journal of Marriage and Family", ISSN: ["0022-2445"], breakdowns: { "dois-by-issued-year": Array.from({ length: 30 }, (_, i) => [1995 + i, 90]) } },

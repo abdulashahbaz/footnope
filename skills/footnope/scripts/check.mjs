@@ -69,8 +69,10 @@ export function compare(ref, rec) {
     if (c.authors === "order") c.problems.push({ kind: "authors", text: `the first author in the record is ${people[0].family}, not ${ref.authors[0]}` });
     if (c.year === "off") {
       const text = `the record says ${[...new Set(years)].sort().slice(0, 3).join(" or ")}, the reference says ${ref.year}`;
-      // Books come in many editions, so another year is a remark and not an error.
-      (rec.book || bookish || /book|monograph|report/i.test(rec.type ?? "") ? c.notes : c.problems).push({ kind: "year", text });
+      // Books come in many editions, and old works get registered again years later in another place.
+      const copy = years.every((y) => y > ref.year) && !c.slot && (c.venue === "off" || (c.venue !== "ok" && !/journal|proceedings/i.test(rec.type ?? "")));
+      c.copy = copy;
+      (rec.book || bookish || copy || /book|monograph|report/i.test(rec.type ?? "") ? c.notes : c.problems).push({ kind: "year", text });
     }
     if (c.venue === "off" && ref.type === "article" && /journal/i.test(rec.type ?? "") && !rec.preprint && !c.slot) c.notes.push({ kind: "journal", text: `the record says it appeared in ${rec.venue[0]}` });
     // Same title, other people, other year: a namesake and not this work.
@@ -83,7 +85,7 @@ export function compare(ref, rec) {
     c.kind = ref.lang !== "en" ? "same" : "details";
     (c.kind === "same" ? c.notes : c.problems).push({ kind: "title", text: `at this place in the journal the record has the title “${rec.title}”` });
   } else c.kind = "other";
-  c.rank = (c.kind === "same" ? 100 : c.kind === "details" ? 50 : 0) + c.title * 10 - c.problems.length * 5 - c.notes.length + (c.venue === "ok" ? 2 : 0) + (c.authors === "ok" ? 2 : 0) + (c.year === "ok" ? 1 : 0);
+  c.rank = (c.kind === "same" ? 100 : c.kind === "details" ? 50 : 0) + c.title * 10 - c.problems.length * 5 - c.notes.length * 2 + (c.venue === "ok" ? 2 : 0) + (c.authors === "ok" ? 2 : 0) + (c.year === "ok" ? 1 : 0);
   return c;
 }
 const list = (a) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`);
@@ -151,7 +153,7 @@ export async function checkReference(ref, services) {
   }
   add("Crossref", await services.crossref(ref.raw.replace(/https?:\/\/\S+/g, " ").replace(/\b10\.\d{4,9}\/\S+/g, " ").trim()));
   t = top();
-  if (t?.kind === "same") return settle(t);
+  if (t?.kind === "same" && !t.copy) return settle(t);
 
   if (searchable) {
     if (bookish) add("Open Library", await services.openLibrary(title, ref.authors[0], ref.isbn));
@@ -170,7 +172,7 @@ export async function checkReference(ref, services) {
     asked.add("Crossref");
     if (!cover.ok) silent.add("Crossref");
     else if (!cover.journal) notes.push(`no journal called “${ref.venue}” is in Crossref`);
-    else if (!cover.enough) notes.push(`Crossref has too few articles of ${cover.journal} around ${ref.year} to prove anything`);
+    else if (!cover.enough) notes.push(`Crossref has too few articles of ${cover.journal} around ${ref.year}`);
     else {
       const r = await services.inJournal(cover.issn, `${ref.title} ${ref.authors[0] ?? ""}`, ref.year - 1, ref.year + 1);
       add("Crossref", r);
@@ -229,7 +231,7 @@ function why(ref, silent, services, badId, notes) {
   if (kind) return `${kind}.`;
   if (ref.minor) return "Abstracts, letters and supplements are often not listed one by one.";
   const journal = notes.find((n) => /^no journal called|^Crossref has too few/.test(n));
-  if (journal) return `No service knows it, and ${journal}. Check first whether this journal exists.`;
+  if (journal) return `No service knows it, and ${journal}${journal.startsWith("no") ? ". Check first whether this journal exists" : ", so this is no proof"}.`;
   if (!ref.titleSure) return "The title could not be read with certainty.";
   return "No service knows it, but that proves nothing for this kind of work.";
 }

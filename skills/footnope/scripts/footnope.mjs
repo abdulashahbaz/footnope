@@ -78,9 +78,9 @@ function show(i, r) {
   const say = (codes, text) => console.log(`${" ".repeat(21)}${paint(codes, wrap(text, 21))}`);
   const loud = r.verdict === NOT_FOUND ? "1;31" : r.verdict === FOUND ? "0" : "0";
   console.log(`${String(i + 1).padStart(3)}  ${paint(code, label)}${pad}${paint(loud, wrap(refs[i].raw, 21))}`);
-  for (const p of r.problems ?? []) say("33", `→ ${p.text}`);
+  for (const p of r.verdict === DETAILS ? r.problems : []) say("33", `→ ${p.text}`);
   if (r.reason) say(r.verdict === NOT_FOUND ? "31" : "2", `→ ${r.reason}`);
-  if (r.closest) say("2", `closest: “${r.closest.title}” ${r.closest.url}`);
+  if (r.closest) say("2", `closest work: “${r.closest.title}” ${r.closest.url}`);
   for (const n of r.verdict === UNCHECKED ? [] : r.notes ?? []) say("2", `note: ${n}`);
   if (r.match) say("2", r.match.url);
   console.log();

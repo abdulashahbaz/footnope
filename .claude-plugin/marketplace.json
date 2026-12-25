@@ -1,0 +1,8 @@
+{
+  "name": "footnope",
+  "owner": { "name": "abdulashahbaz" },
+  "metadata": { "description": "Finds references that do not exist." },
+  "plugins": [
+    { "name": "footnope", "source": "./", "description": "Checks every entry of a reference list and marks the ones that cannot be found." }
+  ]
+}

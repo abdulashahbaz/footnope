@@ -62,6 +62,11 @@ test("an unknown journal proves nothing", async () => {
   assert.equal(r.verdict, UNCHECKED);
   assert.match(r.reason, /no journal called “Annals of Imaginary Breakfasts”/);
 });
+test("a copy that somebody registered years later does not make the year wrong", async () => {
+  const r = await setup().check("Vaswani, A., & Shazeer, N. (2017). Attention is all you need. Advances in Neural Information Processing Systems, 30.");
+  assert.equal(r.verdict, FOUND);
+  assert.match(r.notes.join(), /the record says 2025/);
+});
 const outside = {
   book: "Lindqvist, A., & Moreau, P. (2014). Digital nomads before the internet. Boston: Harbor University Press.",
   thesis: "Lindqvist, A. (2014). Digital nomads before the internet (Doctoral dissertation). University of Oslo, Norway.",
