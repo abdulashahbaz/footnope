@@ -1,0 +1,104 @@
+# footnope
+
+**Finds references that do not exist.**
+
+![A list of eight references is checked. Three turn red because no service knows them, one gets a blue mark at its wrong year.](docs/demo.gif)
+
+<sub>A real run of the web page, played @@SPEED times faster. Five of these works are real. The three red ones were made up for this demo.</sub>
+
+Chatbots invent sources that look right: a real journal, a likely volume, a DOI that leads somewhere else. footnope takes any text with a reference list and looks up every entry. It never calls something invented because it failed to find it. A red entry comes with evidence that a person can check:
+
+> **Not found.** Crossref lists 6,503 articles that The Lancet published from 2015 to 2017, and none has this title.
+
+## Install
+
+As a skill for Claude Code:
+
+```
+claude plugin marketplace add abdulashahbaz/footnope
+claude plugin install footnope@footnope
+```
+
+Then ask "are these references real?", or let Claude check its own list before it hands it over. The skill tells it to do that. Remove it with `claude plugin uninstall footnope@footnope`. You can also copy the folder `skills/footnope` into your own skills folder.
+
+As a command line tool, without any AI:
+
+```
+npx github:abdulashahbaz/footnope paper.docx
+```
+
+In the browser: open `index.html` through any web server, or the project page. It reads the file in your browser and has no server of its own.
+
+You need Node 18 or newer. There are no packages, no key and no account.
+
+## Example
+
+```
+$ npx github:abdulashahbaz/footnope refs.txt
+
+  5   NOT FOUND      Whitfield, R. T., & Osei, M. K. (2018). Parental work schedules and the
+                     emotional climate of shared family meals. Journal of Marriage and Family,
+                     80(4), 912–929. https://doi.org/10.1111/jomf.12999
+                     → The DOI 10.1111/jomf.12999 belongs to another work: “Disentangling between‐
+                     and within‐person variation in relationship science” (Mund, 2024). Crossref
+                     lists 261 articles that Journal of Marriage and Family published from 2017 to
+                     2019, and none has this title.
+```
+
+It reads Word, PDF, Markdown, LaTeX, BibTeX and plain text, also from standard input. `--html report.html` writes a page to pass on, `--json` is for programs, `--split` shows how the list was cut without asking anybody. The exit code is 1 when there is something to look at.
+
+## The four answers
+
+| | |
+|---|---|
+| **found** | The work exists and the details fit. You get the link. |
+| **details wrong** | The work exists, but the year, the authors, the title or the DOI belong to something else. |
+| **not found** | No service knows it, and there is evidence that one of them should. |
+| **could not check** | No service knows it, and that proves nothing. Books, theses, laws, web pages, small journals and many works that are not in English end up here. |
+
+**Not found is a reason to look, not a proof. A person has to check before anybody is accused of anything.** Every report says so.
+
+## How well it works
+
+@@NUMBERS
+
+## How it decides
+
+1. **Identifiers first.** A DOI, arXiv number or PMID is resolved and its record compared with the entry.
+2. **Then a search** in Europe PMC and Crossref, for books in Open Library, for preprints and conference papers in arXiv and DataCite. Titles are compared word by word, so typing errors, missing accents and shortened journal names do no harm.
+3. **Then the question that matters: would the work be there if it existed?** For a journal article, footnope asks Crossref how many articles this journal has in the cited year and the years around it. If the coverage has holes, the answer is "could not check". If it is complete and the title is still missing, that count is the evidence.
+4. **If a service does not answer, nothing turns red.** "Not there" and "no answer" are never mixed up.
+
+## Limits
+
+- It takes about @@SECONDS seconds for each entry, because Crossref allows visitors one request at a time. Answers are kept on disk for 30 days. With `--mailto you@example.org` you enter Crossref's faster pool; that is off unless you type it.
+- Invented books, theses and conference papers are not caught, only marked "could not check".
+- An invented article in a journal that Crossref hardly covers is not caught either.
+- "Details wrong" can be the fault of the record. Look at both.
+- A list without numbers, blank lines or indents, copied with broken lines, is cut correctly in about nine of ten entries. In the other forms it was more than 98 of 100 (@@SPLIT).
+- PDFs must contain text. Scans are refused.
+- It does not read the works. A reference can exist and still not say what the text claims.
+- Tested on Windows 11 with Node 26 and Chrome. It is written for macOS and Linux too, but was not run there yet.
+
+## What leaves your computer
+
+The text of each reference goes to [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/), [Europe PMC](https://europepmc.org/RestfulWebService), [DataCite](https://support.datacite.org/docs/api), [arXiv](https://info.arxiv.org/help/api/index.html), [Open Library](https://openlibrary.org/developers/api) and [doi.org](https://www.doi.org/), as far as an entry needs them. The rest of your file stays where it is. Requests carry the name "footnope" and no e-mail address. If you set your own `OPENALEX_API_KEY`, OpenAlex is asked as well; that part has not been tested with a key.
+
+## Other tools
+
+I opened these pages on 25 December 2026. I did not run the programs, so this is what they say about themselves.
+
+| | Reads | Needs | When nothing is found |
+|---|---|---|---|
+| footnope | Word, PDF, BibTeX, LaTeX, text | Node, nothing else | red only with proof that the journal is covered |
+| [refproof](https://github.com/maoji-y/refproof) | BibTeX, LaTeX, Word, RIS, text | Python, nothing else | "Not found" for journal and conference papers, "Unverified" for the rest |
+| [VeriBib](https://github.com/TakMashhido/VeriBib) | text, also from PDFs | Node, nothing else | "Likely fabricated" |
+| [RefChecker](https://github.com/markrussinovich/refchecker) | PDF, LaTeX, BibTeX, text, arXiv links | Python, a language model for the search for invented works | a language model searches the web |
+| [hallucinator](https://github.com/gianlucasb/hallucinator) | PDF | Python or Rust, large downloads recommended | "suspicion, not proof" |
+| [CiteScan](https://github.com/aivolcano/CiteScan) | BibTeX | Python packages or Docker | reports the entry as an issue |
+
+refproof is the closest one, and it does two things that footnope does not: it reports retracted papers, and it reads the data that Zotero, Mendeley and EndNote store in Word files. RefChecker suits long computer science lists better.
+
+## License
+
+MIT. The font on the web page is IBM Plex Mono under the [SIL Open Font License](site/fonts/OFL.txt). The real references in the test set were taken from papers under CC BY through Crossref; `from` or `truth` in `bench/set.json` names the DOI of each source.

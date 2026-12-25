@@ -256,7 +256,7 @@ function readAuthors(s) {
   let i = 0, etal = false, full = false;
   for (let guard = 0; guard < 80; guard++) {
     const rest = s.slice(i);
-    const m = PERSON.map((r) => r.exec(rest)).filter(Boolean).sort((a, b) => b[0].length - a[0].length)[0] ?? (names.length === 0 ? FULLNAME_FIRST.exec(rest) : null) ?? (full || (names.length === 1 && /(?:and|&) $/.test(s.slice(0, i))) ? FULLNAME_NEXT.exec(rest) : null);
+    const m = [...PERSON, ...(full ? [FULLNAME_NEXT] : [])].map((r) => r.exec(rest)).filter(Boolean).sort((a, b) => b[0].length - a[0].length)[0] ?? (names.length === 0 ? FULLNAME_FIRST.exec(rest) : null) ?? (full || (names.length === 1 && /(?:and|&) $/.test(s.slice(0, i))) ? FULLNAME_NEXT.exec(rest) : null);
     if (!m || (names.length && m[0].length > 60)) break;
     if (names.length === 0 && FULLNAME_FIRST.test(rest) && !PERSON.some((r) => r.test(rest))) full = true;
     names.push(surnameOf(m[0], full && names.length > 0));
@@ -320,7 +320,7 @@ export function parseReference(input) {
   };
   const ranked = all.map((m) => ({ y: +m[1], at: m.index, len: m[0].length, k: mark(m) })).sort((a, b) => b.k - a.k || b.at - a.at);
   ref.year = ranked[0]?.y ?? null;
-  ref.years = [...new Set(all.map((m) => +m[1]))];
+  ref.years = [...new Set(ranked.filter((r, i) => !i || r.k >= 2).map((r) => r.y))];   // "Space 2004 Conference" is a name and not a date
 
   // Physics style without a title: "A.V. Radyushkin, Phys. Rev. D 58, 114008 (1998)".
   const bare = names.length && /^[\s,.:]*((?:\p{Lu}[\p{L}.&]*\.? ?){1,7}?)\s*,?\s*(?:vol\.? ?)?([A-H]?\d{1,4})(?:\s?\([\d-]+\))?\s*,\s*(?:pp?\.? ?)?([A-Z]?\d{1,7})(?:\s?[-–]\s?\w+)?\s*,?\s*\((1[5-9]\d\d|20\d\d)\)/u.exec(s.slice(end));

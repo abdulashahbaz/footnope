@@ -10,6 +10,9 @@ const main = (t) => t.split(/\s*(?::|\?|\.|–|—| - )\s+/)[0];
 const near = (y, years, slack = 1) => years.some((x) => Math.abs(x - y) <= slack);
 const firstPage = (p) => /[a-z]?\d+/i.exec(p ?? "")?.[0].toLowerCase();
 
+const ending = (t) => t.slice(main(t).length);
+const otherEnding = (a, b) => content(ending(a)).length >= 2 && content(ending(b)).length >= 2 && titleSimilarity(ending(a), ending(b)) < 0.55;
+
 // How does a cited reference compare with one record of a service?
 export function compare(ref, rec) {
   const c = { rec, title: 0, problems: [], notes: [] };
@@ -27,10 +30,13 @@ export function compare(ref, rec) {
     // Further back than the place where the title was read, it is more likely the book around a chapter.
     if (f.coverage >= 0.92 && at >= 0 && ref.titleSure && f.start - at >= 12) c.elsewhere ||= content(t).length >= 4 && !sameJournal(t, ref.venue ?? "");
     else if (f.coverage >= 0.92) {
-      if (!f.goesOn && (f.leadIn ?? 0) <= 2) s = Math.max(s, f.coverage);
+      // Same main title, but both go on, and differently: half of the title is wrong.
+      if (t === main(rec.title) && t !== rec.title && ref.title && otherEnding(ref.title, rec.title)) { s = Math.min(s, 0.75); tooLong = true; }
+      else if (!f.goesOn && (f.leadIn ?? 0) <= 2) s = Math.max(s, f.coverage);
       else tooLong = true;
       spot = f;
     }
+    if (t !== rec.title && s >= 0.8 && ref.title && otherEnding(ref.title, rec.title)) { s = 0.75; tooLong = true; }
     if (s > c.title) c.title = s;
   }
   c.short = content(rec.title).length < 3;
@@ -45,9 +51,10 @@ export function compare(ref, rec) {
     const inZone = known.map((n) => hasName(n, zone));
     const hits = inZone.filter(Boolean).length;
     const recWords = words(people.map((a) => `${a.family} ${a.given}`).join(" "));
-    const strangers = ref.authors.filter((n) => surnameParts(n).join("").length > 1 && !hasName(n, recWords));
+    const cited = ref.authors.filter((n) => surnameParts(n).join("").length > 1);
+    const strangers = cited.filter((n) => !hasName(n, recWords));
     if (!hits && known.some((n) => hasName(n, everywhere)) && !ref.authors.length) c.authors = "ok";
-    else if (!hits && ref.authors.length && strangers.length < ref.authors.length) c.authors = "ok";     // given name and surname swapped in the record
+    else if (!hits && cited.length && strangers.length <= cited.length / 2) c.authors = "ok";     // given name and surname swapped in the record
     else if (!hits) c.authors = ref.authors.length ? "none" : "unknown";
     else if (known.length >= 2 && strangers.length >= 2 && strangers.length >= ref.authors.length / 2) c.authors = "strangers";
     else if (!inZone[0] && !hasName(people[0].given, zone)) c.authors = "first";
@@ -76,7 +83,7 @@ export function compare(ref, rec) {
       // Books come in many editions, and old works get registered again years later in another place.
       const copy = years.every((y) => y > ref.year) && !c.slot && (c.venue === "off" || (c.venue !== "ok" && !/journal|proceedings/i.test(rec.type ?? "")));
       c.copy = copy;
-      (rec.book || bookish || copy || /book|monograph|report/i.test(rec.type ?? "") ? c.notes : c.problems).push({ kind: "year", text });
+      (rec.book || bookish || copy || /^(?:book|monograph|report|edited|reference)/i.test(rec.type ?? "") ? c.notes : c.problems).push({ kind: "year", text });
     }
     if (c.venue === "off" && ref.type === "article" && /journal/i.test(rec.type ?? "") && !rec.preprint && !c.slot) c.notes.push({ kind: "journal", text: `the record says it appeared in ${rec.venue[0]}` });
     // Same title, other people, other year: a namesake and not this work.
