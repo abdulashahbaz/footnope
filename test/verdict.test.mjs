@@ -60,7 +60,7 @@ test("a journal with thin coverage proves nothing", async () => {
 test("an unknown journal proves nothing", async () => {
   const r = await setup().check("Whitfield, R. T., & Osei, M. K. (2017). Parental night shifts and the emotional climate of shared breakfasts. Annals of Imaginary Breakfasts, 8(4), 12-29.");
   assert.equal(r.verdict, UNCHECKED);
-  assert.match(r.reason, /no journal called “Annals of Imaginary Breakfasts”/);
+  assert.match(r.reason, /no journal under the name “Annals of Imaginary Breakfasts”/);
 });
 test("a copy that somebody registered years later does not make the year wrong", async () => {
   const r = await setup().check("Vaswani, A., & Shazeer, N. (2017). Attention is all you need. Advances in Neural Information Processing Systems, 30.");
@@ -118,4 +118,9 @@ test("the DOI of a neighbour in the same list is no proof against an entry", asy
   const r = await checkAll([parseReference(other), parseReference(thin)], services);
   assert.deepEqual(r.map((x) => x.verdict), [FOUND, UNCHECKED]);
   assert.match(r[1].reason, /another entry of this list/);
+});
+test("a journal that the journal search does not show is found through its articles", async () => {
+  const r = await setup({ hidden: true }).check(INVENTED);
+  assert.equal(r.verdict, NOT_FOUND);
+  assert.match(r.reason, /270 articles that Journal of Marriage and Family/);
 });

@@ -98,6 +98,10 @@ export class Services {
     const r = await this.get("Crossref", this.crossrefUrl("journals", { query: name, rows: 12 }));
     return r.ok ? { ok: true, items: r.data.message.items.map(fromJournal) } : { ok: false, items: [] };
   }
+  // The journal search puts short, common names far down its list. Articles that carry the name lead to the ISSN too.
+  journalArticles(name, year) {
+    return this.list("Crossref", this.crossrefUrl("works", { "query.container-title": name, filter: `type:journal-article,from-pub-date:${year - 1},until-pub-date:${year + 1}`, rows: 20, select: FIELDS }), (d) => d.message.items.map(fromCrossref));
+  }
   async journal(issn) {
     const r = await this.get("Crossref", `https://api.crossref.org/journals/${issn}`, { missing: true });
     return r.ok ? { ok: true, item: r.data ? fromJournal(r.data.message) : null } : { ok: false };

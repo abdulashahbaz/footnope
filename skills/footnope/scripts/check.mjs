@@ -184,7 +184,7 @@ export async function checkReference(ref, services, list = []) {
     const cover = await coverage(ref, pool, services);
     asked.add("Crossref");
     if (!cover.ok) silent.add("Crossref");
-    else if (!cover.journal) notes.push(`no journal called “${ref.venue}” is in Crossref`);
+    else if (!cover.journal) notes.push(`Crossref shows no journal under the name “${ref.venue}”`);
     else if (!cover.enough) notes.push(`Crossref has too few articles of ${cover.journal} around ${ref.year}`);
     else {
       const r = await services.inJournal(cover.issn, `${ref.title} ${ref.authors[0] ?? ""}`, ref.year - 1, ref.year + 1);
@@ -221,17 +221,25 @@ const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
 // Finds the journal in Crossref and counts what it has around the cited year.
 async function coverage(ref, pool, services) {
-  const issns = [...new Set(pool.filter((r) => r.source === "Crossref" && r.issn?.length && r.venue.some((v) => sameJournal(ref.venue, v))).map((r) => r.issn[0]))].slice(0, 2);
   const found = [];
-  for (const issn of issns) {
-    const r = await services.journal(issn);
-    if (!r.ok) return { ok: false };
-    if (r.item) found.push(r.item);
-  }
+  const follow = async (records) => {
+    const issns = [...new Set(records.filter((r) => r.source === "Crossref" && r.issn?.length && r.venue.some((v) => sameJournal(ref.venue, v))).map((r) => r.issn[0]))].slice(0, 2);
+    for (const issn of issns) {
+      const r = await services.journal(issn);
+      if (!r.ok) return false;
+      if (r.item) found.push(r.item);
+    }
+    return true;
+  };
+  if (!(await follow(pool))) return { ok: false };
   if (!found.length) {
     const r = await services.journals(spellOut(ref.venue));
     if (!r.ok) return { ok: false };
     found.push(...r.items.filter((j) => sameJournal(ref.venue, j.title)));
+  }
+  if (!found.length) {
+    const r = await services.journalArticles(spellOut(ref.venue), ref.year);
+    if (!r.ok || !(await follow(r.items))) return { ok: false };
   }
   const sum = (j, a, b) => { let n = 0; for (let y = a; y <= b; y++) n += j.perYear[y] ?? 0; return n; };
   const j = found.sort((a, b) => sum(b, ref.year - 1, ref.year + 1) - sum(a, ref.year - 1, ref.year + 1))[0];
@@ -254,8 +262,8 @@ function why(ref, silent, services, notes) {
   if (kind) return `${kind}.`;
   if (!ref.title) return "The entry has no title that could be compared, and no record fits its journal, volume and page.";
   if (ref.minor) return "Abstracts, letters and supplements are often not listed one by one.";
-  const journal = notes.find((n) => /^no journal called|^Crossref has too few/.test(n));
-  if (journal) return `No service knows it, and ${journal}${journal.startsWith("no") ? ". Check first whether this journal exists" : ", so this is no proof"}.`;
+  const journal = notes.find((n) => /^Crossref (?:shows no journal|has too few)/.test(n));
+  if (journal) return `No service knows it, and ${journal}, so this is no proof.`;
   if (!ref.titleSure) return "The title could not be read with certainty.";
   return "No service knows it, but that proves nothing for this kind of work.";
 }

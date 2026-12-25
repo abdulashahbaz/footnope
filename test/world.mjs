@@ -14,7 +14,7 @@ const say = (status, body) => ({ ok: status >= 200 && status < 300, status, head
 const wordsOf = (s) => new Set(s.toLowerCase().match(/[a-z]{4,}/g) ?? []);
 const search = (text) => { const q = wordsOf(text); return works.map((w) => [[...wordsOf(w.title[0])].filter((x) => q.has(x)).length, w]).filter(([n]) => n).sort((a, b) => b[0] - a[0]).map(([, w]) => w); };
 
-export function world({ down = [] } = {}) {
+export function world({ down = [], hidden = false } = {}) {
   const calls = [];
   const fetch = async (url, init) => {
     calls.push({ url, init });
@@ -26,7 +26,8 @@ export function world({ down = [] } = {}) {
       if ((m = /^\/works\/(.+)$/.exec(p))) { const w = works.find((x) => x.DOI === decodeURIComponent(m[1])); return w ? say(200, { message: w }) : say(404, {}); }
       if ((m = /^\/journals\/([\dX-]+)\/works$/.exec(p))) return say(200, { message: { items: search(u.searchParams.get("query.bibliographic")).filter((w) => w.ISSN.includes(m[1])) } });
       if ((m = /^\/journals\/([\dX-]+)$/.exec(p))) return journals[m[1]] ? say(200, { message: journals[m[1]] }) : say(404, {});
-      if (p === "/journals") return say(200, { message: { items: Object.values(journals) } });
+      if (p === "/journals") return say(200, { message: { items: hidden ? [] : Object.values(journals) } });
+      if (u.searchParams.has("query.container-title")) return say(200, { message: { items: works.filter((w) => w["container-title"]?.[0].toLowerCase() === u.searchParams.get("query.container-title").toLowerCase()) } });
       return say(200, { message: { items: search(u.searchParams.get("query.bibliographic") ?? u.searchParams.get("query.title")) } });
     }
     if (u.host === "doi.org") return u.pathname.startsWith("/api/handles/") ? say(404, { responseCode: 100 }) : say(404, {});
