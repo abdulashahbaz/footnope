@@ -97,7 +97,7 @@ I opened these pages on 25 December 2026. I did not run the programs, so this is
 | [hallucinator](https://github.com/gianlucasb/hallucinator) | PDF | Python or Rust, large downloads recommended | "suspicion, not proof" |
 | [CiteScan](https://github.com/aivolcano/CiteScan) | BibTeX | Python packages or Docker | reports the entry as an issue |
 
-refproof is the closest one, and it does two things that footnope does not: it reports retracted papers, and it reads the data that Zotero, Mendeley and EndNote store in Word files. RefChecker suits long computer science lists better.
+refproof is the closest one, and it does two things that footnope does not: it reports retracted papers, and it reads the data that Zotero, Mendeley and EndNote store in Word files. RefChecker also asks Semantic Scholar, DBLP and the ACL Anthology, which matters for computer science conferences.
 
 ## License
 

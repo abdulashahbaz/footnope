@@ -194,13 +194,15 @@ export async function checkReference(ref, services) {
   }
   if (t?.kind === "details") return settle(t);
 
-  // 4. A last look for the title alone, in case the journal or the authors are what is wrong.
-  if (searchable && !["law", "web"].includes(ref.type)) {
+  // 4. Before anything turns red, a last look for the title alone, in case the journal or the authors are what is wrong.
+  // Also when the title is short or stands behind many authors, where the first search is weak.
+  const accuse = (proof || badId) && solid && !silent.size;
+  if (accuse || (searchable && !["law", "web"].includes(ref.type) && (content(title).length < 5 || ref.raw.indexOf(title) > 200))) {
     add("Crossref", await services.crossrefTitle(title));
     if (services.openalexKey) add("OpenAlex", await services.openAlex(title));
     t = top();
     if (t?.kind === "same" || t?.kind === "details") return settle(t);
-  }
+  } else if (services.openalexKey && searchable) { add("OpenAlex", await services.openAlex(title)); t = top(); if (t?.kind === "same" || t?.kind === "details") return settle(t); }
 
   const closest = t && t.title >= 0.4 ? brief(t.rec) : null;
   if (badId && solid) proof = proof ? { ...proof, text: `${cap(badId.text)}. ${proof.text}` } : { kind: badId.kind, text: `${cap(badId.text)}, and no service knows a work with this title.` };
