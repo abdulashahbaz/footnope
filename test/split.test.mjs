@@ -73,3 +73,8 @@ test("a line that cannot be read is named and not dropped in silence", () => {
   assert.equal(r.length, 4);
   assert.deepEqual(r.skipped, ["See also the archive"]);
 });
+test("works without a year or still in press", () => {
+  const r = parseReference("Smith, J., & Lee, K. (in press). Reading habits of working parents in winter. Journal of Marriage and Family.");
+  assert.deepEqual([r.title, r.year, r.minor], ["Reading habits of working parents in winter", null, true]);
+  assert.equal(parseReference("Smith, J. (n.d.). Reading habits of working parents. Journal of Marriage and Family.").title, "Reading habits of working parents");
+});

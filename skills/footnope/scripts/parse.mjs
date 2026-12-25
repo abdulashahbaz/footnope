@@ -351,7 +351,7 @@ export function parseReference(input) {
   } else {
     let from = end;
     if (y && words(s.slice(y.at)).length > 2) { const close = /^[a-z]?[^)\s]{0,3}(?:,? [\p{L}]+\.? ?\d{0,2}(?:[-–]\d+)?)?\)?/u.exec(s.slice(y.at + 4)); from = y.at + 4 + (s[y.at - 1] === "(" ? close[0].length : 0); sure = names.length > 0 || s[y.at - 1] === "("; }
-    const tail = s.slice(from).replace(/^[\s.,:;)\]]+/, "");
+    const tail = s.slice(from).replace(/^[\s.,:;)\]]+/, "").replace(/^\((?:n\. ?d\.?|in press|forthcoming|submitted|accepted|no date)[^)]*\)[\s.,:]*/i, "");
     const stop = sentenceEnd(tail);
     // Elsevier and physics style: only commas between title and journal.
     const comma = names.length && /^[^.?!]{15,300}?, (?=(?:\p{Lu}[\p{L}]*\.? ?){1,9}(?:\d|\(|vol))/u.exec(tail);
@@ -398,6 +398,7 @@ function typeOf(ref, s, rest) {
   if (/\bv\.? [A-Z][a-z]+.*\b\d+ (?:U\.?\s?S\.?|F\.|S\. ?Ct)|\bU\.S\.C\b|§|\bBGBl?\b|\bEuropean (?:Parliament|Commission|Union)\b|\b(?:Directive|Regulation) (?:\(E[UC]\)|\d)|\b[Pp]atent\b|\bPublic Law\b|\bAct (?:of )?\d{4}\b/.test(s) && !paged) return "law";
   if (ref.arxiv || /\b(?:arxiv|biorxiv|medrxiv|chemrxiv|psyarxiv|osf preprints|research square|ssrn)\b/i.test(s)) return "preprint";
   if (/\b(?:abstract|suppl(?:ement)?\.?|poster|letter to the editor)\b/i.test(rest) && !ref.doi) ref.minor = true;
+  if (/\b(?:in press|forthcoming|ahead of print|advance online|submitted (?:to|for))\b/i.test(s)) ref.minor = true;
   if (REAL_JOURNAL.test(rest)) return "article";
   if (CONFERENCE.test(rest) || CONFERENCE.test(ref.venue ?? "")) return "conference";
   if (/\b(?:in|en):? .{3,120}(?:\(eds?\.?\)|\beds?\.|\bedited by\b|\bhrsg\b)/i.test(s) || /\(pp?\. ?\d/.test(rest)) return "chapter";

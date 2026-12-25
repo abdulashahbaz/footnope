@@ -267,7 +267,7 @@ function why(ref, silent, services, notes) {
   if (ref.lang !== "en" && !["web", "law"].includes(ref.type)) return "No service knows it, but works in this language are only partly covered.";
   if (kind) return `${kind}.`;
   if (!ref.title) return "The entry has no title that could be compared, and no record fits its journal, volume and page.";
-  if (ref.minor) return "Abstracts, letters and supplements are often not listed one by one.";
+  if (ref.minor) return "Abstracts, letters, supplements and works in press are often not listed.";
   const journal = notes.find((n) => /^Crossref (?:shows no journal|has too few)/.test(n));
   if (journal) return `No service knows it, and ${journal}, so this is no proof.`;
   if (!ref.titleSure) return "The title could not be read with certainty.";
