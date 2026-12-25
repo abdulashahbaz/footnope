@@ -1,0 +1,7 @@
+node_modules/
+.cache/
+bench/raw/
+bench/.cache/
+*.log
+shots/
+.DS_Store
