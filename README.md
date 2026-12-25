@@ -71,7 +71,7 @@ It reads Word, PDF, Markdown, LaTeX, BibTeX and plain text, also from standard i
 
 ## Limits
 
-- It takes about @@SECONDS seconds for each entry, because Crossref allows visitors one request at a time. Answers are kept on disk for 30 days. With `--mailto you@example.org` you enter Crossref's faster pool; that is off unless you type it.
+- It takes about @@SECONDS seconds for each entry, because Crossref allows visitors one request at a time. Answers are kept on disk for 30 days. With `--mailto you@example.org` Crossref allows more requests. That is off unless you type it, and it is not tested yet.
 - Invented books, theses and conference papers are not caught, only marked "could not check".
 - An invented article in a journal that Crossref hardly covers is not caught either.
 - "Details wrong" can be the fault of the record. Look at both.

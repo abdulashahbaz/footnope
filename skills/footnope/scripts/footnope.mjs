@@ -21,7 +21,7 @@ const HELP = `footnope finds references that do not exist.
   --only-bad      hide the entries that were found
   --split         only show how the text was split, ask nobody
   --no-cache      do not use or keep answers on disk
-  --mailto ADDR   your own address for Crossref, which then answers faster (off by default)
+  --mailto ADDR   your own address for Crossref, which then allows more requests (off by default)
 
 Exit code: 0 nothing suspicious, 1 something to look at, 2 the check could not run.
 The entries go to Crossref, DataCite, Europe PMC, arXiv, Open Library and doi.org.
