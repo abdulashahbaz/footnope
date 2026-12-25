@@ -47,16 +47,21 @@ const inflate = async (bytes, raw) => {
   try { return new Uint8Array(raw ? inflateRawSync(bytes, o) : inflateSync(bytes, o)); } catch { return new Uint8Array(0); }
 };
 
-const refs = [];
+const refs = [], skipped = [];
 for (const name of args.length ? args : ["-"]) {
   let bytes;
   try { bytes = readFileSync(name === "-" ? 0 : name); } catch (e) { stop(e.code === "ENOENT" ? `there is no file ${name}` : e.code === "EISDIR" ? `${name} is a folder. Name the files in it.` : `${name} could not be read (${e.message})`); }
-  try { refs.push(...readReferences(await textFromFile(new Uint8Array(bytes), basename(name), inflate)).map((r) => ({ ...r, file: name }))); } catch (e) { stop(e.message); }
+  try {
+    const list = readReferences(await textFromFile(new Uint8Array(bytes), basename(name), inflate));
+    refs.push(...list.map((r) => ({ ...r, file: name })));
+    skipped.push(...(list.skipped ?? []));
+  } catch (e) { stop(e.message); }
 }
 if (!refs.length) stop("no references found. The text needs a heading such as “References”, or one reference on each line.");
 
 if (split) {
   refs.forEach((r, i) => console.log(`${String(i + 1).padStart(3)}  ${r.raw}`));
+  for (const l of skipped) console.log(`skipped  ${l}`);
   console.error(`\n${refs.length} references. Nobody was asked.`);
   process.exit(0);
 }
@@ -104,9 +109,10 @@ const count = (v) => results.filter((r) => r.verdict === v).length;
 const summary = { total: refs.length, found: count(FOUND), detailsWrong: count(DETAILS), notFound: count(NOT_FOUND), couldNotCheck: count(UNCHECKED) };
 const entries = results.map((r, i) => ({ number: i + 1, text: refs[i].raw, ...r }));
 if (html) { writeFileSync(html, reportHtml(entries, summary)); if (!json) console.log(`Report: ${html}\n`); }
-if (json) console.log(JSON.stringify({ tool: "footnope 1.0.0", caution: CAUTION, summary, entries }, null, 2));
+if (json) console.log(JSON.stringify({ tool: "footnope 1.0.0", caution: CAUTION, summary, entries, skipped }, null, 2));
 else {
   console.log(`${paint("32", `${summary.found} found`)}   ${paint("33", `${summary.detailsWrong} with wrong details`)}   ${paint(summary.notFound ? "1;31" : "0", `${summary.notFound} not found`)}   ${paint("2", `${summary.couldNotCheck} could not be checked`)}`);
+  if (skipped.length) console.log(`\n${skipped.length} line${skipped.length > 1 ? "s" : ""} in the list could not be read as a reference:\n${skipped.map((l) => `  ${l.slice(0, width - 4)}`).join("\n")}`);
   const down = Object.entries(services.failed).filter(([n]) => results.some((r) => r.silent?.includes(n)));
   if (down.length) console.log(`\nSome services had trouble: ${down.map(([n, w]) => `${n} ${w}`).join(", ")}. Run it again later, finished answers are kept.`);
   console.log(`\n${wrap(CAUTION, 0)}\n`);

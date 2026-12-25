@@ -61,3 +61,15 @@ test("author lists with full first names", () => {
   // An institution or a title is not a list of people.
   assert.equal(parseReference("Climate Change and Human Health. New York: Springer; 2004.").titleSure, false);
 });
+test("Markdown links and tables, as chatbots write them", () => {
+  const r = readReferences("## Sources\n\n1. **Smith, J.** (2019). [Reading in the rain](https://doi.org/10.1000/xyz123). *Journal of Weather*, 12(3), 4-9.\n2. [A page about rain](https://example.org/rain)");
+  assert.deepEqual([r[0].title, r[0].doi, r[0].venue], ["Reading in the rain", "10.1000/xyz123", "Journal of Weather"]);
+  assert.equal(r[1].type, "web");
+  const t = readReferences("| # | Reference |\n|---|---|\n| 1 | Smith, J. (2019). Reading in the rain. Journal of Weather, 12(3), 4-9. |\n| 2 | Jones, K. (2020). Writing in the sun. Journal of Weather, 13(1), 1-9. |");
+  assert.deepEqual(t.map((x) => x.title), ["Reading in the rain", "Writing in the sun"]);
+});
+test("a line that cannot be read is named and not dropped in silence", () => {
+  const r = readReferences(`References\n\n${refs.join("\n\n")}\n\nSee also the archive`);
+  assert.equal(r.length, 4);
+  assert.deepEqual(r.skipped, ["See also the archive"]);
+});

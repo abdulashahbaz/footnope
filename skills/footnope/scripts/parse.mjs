@@ -62,7 +62,7 @@ function byNumber(lines) {
     if (hits < 2 || cuts[0] > 3) continue;
     // Real numbering covers the text. A few stray digits do not.
     const blocks = cuts.map((c, k) => lines.slice(c, cuts[k + 1] ?? lines.length));
-    const good = blocks.filter((b) => looksLikeReference(join(b))).length;
+    const good = blocks.filter((b) => looksLikeReference(join(b)) || /https?:\/\/\S/.test(join(b))).length;
     if (good >= Math.max(1, hits * 0.6)) return blocks.map((b) => join([b[0].replace(re, ""), ...trimNoise(b.slice(1))]));
   }
   return null;
@@ -79,8 +79,12 @@ function byLine(lines) {
   // Some lines are far longer than any page is wide: nobody wrapped this text, so each line is an entry.
   const long = kept.filter((l) => l.trim().length > 130).length;
   if (long >= 2 || (long && kept.length < 4)) {
-    for (const l of kept.map((x) => x.trim().replace(/^[-*•▪]\s+/, "")).filter(Boolean)) {
-      if (!out.length || looksLikeReference(l) || looksLikeStart(l)) out.push(l); else out[out.length - 1] = join([out.at(-1), l]);
+    let gap = false;
+    for (const l of kept.map((x) => x.trim().replace(/^[-*•▪]\s+/, ""))) {
+      if (!l) { gap = true; continue; }
+      const tail = /^(?:https?:|doi\b|10\.\d)/i.test(l);
+      if (!out.length || looksLikeReference(l) || looksLikeStart(l) || (gap && !tail)) out.push(l); else out[out.length - 1] = join([out.at(-1), l]);
+      gap = false;
     }
     return out;
   }
@@ -148,7 +152,7 @@ export function splitBibtex(text) {
 
 const ACCENT = { '"': "\u0308", "'": "\u0301", "`": "\u0300", "^": "\u0302", "~": "\u0303", "=": "\u0304", ".": "\u0307", c: "\u0327", v: "\u030C", H: "\u030B", u: "\u0306", r: "\u030A", k: "\u0328" };
 export function unTex(s) {
-  return s.replace(/\\(["'`^~=.])\s*\{?\\?([a-zA-Z])\}?/g, (_, a, l) => (l + ACCENT[a]).normalize("NFC"))
+  return s.replace(/\\(La)?TeX\b\s?(?:\{\})?/g, "$1TeX").replace(/\\(["'`^~=.])\s*\{?\\?([a-zA-Z])\}?/g, (_, a, l) => (l + ACCENT[a]).normalize("NFC"))
     .replace(/\\([cvHurk])\s*(?:\{\\?([a-zA-Z])\}|\s([a-zA-Z]))/g, (_, a, l, l2) => ((l ?? l2) + ACCENT[a]).normalize("NFC"))
     .replace(/\\(ss|o|O|l|L|ae|AE|oe|OE|aa|AA)\b\s*(?:\{\})?/g, (_, x) => ({ ss: "ß", o: "ø", O: "Ø", l: "ł", L: "Ł", ae: "æ", AE: "Æ", oe: "œ", OE: "Œ", aa: "å", AA: "Å" })[x])
     .replace(/\\(?:textit|textbf|emph|textsc|texttt|url|mathrm|text|textrm|href)\b/g, "").replace(/\\([&%$#_{}])/g, "$1").replace(/\\[a-zA-Z]+\s?/g, "")
@@ -172,17 +176,29 @@ function fromBibtex({ kind, key, f }) {
 }
 
 // The whole way: text in, list of parsed references out.
+// Markdown on one line: table rows, and links whose address moves to the end of the entry.
+function plainLine(l) {
+  if (/^\s*\|.*\|\s*$/.test(l)) l = /^[\s|:-]+$/.test(l) ? "" : l.trim().slice(1, -1).replace(/^\s*(\d{1,3})\.?\s*\|/, "[$1] ").replace(/\s*\|\s*/g, " ");
+  const urls = [];
+  l = l.replace(/(?<!!)\[([^\]]+)\]\((https?:(?:[^()\s]|\([^()\s]*\))+)\)/g, (_, t, u) => { if (!l.includes(u, l.indexOf(`(${u})`) + u.length)) urls.push(u); return /^https?:/.test(t) ? "" : t; });
+  return urls.length ? `${l.trimEnd()} ${urls.join(" ")}` : l;
+}
+
 export function readReferences(input) {
   const text = cleanText(input);
   if (/@\w+\s*\{[^,]*,\s*[\w-]+\s*=/.test(text)) return splitBibtex(text).map(fromBibtex);
   if (/\\bibitem/.test(text)) return text.split(/\\bibitem(?:\[[^\]]*\])?\{[^}]*\}/).slice(1).map((s) => parseReference(unTex(s.split(/\\end\{thebibliography\}/)[0].replace(/\\newblock/g, " ")))).filter((r) => looksLikeReference(r.raw));
-  const { lines, found } = findSection(text.split("\n"));
+  const { lines, found } = findSection(text.split("\n").map(plainLine));
   const whole = lines.join("\n");
-  let entries = byNumber(lines.filter((l) => l.trim())) ?? (lines.filter((l) => l.trim()).length <= 3 ? inline(whole) : null) ?? byLine(lines);
+  const numbered = byNumber(lines.filter((l) => l.trim()));
+  let entries = numbered ?? (lines.filter((l) => l.trim()).length <= 3 ? inline(whole) : null) ?? byLine(lines);
   // Without a heading the text may be an essay: keep only what looks like a reference.
-  entries = entries.filter(looksLikeReference);
+  const keep = (e) => looksLikeReference(e) || (/https?:\/\/\S/.test(e) && words(e.replace(/https?:\S+/g, "")).length >= 2) || (found && numbered && words(e).length >= 4);
+  const left = entries.filter((e) => !keep(e));
+  entries = entries.filter(keep);
   if (!found && entries.length > 1) entries = entries.filter((e) => e.length < 1500);
-  return entries.map(parseReference);
+  // Nothing in a reference list disappears without a word.
+  return Object.assign(entries.map(parseReference), { skipped: found ? left.filter((e) => words(e).length >= 2) : [] });
 }
 
 const LANG = {
