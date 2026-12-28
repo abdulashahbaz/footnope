@@ -34,7 +34,9 @@ export function world({ down = [], hidden = false, more = [], moreJournals = {},
       if ((m = /^\/journals\/([\dX-]+)$/.exec(p))) return journals[m[1]] ? say(200, { message: journals[m[1]] }) : say(404, {});
       if (p === "/journals") return say(200, { message: { items: hidden ? [] : Object.values(journals) } });
       if (u.searchParams.has("query.container-title")) return say(200, { message: { items: works.filter((w) => w["container-title"]?.[0].toLowerCase() === u.searchParams.get("query.container-title").toLowerCase()) } });
-      return say(200, { message: { items: search(u.searchParams.get("query.bibliographic") ?? u.searchParams.get("query.title")) } });
+      // A record with "by" comes out for that kind of search only, as it happens when many records resemble each other.
+      const kind = u.searchParams.has("query.title") ? "query.title" : "query.bibliographic";
+      return say(200, { message: { items: search(u.searchParams.get(kind)).filter((w) => !w.by || w.by === kind) } });
     }
     if (u.host === "doi.org") return u.pathname.startsWith("/api/handles/") ? say(404, { responseCode: 100 }) : say(404, {});
     if (u.host === "www.ebi.ac.uk") return say(200, { resultList: { result: [] } });

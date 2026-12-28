@@ -431,6 +431,7 @@ function typeOf(ref, s, rest) {
   if (/\bv\.? [A-Z][a-z]+.*\b\d+ (?:U\.?\s?S\.?|F\.|S\. ?Ct)|\bU\.S\.C\b|§|\bBGBl?\b|\bEuropean (?:Parliament|Commission|Union)\b|\b(?:Directive|Regulation) (?:\(E[UC]\)|\d)|\b[Pp]atent\b|\bPublic Law\b|\bAct (?:of )?\d{4}\b/.test(s) && !paged) return "law";
   if (ref.arxiv || /\b(?:arxiv|biorxiv|medrxiv|chemrxiv|psyarxiv|osf preprints|research square|ssrn)\b/i.test(s)) return "preprint";
   if (/\b(?:abstract|suppl(?:ement)?\.?|poster|letter to the editor)\b/i.test(rest) && !ref.doi) ref.minor = true;
+  if (/[[(](?:meeting |conference |poster )?(?:abstract|poster|letter|comment|editorial|review|erratum)[^\])]{0,30}[\])]/i.test(ref.raw)) ref.minor = true;
   if (/\b(?:in press|forthcoming|ahead of print|advance online|submitted (?:to|for))\b/i.test(s)) ref.minor = true;
   if (REAL_JOURNAL.test(rest)) return "article";
   if (CONFERENCE.test(rest) || CONFERENCE.test(ref.venue ?? "")) return "conference";

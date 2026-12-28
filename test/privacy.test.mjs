@@ -80,6 +80,7 @@ const private_ = {
   "a sentence after an entry": `${BECK}\nThe patient Maria Keller sleeps badly.`,
   "a line about a person with a year": `Maria Keller lives in Basel since 2021 and works at the bank.\n\n${BECK}`,
   "a story that cites": `In 2021 Maria Keller was admitted to the clinic (Beck, 1961) and told us about her employer, see Hayek (1945).\n\n${BECK}`,
+  "a story with a DOI and a volume": `We told Maria Keller that her symptoms were known since 1961 (Archives, 4(6), 561-571, https://doi.org/10.1038/nature14539).\n\n${BECK}`,
   "notes that begin like an author": "Keller, M. moved to Basel in 2021.\nKeller, M. lost the flat in 2022.",
   "a numbered list of people": "1. Maria Keller, 34, lost her job in 2021.\n2. Peter Lang, 40, was dismissed in 2022.",
 };
