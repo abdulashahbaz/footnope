@@ -33,6 +33,22 @@
    "damaged": {
     "details wrong": 6
    }
+  },
+  {
+   "date": "2026-12-28",
+   "rules": "4ee3d78",
+   "real": {
+    "could not check": 22,
+    "found": 61,
+    "details wrong": 7
+   },
+   "invented": {
+    "not found": 10,
+    "could not check": 4
+   },
+   "damaged": {
+    "details wrong": 6
+   }
   }
  ],
  "references": [
