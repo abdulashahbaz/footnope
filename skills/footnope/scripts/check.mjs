@@ -134,7 +134,8 @@ export function compare(ref, rec) {
     c.kind = ref.lang !== "en" ? "same" : "details";
     (c.kind === "same" ? c.notes : c.problems).push({ kind: "title", text: `the record by ${who} has another title: “${rec.title}”` });
   } else if (c.slot && c.authors === "ok" && c.year === "ok") {
-    c.kind = ref.lang !== "en" || !ref.title ? "same" : "details";
+    // An English title at the right place of a German article is a translation.
+    c.kind = ref.lang !== "en" || !ref.title || language(rec.title) !== "en" ? "same" : "details";
     if (ref.title) (c.kind === "same" ? c.notes : c.problems).push({ kind: "title", text: `at this place in the journal the record has the title “${rec.title}”` });
   } else c.kind = "other";
   // Title, authors, journal, volume and page together name one work. A reprint elsewhere may fit the year better, but it is not the one that was cited.
@@ -288,12 +289,12 @@ function unfit(ref) {
 const foreignJournal = (name) => NOT_ENGLISH.test(spellOut(name)) || NOT_ENGLISH.test(name) || (language(name) !== "en" && !/^biochimica et biophysica/i.test(name));
 const NOT_ENGLISH = /\b(?:zeitschrift|angew(?:andte)?|c\.? ?r\.? acad|naturwissenschaften|annalen|annales|archiv|archives (?:de|des|du)|berichte|jahrb[uü]cher|abhandlungen|sitzungsberichte|mitteilungen|monatshefte|comptes|revue|cahiers|revista|rivista|anales|annali|bollettino|boletín|boletim|nuovo cimento|cuadernos|estudios|estudos|psychologische|physikalische|chemische|medizinische|doklady|izvestiya|zhurnal|uspekhi|acta (?:chirurgica|medica)|tidsskrift|tijdschrift|časopis|dergisi)\b/iu;
 
-// Same year and first page, and the same first author or the same journal.
+// Same year and first page, and the same first author or the same journal. Without a page the author, the journal and the volume must fit.
 function sameSpot(ref, rec) {
-  const page = number(ref.pages);
-  if (!page || !rec.years?.length || !near(ref.year, rec.years) || !(number(rec.pages) === page || rec.doi?.endsWith(`.${ref.pages}`))) return false;
-  const first = rec.authors?.[0], name = ref.authors[0];
-  return Boolean((name && first && hasName(first.family, words(name))) || rec.venue?.some((v) => sameJournal(ref.venue ?? "", v)));
+  const page = number(ref.pages), sameVenue = rec.venue?.some((v) => sameJournal(ref.venue ?? "", v)), author = rec.authors?.[0] && ref.authors[0] && hasName(rec.authors[0].family, words(ref.authors[0]));
+  if (!page) return Boolean(author && sameVenue && ref.volume && ref.volume === String(rec.volume) && near(ref.year, rec.years ?? []));
+  if (!rec.years?.length || !near(ref.year, rec.years) || !(number(rec.pages) === page || rec.doi?.endsWith(`.${ref.pages}`))) return false;
+  return Boolean(author || sameVenue);
 }
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
@@ -339,6 +340,7 @@ async function coverage(ref, pool, services) {
 function why(ref, silent, services, notes, doubt) {
   if (silent.size) return `Not every service answered (${[...silent].map((s) => `${s}: ${services.failed[s] ?? "no answer"}`).join("; ")}). Try again later.`;
   const kind = { book: "This looks like a book. Many books are in no open index", chapter: "This looks like a chapter in a book. Many are in no open index", thesis: "This looks like a thesis. Most are only in the library of the university", web: "This is a web page. Open the link yourself", law: "This looks like a law, a court decision or a patent. Scholarly services do not list them", report: "This looks like a report. Many are in no open index", conference: "This looks like a conference paper. Many proceedings are in no open index", preprint: "This looks like a preprint, but it names no number that could be checked" }[ref.type];
+  if (doubt && hasFormula(ref.title)) return doubt;
   if (ref.lang !== "en" && !["web", "law"].includes(ref.type)) return "No service knows it, but works in this language are only partly covered.";
   if (kind) return `${kind}.`;
   if (!ref.title) return "The entry has no title that could be compared, and no record fits its journal, volume and page.";

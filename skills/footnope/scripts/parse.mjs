@@ -405,6 +405,7 @@ export function parseReference(input) {
   const v = spelled ?? /\b(\d{1,4})\s?\((?:issue |no\.? ?|suppl\.? ?)?(?!(?:1[5-9]|20)\d\d\))([\w\-–/ .]{1,14})\)\s*[:,]?\s*(?:pp?\.? ?|article )?([a-z]?\d+(?:\s?[-–\u2014]\s?[a-z]?\d+)?)?/i.exec(rest) ?? /(?:^|[\s,;.])(?!(?:1[5-9]|20)\d\d\b)(\d{1,4})()\s?[:,]\s?(?:pp?\.? ?)?([a-z]?\d+(?:\s?[-–\u2014]\s?[a-z]?\d+)?)/i.exec(rest);
   if (v) { ref.volume = v[1]; ref.issue = v[2] || undefined; ref.pages = v[3]?.replace(/\s/g, "").replace(/[–\u2014]/g, "-"); }
   if (ref.pages === String(ref.year) && raw.split(ref.pages).length === 2) ref.pages = undefined;   // "Frontiers in Plant Science, 7, 2016"
+  ref.pages ??= /\b(?:art(?:icle)?\.?|paper) ?(?:no\.?|number|id)? ?([a-z]{0,3}\d{2,})\b/i.exec(rest)?.[1];
   // What stands behind the pages and the year is a remark, and nobody else's business.
   const last = Math.max(v?.[3] ? raw.indexOf(v[3]) + v[3].length : -1, ref.year ? raw.indexOf(ref.year) + 4 : -1, title ? raw.indexOf(title) + title.length : -1);
   const plain = (t) => t.replace(/https?:\/\/\S+/g, " ").replace(/\b10\.\d{4,9}\/\S+/g, " ").trim();

@@ -89,7 +89,9 @@ export function contradicts(x, y) {
 }
 
 // Letters and signs that services write in many ways: $J/\\psi$, Λb0, La2-xSrxCuO4.
-export const hasFormula = (title) => /[$\\^=→←↔±×∼~<>≤≥∞√∑∫∂ℓħ\u2070-\u209F]|\p{Script=Greek}|\b[A-Z]\/\w+\b|\b(?:sqrt|[TGM]eV)\b|\b(?:[A-Z][a-z]?\d+(?:[-+.]\w+)?){2,}/u.test(title);
+const ELEMENTS = "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Th U Pu".split(" ").sort((a, b) => b.length - a.length).join("|");
+const COMPOUND = new RegExp(`(?<![A-Za-z0-9])(?=[A-Za-z]*\\d)(?=\\w*[a-z])(?:(?:${ELEMENTS})\\d*){2,}(?![A-Za-z0-9])`);   // BaFe2As2, but not CO2 or Sox2
+export const hasFormula = (title) => COMPOUND.test(title) || /[$\\^=→←↔±×∼~<>≤≥∞√∑∫∂ℓħ\u2070-\u209F]|\p{Script=Greek}|\b[A-Z]\/\w+\b|\b(?:sqrt|[TGM]eV)\b|\b(?:[A-Z][a-z]?\d+(?:[-+.]\w+)?){2,}/u.test(title);
 
 // Is this title somewhere inside the raw text of the reference? Works without
 // knowing the citation style. Returns coverage (0 to 1) and whether the text

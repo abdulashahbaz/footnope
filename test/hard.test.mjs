@@ -1,7 +1,7 @@
 // Cases that an outside review found. The first half guards real works, the second half stops "found" from hiding errors.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { checkReference, DETAILS, FOUND, NOT_FOUND, UNCHECKED } from "../skills/footnope/scripts/check.mjs";
+import { checkReference, compare, DETAILS, FOUND, NOT_FOUND, UNCHECKED } from "../skills/footnope/scripts/check.mjs";
 import { parseReference } from "../skills/footnope/scripts/parse.mjs";
 import { Services } from "../skills/footnope/scripts/services.mjs";
 import { world } from "./world.mjs";
@@ -18,6 +18,7 @@ const more = [
   { ...work("10.1/reader", "Prospect Theory: An Analysis of Decision under Risk", ["Kahneman", "Tversky"], 1979), "container-title": [], type: "other" },
   work("10.1016/j.vaccine.2014.04.085", "Vaccines are not associated with autism: An evidence-based meta-analysis of case-control and cohort studies", ["Taylor", "Swerdfeger", "Eslick"], 2014, "Vaccine", "32", "3623-3629", "0264-410X"),
   work("10.1109/access.2021.3071301", "Deep Learning in Medical Ultrasound Image Analysis: A Review", ["Wang", "Ge", "Ma", "Qi"], 2021, "IEEE Access", "9", "54310-54324", "2169-3536"),
+  work("10.1/steady.214534", "Vibrations in doped iron crystals", ["Reznik", "Lokshin"], 2009, "Journal of Steady Output", "80", undefined, "1111-1111"),
   work("10.1/late", "Nonspecific colitis in farm children", ["Early"], 2015, "Journal of Steady Output", "29", "e1000", "1111-1111"),
 ];
 function check(text, options = {}) {
@@ -41,6 +42,8 @@ const real = {
   "Greek letters in the title": STEADY.replace("Night shifts", "Λb0 decays at night"),
   "a particle with a slash, and an energy": STEADY.replace("Night shifts", "Production of J/psi mesons at 7 TeV"),
   "a German journal under its short name": STEADY.replace("Journal of Steady Output", "Angew. Chem. Mater."),
+  "a compound in the title": STEADY.replace("Night shifts", "Doped and undoped BaFe2As2"),
+  "the title of the preprint, and no page": 'D. Reznik et al., "Phonons as a probe of the magnetic state in layered metals," Journal of Steady Output, vol. 80, 2009.',
   "an article of the running year": STEADY.replace("2012", String(new Date().getFullYear())),
   "an ambiguous short journal name": STEADY.replace("Journal of Steady Output", "J. Output"),
   "a journal that prints two languages": "Arndt, K., & Lang, P. (2010). The household and the care of mountain meadows in autumn. Journal of Two Languages, 8(2), 100-109.",
@@ -58,6 +61,20 @@ test("never red: same first author, year and first page under another title, and
 test("a number of the ACM library is not reported as a wrong DOI", async () => {
   const r = await check("Kahneman, D., & Tversky, A. (1979). Prospect theory: An analysis of decision under risk. Econometrica, 47(2), 263-291. https://dl.acm.org/doi/10.5555/1.2");
   assert.equal(r.verdict, FOUND);
+});
+
+test("an article cited with the title of its preprint and an article number is not red, and the printed title is named", async () => {
+  const r = await check('D. Reznik et al., "Phonons as a probe of the magnetic state in layered metals," Journal of Steady Output, vol. 80, Art. no. 214534, 2009.');
+  assert.equal(r.verdict, DETAILS);
+  assert.match(r.problems[0].text, /at this place in the journal the record has the title “Vibrations in doped iron crystals”/);
+});
+test("a translated title at the right place of the right author is the same work, and the original title is named", () => {
+  const ref = parseReference("Heisenberg, W. (1927). On the perceptual content of quantum theoretical kinematics and mechanics. Zeitschrift für Physik, 43(3-4), 172-198.");
+  const rec = { source: "Crossref", title: "Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik", authors: [{ family: "Heisenberg", given: "W." }], years: [1927], venue: ["Zeitschrift für Physik"], volume: "43", pages: "172-198", type: "journal-article" };
+  const c = compare(ref, rec);
+  assert.equal(c.kind, "same");
+  assert.match(c.notes[0].text, /title “Über den anschaulichen Inhalt/);
+  assert.equal(compare(ref, { ...rec, title: "The physical content of quantum theory" }).kind, "details");
 });
 
 const PROSPECT = "Kahneman, D., & Tversky, A. (1979). Prospect theory: An analysis of decision under risk. Econometrica, 47(2), 263-291.";
