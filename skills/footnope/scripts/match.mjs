@@ -3,11 +3,15 @@
 const SPECIAL = { ß: "ss", ø: "o", æ: "ae", œ: "oe", ł: "l", đ: "d", ð: "d", þ: "th", ı: "i",
   α: "alpha", β: "beta", γ: "gamma", δ: "delta", ε: "epsilon", κ: "kappa", λ: "lambda", μ: "mu", µ: "mu", π: "pi", σ: "sigma", τ: "tau", ω: "omega" };
 
+// Signs that steer a terminal or turn the order of letters around. "ESC[2J" would wipe the screen, and a red entry with it.
+export const plainSigns = (s) => s.replace(/\r\n?|[\u000B\u000C\u0085\u2028\u2029]/g, "\n").replace(/[\u0000-\u0008\u000E-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g, "");
+const sign = (n) => (n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : "");
+
 export function decode(s) {
-  return String(s ?? "")
+  return plainSigns(String(s ?? "")
     .replace(/<\/?[a-z][^>]*>/gi, "")
     .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&nbsp;/g, " ")
+    .replace(/&#(\d+);/g, (_, n) => sign(+n)).replace(/&nbsp;/g, " "))
     .replace(/\s+/g, " ").trim();
 }
 

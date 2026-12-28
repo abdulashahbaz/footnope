@@ -3,6 +3,7 @@
 
 const latin = new TextDecoder("latin1");
 const utf8 = new TextDecoder("utf-8");
+const sign = (n) => (n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : "");
 
 export async function textFromFile(bytes, name, inflate) {
   const head = latin.decode(bytes.subarray(0, 1024));
@@ -37,7 +38,7 @@ async function wordText(bytes, inflate) {
   if (!xml) throw new Error("This is not a Word document.");
   const plain = (x) => x.replace(/<w:p[ >]/g, "\n\n$&").replace(/<w:tab\/>|<w:tab [^>]*\/>/g, " ").replace(/<w:(?:br|cr)\b[^>]*\/>/g, "\n")
     .replace(/<w:noBreakHyphen\/>/g, "-").replace(/<w:instrText[^>]*>[\s\S]*?<\/w:instrText>/g, "").replace(/<w:delText[^>]*>[\s\S]*?<\/w:delText>/g, "").replace(/<[^>]+>/g, "")
-    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#x([\da-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&amp;/g, "&");
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#x([\da-f]+);/gi, (_, h) => sign(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => sign(+d)).replace(/&amp;/g, "&");
   const body = plain(xml);
   // Works that are cited only in footnotes or endnotes.
   const notes = [await open("word/footnotes.xml"), await open("word/endnotes.xml")].map(plain).join("\n\n").trim();

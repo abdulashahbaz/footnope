@@ -1,5 +1,5 @@
 // From any text to a list of references, and from a reference to its parts.
-import { decode, words } from "./match.mjs";
+import { decode, plainSigns, words } from "./match.mjs";
 
 const HEADING = /^[\s#*_>\d.]*(references?(?: list| cited)?|(?:selected |annotated )?bibliography|works (?:cited|consulted)|cited works|further reading|sources cited|literature(?: cited)?|sources|cited literature|notes and references|references and notes|literatur(?:verzeichnis)?|quellen(?:verzeichnis)?|références(?: bibliographiques)?|bibliographie|bibliografía|referencias(?: bibliográficas)?|referências(?: bibliográficas)?|bibliografia|riferimenti(?: bibliografici)?|bibliografie|literatura|参考文献|список литературы)[\s:*_#.]*$/iu;
 const AFTER = /^[\s#*_\d.]*(appendix|appendices|supplement(?:ary|al)?(?: \w+)?|acknowledge?ments?|figure legends?|figures|tables|about the authors?|author contributions?|funding|anhang|competing interests|conflicts? of interest|annexe?s?)\b[^.]{0,40}$/i;
@@ -131,7 +131,7 @@ function sentenceAt(lines, i) {
 }
 
 export function cleanText(t) {
-  return t.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").replace(/\u00AD/g, "").replace(/[\u200B-\u200D\u2060]/g, "")
+  return plainSigns(t.replace(/^\uFEFF/, "")).replace(/\u00AD/g, "").replace(/[\u200B-\u200D\u2060]/g, "")
     .replace(/ﬁ/g, "fi").replace(/ﬂ/g, "fl").replace(/ﬀ/g, "ff").replace(/ﬃ/g, "ffi").replace(/ﬄ/g, "ffl").replace(/[\u00A0\u2000-\u200A\u202F]/g, " ").replace(/\t/g, "    ");
 }
 

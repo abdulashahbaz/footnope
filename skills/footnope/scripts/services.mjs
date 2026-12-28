@@ -3,11 +3,16 @@
 // Every call returns { ok: true, items } or { ok: false }. "No such work" and
 // "the service did not answer" must never be mixed up, so nothing here turns an
 // error into an empty list.
-import { content, decode, words } from "./match.mjs";
+import { content, decode, plainSigns, words } from "./match.mjs";
 
 export const CLIENT = "footnope/1.0 (checks reference lists; open source command line tool)";
 const enc = encodeURIComponent;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Every text of an answer without control characters.
+const tidy = (x) => (typeof x === "string" ? plainSigns(x) : Array.isArray(x) ? x.map(tidy) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, tidy(v)])) : x);
+// A login page of a hotel or an error page also comes with status 200. It is neither believed nor kept.
+const fits = (form, data) => { try { return data === null || Boolean(form(data)); } catch { return false; } };
 
 class Queue {
   constructor(name, gap, timeout = 45000) { Object.assign(this, { name, gap, timeout, last: Promise.resolve(), ready: 0, failures: 0, calls: 0, ms: 0 }); }
@@ -40,11 +45,11 @@ export class Services {
     this.failed = {};
   }
 
-  async get(service, url, { accept = "application/json", text = false, missing = false } = {}) {
+  async get(service, url, { accept = "application/json", text = false, missing = false, form = () => true } = {}) {
     if (this.disable.has(service)) return { ok: false, off: true };
     const key = url.replace(/[?&](?:mailto|api_key)=[^&]*/g, "");
     const hit = await this.cache?.get(key);
-    if (hit !== undefined) { this.asked.add(service); return { ok: true, data: hit }; }
+    if (hit !== undefined && fits(form, hit)) { this.asked.add(service); return { ok: true, data: tidy(hit) }; }
     if (this.offline) return { ok: false };
     const q = this.queues[service];
     return q.add(async () => {
@@ -54,8 +59,11 @@ export class Services {
           const headers = { accept };
           if (!this.browser) headers["user-agent"] = CLIENT + (this.mailto && service === "Crossref" ? ` mailto:${this.mailto}` : "");
           const r = await this.fetch(url, { headers, signal: AbortSignal.timeout(q.timeout) });
+          const page = /text\/html/i.test(r.headers.get("content-type") ?? "");
+          if ((r.ok || (missing && r.status === 404)) && page) { this.failed[service] = "sent a web page instead of an answer"; break; }
           if (r.ok || (missing && r.status === 404)) {
-            const data = r.status === 404 ? null : text ? await r.text() : await r.json();
+            const data = r.status === 404 ? null : tidy(text ? await r.text() : await r.json());
+            if (!fits(form, data)) { this.failed[service] = "sent something unreadable"; break; }
             q.failures = 0;
             this.asked.add(service);
             await this.cache?.set(key, data);
@@ -76,7 +84,7 @@ export class Services {
   }
 
   async list(service, url, read, opts) {
-    const r = await this.get(service, url, opts);
+    const r = await this.get(service, url, { form: (d) => read(d), ...opts });
     if (!r.ok) return { ok: false, items: [], off: r.off };
     try { return { ok: true, items: read(r.data).filter((x) => x.title) }; } catch { this.failed[service] = "sent something unreadable"; return { ok: false, items: [] }; }
   }
@@ -98,7 +106,7 @@ export class Services {
     return this.list("Crossref", this.crossrefUrl(`journals/${issn}/works`, { "query.author": author, filter: `from-pub-date:${from},until-pub-date:${to}`, rows: 20, select: FIELDS }), (d) => d.message.items.map(fromCrossref));
   }
   async journals(name) {
-    const r = await this.get("Crossref", this.crossrefUrl("journals", { query: name, rows: 12 }));
+    const r = await this.get("Crossref", this.crossrefUrl("journals", { query: name, rows: 12 }), { form: (d) => d.message.items.map(fromJournal) });
     return r.ok ? { ok: true, items: r.data.message.items.map(fromJournal) } : { ok: false, items: [] };
   }
   // The journal search puts short, common names far down its list. Articles that carry the name lead to the ISSN too.
@@ -106,7 +114,7 @@ export class Services {
     return this.list("Crossref", this.crossrefUrl("works", { "query.container-title": name, filter: `type:journal-article,from-pub-date:${year - 1},until-pub-date:${year + 1}`, rows: 20, select: FIELDS }), (d) => d.message.items.map(fromCrossref));
   }
   async journal(issn) {
-    const r = await this.get("Crossref", `https://api.crossref.org/journals/${issn}`, { missing: true });
+    const r = await this.get("Crossref", `https://api.crossref.org/journals/${issn}`, { missing: true, form: (d) => d.message.title });
     return r.ok ? { ok: true, item: r.data ? fromJournal(r.data.message) : null } : { ok: false };
   }
 
@@ -114,16 +122,16 @@ export class Services {
   async doi(doi) {
     const path = doi.split("/").map(enc).join("/");
     if (!/^10\.48550\//.test(doi)) {
-      const r = await this.get("Crossref", `https://api.crossref.org/works/${enc(doi)}`, { missing: true });
+      const r = await this.get("Crossref", `https://api.crossref.org/works/${enc(doi)}`, { missing: true, form: (d) => d.message.DOI });
       if (r.ok && r.data) return { ok: true, item: fromCrossref(r.data.message) };
     }
-    const h = await this.get("doi.org", `https://doi.org/api/handles/${path}`, { missing: true });
+    const h = await this.get("doi.org", `https://doi.org/api/handles/${path}`, { missing: true, form: (d) => typeof d.responseCode === "number" });
     if (!h.ok) return { ok: false };
     if (!h.data || h.data.responseCode !== 1) return { ok: true, item: null };
-    const d = await this.get("DataCite", `https://api.datacite.org/dois/${enc(doi)}`, { missing: true });
+    const d = await this.get("DataCite", `https://api.datacite.org/dois/${enc(doi)}`, { missing: true, form: (d) => d.data.attributes });
     if (d.ok && d.data) return { ok: true, item: fromDatacite(d.data.data) };
     // Registered with another agency (Japan, Korea, China, Italy and others).
-    const c = this.browser ? { ok: false } : await this.get("doi.org", `https://doi.org/${path}`, { accept: "application/vnd.citationstyles.csl+json", missing: true });
+    const c = this.browser ? { ok: false } : await this.get("doi.org", `https://doi.org/${path}`, { accept: "application/vnd.citationstyles.csl+json", missing: true, form: (d) => typeof d === "object" });
     if (c.ok && c.data?.title) return { ok: true, item: fromCsl(c.data) };
     return { ok: true, item: undefined, registered: true };
   }
@@ -187,6 +195,7 @@ function fromEpmc(m) {
     venue: [m.journalTitle].filter(Boolean), volume: m.journalVolume, pages: m.pageInfo, type: m.pubType, issn: (m.journalIssn ?? "").split(/;\s*/).filter(Boolean), doi: m.doi?.toLowerCase(), url: m.doi ? `https://doi.org/${m.doi}` : `https://europepmc.org/article/${m.source}/${m.id}` };
 }
 function fromAtom(xml) {
+  if (!/<feed[\s>][^]*<\/feed>\s*$/.test(xml)) throw new Error("This is no answer of arXiv.");
   return [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, e]) => {
     const tag = (t) => decode((new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`).exec(e) ?? [])[1] ?? "");
     const url = tag("id").replace(/^http:/, "https:").replace(/v\d+$/, "");
