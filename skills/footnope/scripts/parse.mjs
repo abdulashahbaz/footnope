@@ -13,7 +13,7 @@ const STARTS = [
   new RegExp(`^${NAME}, (?:${UP}\\.|${UP}[\\p{L}'’\\-]+)`, "u"),                   // Smith, J. / Smith, John
   new RegExp(`^(?:${UP}\\.[ \\-]?(?:${UP}\\.[ \\-]?)*)${NAME}`, "u"),              // J. A. Smith
   new RegExp(`^${UP}[^.()]{2,90}[.,]? \\(?(?:1[5-9]|20)\\d\\d[a-z]?\\)`, "u"),      // World Health Organization (2019)
-  /^[-–—_]{2,}[.,]/,                                                               // ———. same author again
+  /^[-–\u2014_]{2,}[.,]/,                                                               // three dashes: same author again
 ];
 const looksLikeStart = (l) => STARTS.some((r) => r.test(l)) || (PLAIN_START.test(l) && !NOBODY.test(PLAIN_START.exec(l)[0]));
 const looksLikeReference = (s) => s.length > 25 && words(s).length >= 5 && (YEAR.test(s) || /10\.\d{4,9}\//.test(s) || /arxiv|\bn\.d\.|in press|forthcoming/i.test(s));
@@ -374,9 +374,9 @@ export function parseReference(input) {
   ref.titleSure = sure && !people && words(title).length >= 3 && words(title).length <= 45;
   rest = rest.replace(/^[\s.,;:”"]+/, "");
 
-  const spelled = /\bv(?:ol(?:ume)?)?\.?\s*(\d{1,4})(?:,? (?:no|n|issue|iss)\.? ?(\d+))?(?:.{0,30}?\bpp?\.? ?([a-z]?\d+(?:\s?[-–—]\s?[a-z]?\d+)?))?/i.exec(rest);
-  const v = spelled ?? /\b(\d{1,4})\s?\((?:issue |no\.? ?|suppl\.? ?)?([\w\-–/ .]{1,14})\)\s*[:,]?\s*(?:pp?\.? ?|article )?([a-z]?\d+(?:\s?[-–—]\s?[a-z]?\d+)?)?/i.exec(rest) ?? /(?:^|[\s,;.])(?!(?:1[5-9]|20)\d\d\b)(\d{1,4})()\s?[:,]\s?(?:pp?\.? ?)?([a-z]?\d+(?:\s?[-–—]\s?[a-z]?\d+)?)/i.exec(rest);
-  if (v) { ref.volume = v[1]; ref.issue = v[2] || undefined; ref.pages = v[3]?.replace(/\s/g, "").replace(/[–—]/g, "-"); }
+  const spelled = /\bv(?:ol(?:ume)?)?\.?\s*(\d{1,4})(?:,? (?:no|n|issue|iss)\.? ?(\d+))?(?:.{0,30}?\bpp?\.? ?([a-z]?\d+(?:\s?[-–\u2014]\s?[a-z]?\d+)?))?/i.exec(rest);
+  const v = spelled ?? /\b(\d{1,4})\s?\((?:issue |no\.? ?|suppl\.? ?)?([\w\-–/ .]{1,14})\)\s*[:,]?\s*(?:pp?\.? ?|article )?([a-z]?\d+(?:\s?[-–\u2014]\s?[a-z]?\d+)?)?/i.exec(rest) ?? /(?:^|[\s,;.])(?!(?:1[5-9]|20)\d\d\b)(\d{1,4})()\s?[:,]\s?(?:pp?\.? ?)?([a-z]?\d+(?:\s?[-–\u2014]\s?[a-z]?\d+)?)/i.exec(rest);
+  if (v) { ref.volume = v[1]; ref.issue = v[2] || undefined; ref.pages = v[3]?.replace(/\s/g, "").replace(/[–\u2014]/g, "-"); }
   ref.venue = venueOf(rest, v);
   ref.type = typeOf(ref, s, rest);
   ref.lang = language(title || s);

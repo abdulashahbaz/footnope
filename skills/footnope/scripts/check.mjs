@@ -6,7 +6,7 @@ import { content, findTitle, hasName, sameJournal, spellOut, surnameParts, title
 
 export const FOUND = "found", DETAILS = "details wrong", NOT_FOUND = "not found", UNCHECKED = "could not check";
 
-const main = (t) => t.split(/\s*(?::|\?|\.|–|—| - )\s+/)[0];
+const main = (t) => t.split(/\s*(?::|\?|\.|–|\u2014| - )\s+/)[0];
 const near = (y, years, slack = 1) => years.some((x) => Math.abs(x - y) <= slack);
 const firstPage = (p) => /[a-z]?\d+/i.exec(p ?? "")?.[0].toLowerCase();
 
