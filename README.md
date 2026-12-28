@@ -53,7 +53,7 @@ It reads Word, PDF, Markdown, LaTeX, BibTeX and plain text, also from standard i
 
 | | |
 |---|---|
-| **found** | The work exists and nothing in the record contradicts the entry. You get the link, and a note where the record differs in a harmless way. |
+| **found** | The work exists and the record fits. You get the link, and a note for a difference that can be harmless, such as another edition, or that can be a false co-author: one cited name that the record does not have. Read the notes. |
 | **details wrong** | The work exists, but the year, the authors, the title, the journal, the volume, the first page or the DOI belong to something else, or the title says the opposite because a "not" is missing. |
 | **not found** | No service knows it, and there is evidence that one of them should. |
 | **could not check** | No service knows it, and that proves nothing. Books, theses, laws, web pages, small journals and many works that are not in English end up here. If the DOI is wrong, the answer says so. |
@@ -114,14 +114,23 @@ A third of the older set was used while the rules were written, and these number
 - A journal that sends only a part of its articles to Crossref, but the same part every year, looks well covered. A real article from the missing part could turn red there.
 - When a service fails three times in a row, the rest of the run goes on without it, and the entries that needed it become "could not check". Run it again. Finished answers are kept.
 - "Details wrong" can be the fault of the record, or the record can be another work with the same title. In the second run of the hard set this happened to 7 of 90 real works, among them three that were cited with the title of the preprint. Look at both.
-- A list without numbers, blank lines or indents, copied with broken lines, is cut correctly in 507 of 554 entries. In the other forms it was at least 540 of 554 (`node bench/split.mjs`). Lines that do not look like a reference are left out, because they may be private, and they are named.
+- A list without numbers, blank lines or indents, copied with broken lines, is cut correctly in 526 of 554 entries. In the other forms it was at least 538 of 554 (`node bench/split.mjs`). Text that does not look like a part of a reference is left out, because it may be private, and it is named. Now and then this costs a real entry its last words, such as the publisher.
 - PDFs must contain text. Scans are refused.
 - It does not read the works. A reference can exist and still not say what the text claims.
 - Tested on Windows 11 with Node 26 and Chrome. It is written for macOS and Linux too, but was not run there yet. The `npx` way was tested from a local copy, and the skill as a copied folder. The two plugin commands have not been tried yet.
 
 ## What leaves your computer
 
-The text of each reference goes to [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/), [Europe PMC](https://europepmc.org/RestfulWebService), [DataCite](https://support.datacite.org/docs/api), [arXiv](https://info.arxiv.org/help/api/index.html), [Open Library](https://openlibrary.org/developers/api) and [doi.org](https://www.doi.org/), as far as an entry needs them. The rest of your file stays where it is. When the text is not clearly a reference list, the entries are shown first and nothing is sent until you agree. Even so, look at the list before you send something confidential: a program cannot know what is private. Requests carry the name "footnope" and no e-mail address. If you set your own `OPENALEX_API_KEY`, OpenAlex is asked as well; that part has not been tested with a key.
+The text of each reference goes to [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/), [Europe PMC](https://europepmc.org/RestfulWebService), [DataCite](https://support.datacite.org/docs/api), [arXiv](https://info.arxiv.org/help/api/index.html), [Open Library](https://openlibrary.org/developers/api) and [doi.org](https://www.doi.org/), as far as an entry needs them. When the text is not clearly a reference list, the entries are shown first and nothing is sent until you agree.
+
+**What is guaranteed:** only text that footnope takes for a reference is sent, and `--split` shows exactly this text before anybody is asked. **What is not guaranteed** is that it always sees where a reference ends. In a list, an entry is over at the next number, at a blank line, at a line that ends early, and behind its pages, its DOI, its web address or its publisher. What follows is left out and named, and so are comments in LaTeX and BibTeX. The tests put private sentences in four languages before, between and behind the entries of lists in 16 forms, from numbered text to Word and PDF, and no word of them was in a request. These still get through:
+
+- a note that has the form of a reference: "Berger, A. (2021). Letter about the divorce. Basel."
+- a remark inside an entry, for example in brackets behind the title
+- a few words without a verb behind an entry that has no pages, no address and no publisher: "Journal of Rain, 6. Copy of Anna Berger."
+- a sentence in another language than English, German, French, Spanish, Italian, Portuguese, Dutch or Polish at the same place
+
+If a file holds something confidential, run `--split` first, or copy only the list. Requests carry the name "footnope" and no e-mail address. If you set your own `OPENALEX_API_KEY`, OpenAlex is asked as well; that part has not been tested with a key.
 
 The command line tool and the skill keep the questions and answers on your disk, so what you checked can be read there: in `%LOCALAPPDATA%\footnope\cache` on Windows, elsewhere in `~/.cache/footnope`. `FOOTNOPE_CACHE` sets another folder, `--no-cache` keeps nothing. Answers older than 30 days are deleted at the next run, and you can delete the folder at any time. The web page keeps answers only until you close it.
 

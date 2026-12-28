@@ -24,14 +24,14 @@ node "<folder of this skill>/scripts/footnope.mjs" paper.docx --json
 
 ## Report the result
 
-Each entry in the JSON has `verdict`, `problems`, `reason`, `notes`, `closest` and `match.url`. If `skipped` is not empty, name those lines: they stood in the list and could not be read as a reference.
+Each entry in the JSON has `verdict`, `problems`, `reason`, `notes`, `closest` and `match.url`. If `skipped` is not empty, name those lines: they stood in the list, could not be read as a reference, and were not sent. If the file may hold private notes between the references, run it with `--split` first, which asks nobody, and look whether an entry carries more than the reference.
 
 | verdict | say |
 |---|---|
 | `not found` | Name these first, with the `reason` word for word. It holds the evidence, for example how many articles the journal published in those years. |
 | `details wrong` | The work exists. Say what differs, and give the link. |
 | `could not check` | Say that nobody knows, and give the `reason`. If there is a `closest` record, show it: it may be the same work in another language, or another work. Never count these as invented. Books, theses, laws and web pages often end up here. |
-| `found` | A number is enough, but pass on every entry that has `notes`, for example a record with another year or another journal. |
+| `found` | A number is enough, but pass on every entry that has `notes`, for example a record with another year or journal, or a cited author whom the record does not have. That can be an invented co-author. |
 
 Rules that always hold:
 

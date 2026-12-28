@@ -29,7 +29,7 @@ Exit code: 0 nothing suspicious, 1 something to look at, 2 the check could not r
 If the text is not clearly a reference list, the entries are shown first and
 nothing is sent until you agree.
 The entries go to Crossref, DataCite, Europe PMC, arXiv, Open Library and doi.org.
-Nothing else leaves this computer. With OPENALEX_API_KEY set, OpenAlex is asked too.`;
+Only what --split shows can be sent. With OPENALEX_API_KEY set, OpenAlex is asked too.`;
 
 export const CAUTION = "“Not found” is a reason to look, not a proof. A person has to check before anybody is accused of anything.";
 
