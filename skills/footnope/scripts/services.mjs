@@ -94,6 +94,9 @@ export class Services {
   inJournal(issn, title, from, to, rows = 8) {
     return this.list("Crossref", this.crossrefUrl(`journals/${issn}/works`, { "query.bibliographic": title.slice(0, 300), filter: `from-pub-date:${from},until-pub-date:${to}`, rows, select: FIELDS }), (d) => d.message.items.map(fromCrossref));
   }
+  byAuthor(issn, author, from, to) {
+    return this.list("Crossref", this.crossrefUrl(`journals/${issn}/works`, { "query.author": author, filter: `from-pub-date:${from},until-pub-date:${to}`, rows: 20, select: FIELDS }), (d) => d.message.items.map(fromCrossref));
+  }
   async journals(name) {
     const r = await this.get("Crossref", this.crossrefUrl("journals", { query: name, rows: 12 }));
     return r.ok ? { ok: true, items: r.data.message.items.map(fromJournal) } : { ok: false, items: [] };

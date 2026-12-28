@@ -2,13 +2,25 @@
 // calling a real work "not found" is the worst error this program can make, so
 // that verdict needs a proof (see `proof` below). Without one the answer is
 // "could not check", never a guess.
-import { content, findTitle, hasName, sameJournal, spellOut, surnameParts, titleSimilarity, words } from "./match.mjs";
+import { content, contradicts, findTitle, hasFormula, hasName, sameJournal, spellOut, surnameParts, titleSimilarity, vagueJournal, words } from "./match.mjs";
+import { language } from "./parse.mjs";
 
 export const FOUND = "found", DETAILS = "details wrong", NOT_FOUND = "not found", UNCHECKED = "could not check";
 
 const main = (t) => t.split(/\s*(?::|\?|\.|–|\u2014| - )\s+/)[0];
 const near = (y, years, slack = 1) => years.some((x) => Math.abs(x - y) <= slack);
 const firstPage = (p) => /[a-z]?\d+/i.exec(p ?? "")?.[0].toLowerCase();
+
+// Volumes and first pages contradict each other only when both sides have the same kind of number.
+// "e1000", "aac4716" and "072001" are article numbers, and 1-12 often counts the pages of one article.
+const number = (p) => /\d+/.exec(p ?? "")?.[0].replace(/^0+(?=\d)/, "");
+const pageKind = (p) => (/^[a-z]/i.test(p) || number(p).length > 4 ? "article number" : "page");
+function comparePlace(ref, rec) {
+  const a = number(ref.pages), b = number(rec.pages), v = String(rec.volume ?? "").match(/\d+/g), w = number(ref.volume);
+  const page = !a ? "unknown" : Math.abs(a - b) <= 1 || rec.doi?.endsWith(`.${ref.pages}`) ? "ok" : !b || a === "1" || b === "1" || pageKind(ref.pages) !== pageKind(rec.pages) ? "unknown" : "off";
+  const volume = !w || !v ? "unknown" : v.includes(w) ? "ok" : [...v, w].some((x) => +x >= 1500) ? "unknown" : "off";
+  return { page, volume };
+}
 
 const ending = (t) => t.slice(main(t).length);
 const otherEnding = (a, b) => content(ending(a)).length >= 2 && content(ending(b)).length >= 2 && titleSimilarity(ending(a), ending(b)) < 0.55;
@@ -53,13 +65,14 @@ export function compare(ref, rec) {
   if (known.length && (ref.authors.length || zone.length)) {
     const inZone = known.map((n) => hasName(n, zone));
     const hits = inZone.filter(Boolean).length;
-    const recWords = words(people.map((a) => `${a.family} ${a.given}`).join(" "));
+    const recWords = words(rec.authors.map((a) => `${a.family} ${a.given}`).join(" "));
     const cited = ref.authors.filter((n) => surnameParts(n).join("").length > 1);
     const strangers = cited.filter((n) => !hasName(n, recWords));
     if (!hits && known.some((n) => hasName(n, everywhere)) && !ref.authors.length) c.authors = "ok";
     else if (!hits && cited.length && strangers.length <= cited.length / 2) c.authors = "ok";     // given name and surname swapped in the record
     else if (!hits) c.authors = ref.authors.length ? "none" : "unknown";
     else if (known.length >= 2 && strangers.length >= 2 && strangers.length >= ref.authors.length / 2) c.authors = "strangers";
+    else if (known.length >= 2 && strangers.length && cited.length > known.length && (ref.titleSure || c.title >= 0.95)) c.authors = "added";
     else if (!inZone[0] && !hasName(people[0].given, zone)) c.authors = "first";
     else if (known.length >= 2 && ref.authors.length >= 2 && !hasName(ref.authors[0], words(`${people[0].family} ${people[0].given}`)) && hasName(ref.authors[0], recWords)) c.authors = "order";
     else c.authors = "ok";
@@ -73,6 +86,8 @@ export function compare(ref, rec) {
   const page = firstPage(ref.pages);
   c.slot = Boolean(page && ref.volume && rec.volume && ref.volume.replace(/^[a-z]/i, "") === String(rec.volume) && (page === firstPage(rec.pages) || (!rec.pages && page.length > 3 && rec.doi?.endsWith(`.${page}`))));
 
+  Object.assign(c, { page: "unknown", volume: "unknown" }, ref.type === "article" && !rec.preprint && !rec.book ? comparePlace(ref, rec) : {});
+
   // "The tragedy of the commons" is a fine way to cite a title that goes on for three lines, and the other way round.
   if (c.title < 0.9 && ref.title && ["ok", "order"].includes(c.authors) && c.year === "ok" && (c.venue === "ok" || c.slot)) {
     const cutHere = titleSimilarity(ref.title, main(rec.title)) >= 0.95, cutThere = main(rec.title) === rec.title && titleSimilarity(main(ref.title), rec.title) >= 0.95;
@@ -80,11 +95,15 @@ export function compare(ref, rec) {
   }
 
   const who = people.length ? `${people[0].family}${people.length > 1 ? " and others" : ""}` : "";
+  const journals = ref.type === "article" && !rec.preprint && (/journal/i.test(rec.type ?? "") || rec.source === "Europe PMC");
+  const offs = journals ? [c.page, c.volume, c.venue].filter((x) => x === "off").length : 0;
+  // A title that is only similar needs a place that fits.
+  if (c.title < 0.95 && !c.slot && (offs >= 2 || (offs && ["none", "strangers"].includes(c.authors)))) { c.alike = c.title >= 0.8; c.title = Math.min(c.title, 0.75); }
   const strongTitle = c.title >= 0.9 || (c.title >= 0.8 && c.authors === "ok" && c.year !== "off");
   const bookish = ["book", "chapter", "report", "thesis", "other", "web"].includes(ref.type);
   if (strongTitle && (!c.short || (["ok", "order"].includes(c.authors) && c.year !== "off") || (c.authors !== "none" && c.slot))) {
     if (c.authors === "none") c.problems.push({ kind: "authors", text: `the record names other authors: ${nameList(people)}` });
-    if (c.authors === "strangers") c.problems.push({ kind: "authors", text: `${list(c.strangers.slice(0, 3))} ${c.strangers.length > 1 ? "are" : "is"} not among the authors in the record: ${nameList(people)}` });
+    if (c.authors === "strangers" || c.authors === "added") c.problems.push({ kind: "authors", text: `${list(c.strangers.slice(0, 3))} ${c.strangers.length > 1 ? "are" : "is"} not among the authors in the record: ${nameList(people)}` });
     if (c.authors === "first") c.problems.push({ kind: "authors", text: `the first author in the record is ${people[0].family}` });
     if (c.authors === "order") c.problems.push({ kind: "authors", text: `the first author in the record is ${people[0].family}, not ${ref.authors[0]}` });
     if (c.year === "off") {
@@ -94,11 +113,24 @@ export function compare(ref, rec) {
       c.copy = copy;
       (rec.book || bookish || copy || /^(?:book|monograph|report|edited|reference)/i.test(rec.type ?? "") ? c.notes : c.problems).push({ kind: "year", text });
     }
-    if (c.venue === "off" && ref.type === "article" && /journal/i.test(rec.type ?? "") && !rec.preprint && !c.slot) c.notes.push({ kind: "journal", text: `the record says it appeared in ${rec.venue[0]}` });
+    if (journals && c.year !== "off" && !c.copy) {
+      const elsewhere = c.venue === "off" && c.page !== "ok" && c.volume !== "ok";
+      if (elsewhere) (c.page === "off" || c.volume === "off" ? c.problems : c.notes).push({ kind: "journal", text: `the record says it appeared in ${rec.venue[0]}${rec.volume ? `, volume ${rec.volume}` : ""}${rec.pages ? `, page ${rec.pages}` : ""}` });
+      else {
+        // Old journals were counted again later, in one series instead of several.
+        if (c.volume === "off") (ref.year < 1950 && c.page === "ok" ? c.notes : c.problems).push({ kind: "volume", text: `the record says volume ${rec.volume}, the reference says ${ref.volume}` });
+        if (c.page === "off") c.problems.push({ kind: "page", text: `the record says page ${rec.pages}, the reference says ${ref.pages}` });
+      }
+    }
+    if (ref.titleSure && ref.lang === "en") {
+      const pairs = [[ref.title, rec.title], [ref.title, main(rec.title)], [main(ref.title), rec.title], [main(ref.title), main(rec.title)]].map((p) => [titleSimilarity(...p), ...p]);
+      const pair = pairs[0][0] >= 0.8 ? pairs[0] : pairs.sort((a, b) => b[0] - a[0])[0];
+      if (pair[0] >= 0.8 && contradicts(pair[1], pair[2])) c.problems.push({ kind: "title", text: `the record has a title that says something else: “${rec.title}”` });
+    }
     // Same title, other people, other year: a namesake and not this work.
     const namesake = c.authors === "none" && (c.year === "off" || bookish || content(rec.title).length < 5) && !c.slot && !(c.year === "ok" && content(rec.title).length >= 6);
     c.kind = namesake && (content(rec.title).length < 6 || bookish) ? "other" : c.problems.length ? "details" : "same";
-  } else if ((c.title >= 0.45 || tooLong) && ["ok", "order"].includes(c.authors) && c.year === "ok" && (tooLong || c.venue === "ok" || c.slot)) {
+  } else if ((c.title >= 0.45 || tooLong) && ["ok", "order", "added"].includes(c.authors) && c.year === "ok" && (tooLong || c.venue === "ok" || c.slot)) {
     c.kind = ref.lang !== "en" ? "same" : "details";
     (c.kind === "same" ? c.notes : c.problems).push({ kind: "title", text: `the record by ${who} has another title: “${rec.title}”` });
   } else if (c.slot && c.authors === "ok" && c.year === "ok") {
@@ -126,12 +158,17 @@ export async function checkReference(ref, services, list = []) {
   const pool = [], silent = new Set(), asked = new Set(), notes = [];
   const add = (name, r) => { if (r.off) return []; asked.add(name); if (!r.ok) silent.add(name); pool.push(...r.items); return r.items; };
   const top = () => best(ref, pool);
+  // A record without journal, volume and pages cannot vouch for the place that is cited.
+  const open = (c) => ref.type === "article" && ref.venue && (ref.volume || ref.pages) && c.venue !== "ok" && !c.slot;
+  const conflict = () => pool.map((r) => compare(ref, r)).find((c) => c.kind === "details" && c.title >= 0.95 && ["ok", "order"].includes(c.authors) && c.year === "ok" && c.problems.every((p) => ["journal", "volume", "page"].includes(p.kind)));
+  const done = (c) => c?.kind === "same" && !open(c);
   const answer = (verdict, extra) => ({ verdict, ...extra, notes: [...(extra.notes ?? []), ...notes], asked: [...asked], silent: [...silent] });
   const good = (c, more = []) => answer(c.problems.length + more.length ? DETAILS : FOUND, { problems: [...more, ...c.problems], notes: c.notes.map((n) => n.text), match: brief(c.rec) });
 
   // 1. Identifiers are the strongest evidence, for and against.
   let badId = null;   // { text } when a DOI, arXiv number or PMID contradicts the reference
-  if (ref.doi) {
+  // Numbers with 10.5555 are given out by the ACM library itself and are registered nowhere.
+  if (ref.doi && !/^10\.5555\//.test(ref.doi)) {
     const r = await services.doi(ref.doi);
     asked.add("Crossref"); asked.add("doi.org");
     if (!r.ok) silent.add("doi.org");
@@ -161,7 +198,7 @@ export async function checkReference(ref, services, list = []) {
     const items = add("Europe PMC", r);
     if (r.ok && items[0]) { const c = compare(ref, items[0]); if (c.kind === "same") return good(c); if (c.kind === "other") badId = { kind: "pmid", text: `PMID ${ref.pmid} is another work: “${items[0].title}”` }; }
   }
-  const settle = (c) => good(c, badId && !badId.unregistered ? [badId] : badId ? [{ ...badId }] : []);
+  const settle = (c) => good(c.kind === "same" && open(c) ? conflict() ?? c : c, badId && !badId.unregistered ? [badId] : badId ? [{ ...badId }] : []);
 
   if (!ref.title && !ref.authors.length) return answer(UNCHECKED, { reason: "This line could not be read as a reference." });
 
@@ -173,11 +210,11 @@ export async function checkReference(ref, services, list = []) {
   if (ref.titleSure && ["article", "preprint"].includes(ref.type) && content(title).length >= 3) {
     add("Europe PMC", await services.europePmc(title));
     t = top();
-    if (t?.kind === "same" && !t.notes.length) return settle(t);
+    if (done(t) && !t.notes.length) return settle(t);
   }
-  add("Crossref", await services.crossref(ref.raw.replace(/https?:\/\/\S+/g, " ").replace(/\b10\.\d{4,9}\/\S+/g, " ").trim()));
+  add("Crossref", await services.crossref(ref.query ?? ref.raw));
   t = top();
-  if (t?.kind === "same" && !t.copy) return settle(t);
+  if (done(t) && !t.copy) return settle(t);
 
   if (searchable) {
     if (bookish) add("Open Library", await services.openLibrary(title, ref.authors[0], ref.isbn));
@@ -185,12 +222,15 @@ export async function checkReference(ref, services, list = []) {
     if (["conference", "preprint"].includes(ref.type)) add("arXiv", await services.arxiv(title));
     if (!asked.has("Europe PMC") && !["book", "law", "web"].includes(ref.type)) add("Europe PMC", await services.europePmc(title));
     t = top();
+    // The same text may have appeared in several places. Look for the one that is cited before the place is called wrong.
+    if (t && t.title >= 0.9 && (t.kind === "same" ? open(t) : t.problems.some((p) => ["journal", "volume", "page"].includes(p.kind)))) { add("Crossref", await services.crossrefTitle(title, ref.authors[0], 20)); t = top(); }
     if (t?.kind === "same") return settle(t);
   }
 
   // 3. Does a service cover this journal in this year? Only then is silence a proof.
   let proof = null;
-  const solid = ref.titleSure && content(ref.title).length >= 4 && ref.lang === "en" && !ref.minor && ref.year;
+  const doubt = unfit(ref);
+  const solid = ref.titleSure && content(ref.title).length >= 4 && ref.lang === "en" && !ref.minor && ref.year && !doubt;
   if (searchable && ref.type === "article" && ref.venue && ref.year && t?.kind !== "details") {
     const cover = await coverage(ref, pool, services);
     asked.add("Crossref");
@@ -202,7 +242,15 @@ export async function checkReference(ref, services, list = []) {
       add("Crossref", r);
       t = top();
       if (t?.kind === "same") return settle(t);
-      if (r.ok && ref.authors.length) proof = { kind: "journal", text: `Crossref lists ${cover.count.toLocaleString("en-US")} articles that ${cover.journal} published from ${ref.year - 1} to ${ref.year + 1}, and none has this title.` };
+      if (r.ok && ref.authors.length && solid) {
+        // The same work may stand there under another title, for example in its first language.
+        const own = await services.byAuthor(cover.issn, ref.authors[0], ref.year - 1, ref.year + 1);
+        add("Crossref", own);
+        const there = pool.filter((x) => x.source === "Crossref" && x.issn?.includes(cover.issn));
+        const foreign = there.filter((x) => language(x.title) !== "en").length;
+        if (foreign >= there.length / 4 && foreign) notes.push(`${cover.journal} also prints articles that are not in English`);
+        else if (own.ok) proof = { kind: "journal", text: `Crossref lists ${cover.count.toLocaleString("en-US")} articles that ${cover.journal} published from ${ref.year - 1} to ${ref.year + 1}, and a search among them does not find this one.` };
+      }
     }
   }
   if (t?.kind === "details") return settle(t);
@@ -217,18 +265,39 @@ export async function checkReference(ref, services, list = []) {
     if (t?.kind === "same" || t?.kind === "details") return settle(t);
   } else if (services.openalexKey && searchable) { add("OpenAlex", await services.openAlex(title)); t = top(); if (t?.kind === "same" || t?.kind === "details") return settle(t); }
 
-  const closest = t && t.title >= 0.4 ? brief(t.rec) : null;
-  // A wrong DOI speaks against an article. For a book it may be a slip, and nobody can tell whether the book exists.
-  if (badId && solid && ["article", "conference", "preprint"].includes(ref.type)) {
-    if (proof) proof = { ...proof, text: `${cap(badId.text)}. ${proof.text}` };
-    else if (!badId.stray) proof = { kind: badId.kind, text: `${cap(badId.text)}, and no service knows a work with this title.` };
-  }
+  const twin = pool.find((r) => sameSpot(ref, r)) ?? pool.find((r) => compare(ref, r).alike);
+  const closest = twin ? brief(twin) : t && t.title >= 0.4 ? brief(t.rec) : null;
+  // A wrong DOI is a reason to look, but people copy the wrong number for real works too. It is no proof without the journal.
+  if (badId && proof) proof = { ...proof, text: `${cap(badId.text)}. ${proof.text}` };
+  if (twin) return answer(UNCHECKED, { reason: `${badId ? `${cap(badId.text)}. ` : ""}A similar record exists: “${twin.title}”${twin.authors?.[0]?.family ? ` (${twin.authors[0].family}, ${twin.years?.[0] ?? "no year"})` : ""}. It may be the same work, for example in another language. Compare the two.`, closest, problems: badId ? [badId] : [] });
   // A known title stands elsewhere in the entry, so it was probably taken apart wrongly.
   if (pool.some((r) => compare(ref, r).elsewhere)) return answer(UNCHECKED, { reason: "The title could not be read with certainty.", closest, problems: [] });
   if (proof && solid && !silent.size) return answer(NOT_FOUND, { reason: proof.text, proof: proof.kind, closest });
-  return answer(UNCHECKED, { reason: `${badId ? `${cap(badId.text)}. ` : ""}${why(ref, silent, services, notes)}`, closest, problems: badId ? [badId] : [] });
+  return answer(UNCHECKED, { reason: `${badId ? `${cap(badId.text)}. ` : ""}${why(ref, silent, services, notes, doubt)}`, closest, problems: badId ? [badId] : [] });
+}
+// Works that the services may well have under a title that looks different. Never red.
+function unfit(ref) {
+  if (hasFormula(ref.title)) return "The title has formulas or special signs, which every service writes in its own way.";
+  if (ref.type !== "article") return null;
+  if (ref.year < 1950) return "Articles from before 1950 are often listed under another title, or in another language.";
+  if (ref.year >= new Date().getFullYear()) return "Articles of the running year may not be listed yet.";
+  if (NOT_ENGLISH.test(ref.venue) || language(ref.venue ?? "") !== "en") return "This journal prints articles in other languages, and the title may be a translation.";
+  if (vagueJournal(ref.venue ?? "")) return `The short name “${ref.venue}” fits more than one journal.`;
+  return null;
+}
+const NOT_ENGLISH = /\b(?:zeitschrift|annalen|annales|archiv|archives (?:de|des|du)|berichte|jahrb[uü]cher|abhandlungen|sitzungsberichte|mitteilungen|monatshefte|comptes|revue|cahiers|revista|rivista|anales|annali|bollettino|boletín|boletim|nuovo cimento|cuadernos|estudios|estudos|psychologische|physikalische|chemische|medizinische|doklady|izvestiya|zhurnal|uspekhi|acta (?:chirurgica|medica)|tidsskrift|tijdschrift|časopis|dergisi)\b/iu;
+
+// Same year and first page, and the same first author or the same journal.
+function sameSpot(ref, rec) {
+  const page = number(ref.pages);
+  if (!page || !rec.years?.length || !near(ref.year, rec.years) || !(number(rec.pages) === page || rec.doi?.endsWith(`.${ref.pages}`))) return false;
+  const first = rec.authors?.[0], name = ref.authors[0];
+  return Boolean((name && first && hasName(first.family, words(name))) || rec.venue?.some((v) => sameJournal(ref.venue ?? "", v)));
 }
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
+
+// A year counts as covered with this many articles, and with this share of what is usual for the journal.
+const LEAST = 20, SHARE = 0.5;
 
 // Finds the journal in Crossref and counts what it has around the cited year.
 async function coverage(ref, pool, services) {
@@ -260,19 +329,22 @@ async function coverage(ref, pool, services) {
   const window = [];
   for (let y = ref.year - 5; y <= ref.year + 5; y++) if (j.perYear[y]) window.push(j.perYear[y]);
   const usual = window.sort((a, b) => a - b)[Math.floor(window.length / 2)] ?? 0;
-  const now = new Date().getFullYear();   // the running year is not complete yet
-  const enough = [ref.year - 1, ref.year, ref.year + 1].every((y) => y > now || (j.perYear[y] ?? 0) >= (y === now ? 8 : Math.max(8, usual * 0.4)));
+  const now = new Date().getFullYear();
+  const enough = [ref.year - 1, ref.year, ref.year + 1].every((y) => y >= now || (j.perYear[y] ?? 0) >= Math.max(LEAST, usual * SHARE));
   const cited = words(ref.venue).join("") === words(j.title).join("");
   return { ok: true, journal: cited ? ref.venue : j.title, issn: j.issn[0], count, enough };
 }
 
-function why(ref, silent, services, notes) {
+function why(ref, silent, services, notes, doubt) {
   if (silent.size) return `Not every service answered (${[...silent].map((s) => `${s}: ${services.failed[s] ?? "no answer"}`).join("; ")}). Try again later.`;
   const kind = { book: "This looks like a book. Many books are in no open index", chapter: "This looks like a chapter in a book. Many are in no open index", thesis: "This looks like a thesis. Most are only in the library of the university", web: "This is a web page. Open the link yourself", law: "This looks like a law, a court decision or a patent. Scholarly services do not list them", report: "This looks like a report. Many are in no open index", conference: "This looks like a conference paper. Many proceedings are in no open index", preprint: "This looks like a preprint, but it names no number that could be checked" }[ref.type];
   if (ref.lang !== "en" && !["web", "law"].includes(ref.type)) return "No service knows it, but works in this language are only partly covered.";
   if (kind) return `${kind}.`;
   if (!ref.title) return "The entry has no title that could be compared, and no record fits its journal, volume and page.";
   if (ref.minor) return "Abstracts, letters, supplements and works in press are often not listed.";
+  if (doubt) return doubt;
+  const other = notes.find((n) => /not in English$/.test(n));
+  if (other) return `No service knows it, but ${other}, and the title may be a translation.`;
   const journal = notes.find((n) => /^Crossref (?:shows no journal|has too few)/.test(n));
   if (journal) return `No service knows it, and ${journal}, so this is no proof.`;
   if (!ref.titleSure) return "The title could not be read with certainty.";

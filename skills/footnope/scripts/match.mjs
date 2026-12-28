@@ -77,6 +77,20 @@ export function titleSimilarity(x, y) {
   return Math.max(byWord, byLetter >= 0.85 ? byLetter : 0);
 }
 
+// Two titles that agree apart from a "not", or from an increase that became a decrease, say opposite things.
+const NEGATION = new Set("not no non without never nor neither cannot cant isnt arent doesnt dont didnt wasnt werent wont".split(" "));
+const OPPOSITE = "increase decrease|increases decreases|increased decreased|increasing decreasing|high low|higher lower|positive negative|more less|improves worsens|safe unsafe|effective ineffective".split("|").map((p) => p.split(" "));
+export function contradicts(x, y) {
+  const a = words(x), b = words(y);
+  if (a.join("") === b.join("")) return false;
+  const alone = (p, q) => p.some((w, i) => NEGATION.has(w) && !q.includes(w) && !q.some((v) => sameWord(v, w + p[i + 1])));   // "non-specific", "nonspecific"
+  const only = (p, q, w) => p.includes(w) && !q.includes(w);
+  return alone(a, b) || alone(b, a) || OPPOSITE.some(([p, q]) => (only(a, b, p) && only(b, a, q)) || (only(a, b, q) && only(b, a, p)));
+}
+
+// Letters and signs that services write in many ways: $J/\\psi$, Λb0, La2-xSrxCuO4.
+export const hasFormula = (title) => /[$\\^=→←↔±×∼~<>≤≥∞√∑∫∂ℓħ\u2070-\u209F]|\p{Script=Greek}|\b\w\/\w\b|\b(?:[A-Z][a-z]?\d+(?:[-+.]\w+)?){2,}/u.test(title);
+
 // Is this title somewhere inside the raw text of the reference? Works without
 // knowing the citation style. Returns coverage (0 to 1) and whether the text
 // goes on in mid sentence, which means that the cited title is a longer one.
@@ -147,6 +161,8 @@ const journalWords = (s) => {
   const key = words(s).join("");
   return words(ACRONYMS[key] ?? s).filter((w) => !["the", "of", "and", "in", "for", "de", "a", "on", "et", "la", "fur", "und"].includes(w));
 };
+// A name of one or two shortened words fits many journals: Ann. Phys., J. Biol.
+export const vagueJournal = (s) => !ACRONYMS[words(s).join("")] && words(s).some((w) => SHORT[w]) && journalWords(s).length < 3;
 export const spellOut = (s) => (ACRONYMS[words(s).join("")] ?? words(s).map((w) => SHORT[w] ?? w).join(" "));
 
 // "J. Am. Chem. Soc." against "Journal of the American Chemical Society".

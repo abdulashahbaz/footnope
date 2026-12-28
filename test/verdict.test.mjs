@@ -50,7 +50,7 @@ test("a DOI that belongs to another work is named", async () => {
 test("an invented article in a journal that is covered is not found, and the reason is a count", async () => {
   const r = await setup().check(INVENTED);
   assert.equal(r.verdict, NOT_FOUND);
-  assert.match(r.reason, /Crossref lists 270 articles that Journal of Marriage and Family published from 2017 to 2019, and none has this title/);
+  assert.match(r.reason, /Crossref lists 270 articles that Journal of Marriage and Family published from 2017 to 2019, and a search among them does not find this one/);
 });
 
 // The next tests guard the worst error: accusing a real reference.
@@ -116,12 +116,13 @@ test("a book with the DOI of another work is not called invented, but the DOI is
   assert.match(r.reason, /10\.1038\/nature14539 belongs to another work.*looks like a book/);
   assert.equal(r.problems[0].kind, "doi");
 });
-test("the DOI of a neighbour in the same list is no proof against an entry", async () => {
+test("a wrong DOI alone is no proof, and the DOI of a neighbour in the list is named", async () => {
   const { services } = setup();
   const other = "LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature, 521(7553), 436-444.";
   const thin = "Whitfield, R. T., & Osei, M. K. (2018). Parental night shifts and the emotional climate of shared breakfasts. Journal of Thin Coverage, 80(4), 912-929. https://doi.org/10.1038/nature14539";
   const alone = await checkAll([parseReference(thin)], services);
-  assert.equal(alone[0].verdict, NOT_FOUND);
+  assert.equal(alone[0].verdict, UNCHECKED);
+  assert.match(alone[0].reason, /belongs to another work/);
   const r = await checkAll([parseReference(other), parseReference(thin)], services);
   assert.deepEqual(r.map((x) => x.verdict), [FOUND, UNCHECKED]);
   assert.match(r[1].reason, /another entry of this list/);
