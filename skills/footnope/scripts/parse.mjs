@@ -32,8 +32,102 @@ function looksLikeEntry(s) {
   if (telling >= 2) return 0;
   if (/^[^()]{2,200}\((?:1[5-9]|20)\d\d[a-z]?(?:, [^)]{3,20})?\)(?:\s*[.,:;]|\s+["“‘[\p{Lu}])/u.test(s)) return 2;
   if (/https?:\/\/\S/.test(s)) return 1;
+  if (talks(s)) return 0;
   // Names and then a title, but not "Keller, M. moved to Basel in 2021."
   return +(looksLikeStart(s) && !/^[\s.,:;]*(?:\p{Ll}{2,} |\d{1,3}, )/u.test(s.slice(readAuthors(s).end).replace(/^[\s,.]*(?:and|et al\.?|eds?\.?|in)\b/i, "")));
+}
+
+// Words of sentences about people. Behind the title of a work they hardly ever stand, in any of these languages.
+const TALK = /(?<![\p{L}'’-])(?:is|was|were|are|been|has|had|have|will|would|she|he|her|his|him|they|their|them|we|our|us|my|me|you|your|who|told|said|asked|ist|war|waren|wurde|wurden|wird|werden|hat|hatte|hatten|haben|sind|ich|wir|uns|unser(?:e[nmrs]?)?|sie|ihr(?:e[nmrs]?)?|sein(?:e[nmrs]?)?|mein(?:e[nmrs]?)?|nicht|est|était|été|sont|avait|ont|nous|je|il|elle|ils|elles|sa|ses|mon|ma|mes|notre|votre|cette|fue|fueron|está|están|ha|han|había|su|sus|mi|nuestr[oa]s?|è|sono|stat[oa]|suo|sua|suoi|mio|mia|nostr[oa]|foi|foram|são|seu|meu|minha|werd|heeft|hij|zij|wij|haar|zijn|ons|onze|niet|jest|był[ao]?|się)(?![\p{L}'’-])/u;
+// "He K, Zhang X" and "Ma C" are names, so a small letter must follow.
+const SPEAKS = /^["“'(\[]?(?:(?:She|He|They|We|My|Our|I|You|This|These|Please|Note|Sie|Er|Ich|Wir|Mein|Meine|Unser|Unsere|Bitte|Nous|Je|Il|Elle|Mon|Ma|Notre|Ella|Él|Mi|Nuestr[oa])(?= \p{Ll})|(?:Dear|Hello|Hi|Liebe|Lieber|Cher|Chère|Estimad[oa]|Querid[oa])(?= \p{Lu}\p{Ll}|,?$)|(?:Thanks|Thank you|Regards|(?:Kind|Best|Warm) regards|Yours|Sincerely|NOTE|Notes?:|NB|TODO|Notiz|Mit freundlichen|Cordialement|Saludos)(?![\p{L}'’-]))/u;
+const unquoted = (s) => s.replace(/["“][^"”]*["”]/g, " ");
+const talks = (s) => TALK.test(unquoted(s)) || SPEAKS.test(s);
+
+// What may stand behind the pages, the DOI or the year of an entry: dates, addresses, numbers of catalogues, a publisher. Nothing else is needed, so nothing else is kept.
+const MONTH = "(?:jan|feb|m[aä]r|a[pbv]r|ma[iyj]|jui?[nl]|aug|ago|a[oô][uû]t|sep|sept|set|o[ck]t|nov|de[czs]|d[eé]c|ene|abr|gen|mag|giu|lug|ott|dic)\\p{L}{0,7}\\.?";
+const META = [
+  /^[\s.,:;()[\]\/–\u2014-]+/u,
+  /^(?:https?:\/\/|www\.)\S+/i,
+  /^(?:doi|hdl|handle)?[\s:]*(?:https?:\/\/\S+|10\.\d{4,9}\/\S+)/i,
+  /^(?:pmid|pmcid|pmc|isbn(?:-1[03])?|issn|e-?issn|arxiv|eid|cd|art(?:icle|\.)?|paper|id|no|nr|n|vol|v|pp?|s)\b[.:]?\s*(?:(?:id|no|nr|number)\b[.:]?\s*)?[a-z]{0,4}[\d./xX–\u2014-]+(?:v\d+)?(?:\s*\[[\w.\-]+\])?/i,
+  /^(?:(?:1[5-9]|20)\d\d[a-z]?|\d{1,5}(?:st|nd|rd|th)?|[a-z]?\d+\s?[-–\u2014]\s?[a-z]?\d+|e\d+|de(?= \d| \p{L}+ de)|of(?= \d))(?![\p{L}\d])/iu,
+  new RegExp(`^${MONTH}(?:\\s?[/–-]\\s?${MONTH})?(?![\\p{L}])`, "iu"),
+  /^(?:available|retrieved|accessed|viewed|visited|cited|updated|released|last (?:accessed|checked|visited|updated)|published|epub|e-?pub|disponible|disponível|disponibile|recuperado|consult(?:ado|é|ato)|acess?ado|acesso|abgerufen|zugriff|verfügbar|besucht|geraadpleegd)(?: online| ahead of print)?(?=\s*[:.,;)\]]|\s*$|\s*https?:|\s+(?:from|at|on|in|en|em|el|le|il|am|de|unter|via|\d|https?:|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\p{L}+ \d))(?:\s+(?:from|at|on|en|em|el|le|il|am|de|unter|via)(?=[\s:]|$))?/iu,
+  /^(?:from|at|on|url|doi|link|online|internet|pubmed|crossref|google scholar|medline|cochrane|in press|ahead of print|print|electronic|eds?|hrsg|editors?|erratum|supplement|suppl|abstract|open access|u\.?s\.? patent)(?=\s*[.,:;)\]]|\s*$|\s*https?:)/i,
+  /^(?:article |text |paper |abstract )?in (?:english|german|french|spanish|chinese|russian|japanese|portuguese|italian|polish|korean|turkish|persian|hebrew|dutch|czech|danish|swedish|norwegian|finnish|hungarian|ukrainian|romanian|croatian|serbian|greek|arabic)(?=[\s.,;)\]]|$)(?:,? with (?:an )?english (?:abstract|summary))?/i,
+];
+// The length of the part of a tail that consists of such things.
+function metaLength(t) {
+  for (let i = 0; ; ) {
+    const rest = t.slice(i), m = META.map((r) => r.exec(rest)?.[0].length ?? 0).reduce((a, b) => Math.max(a, b), 0) || imprint(rest);
+    if (!m) return i;
+    i += m;
+  }
+}
+// "New York: Wiley", "Springer, Berlin", "University of Chicago Press"
+function imprint(t) {
+  const m = /^(?:\p{Lu}[\p{L}.'’-]*|&|and|of|the|und|et|y|e)(?:(?:\s*[:,]\s*|\s+)(?:\p{Lu}[\p{L}.'’-]*|&|and|of|the|und|et|y|e)(?![\p{L}'’-])){0,8}/u.exec(t)?.[0] ?? "";
+  return m && !talks(m) && PUBLISHER.test(m) && /^\s*(?:[.,;:()]|\d|$)/.test(t.slice(m.length)) ? m.length : 0;
+}
+const onlyMeta = (t) => metaLength(t) >= t.trimEnd().length;
+const ADDRESS = /^(?:(?:available (?:at|from|online)|retrieved from|verfügbar unter|disponible en|disponível em|url|doi)[\s:]*)?(?:https?:\/\/\S+|10\.\d{4,9}\/\S+)[\s.]*$/i;
+// Pages, a DOI, an address: an entry that has one of them has nothing more to say.
+const PAGES = /\b\d{1,4}(?:\s?\([^)]{1,15}\))?\s?[,:;]\s?(?:pp?\.? ?|article )?[a-z]{0,3}\d{1,6}\s?[-–\u2014]\s?[a-z]?\d+|\bpp?\.? ?[a-z]?\d+\s?[-–\u2014]\s?\d+|\bpp\.? ?\d{2,}|\b\d{1,4}\s?\([^)]{1,15}\)\s?[,:]\s?(?:pp?\.? ?)?[a-z]?\d+|https?:\/\/\S+|\b10\.\d{4,9}\/\S+|\barxiv[:.\s]*\d{4}\.\d{4,5}/i;
+const FINISHED = /(?:[.\])>”"!?]|\d|https?:\/\/\S+|10\.\d{4,9}\/\S+)$/;
+const OPEN = /(?:\b(?:pp?|vol|no|nr|and|of|in|the|a|an|for|on|to|with|by|from|und|der|die|das|de|la|et|y|e|eds?)\.?|[,:;&(\-‐–/]|\b\p{Lu}\.)$/iu;
+
+// Is an entry over before the next line? "ahead" is that line with everything that belongs to it, "gap" says that a blank line stands between.
+// When this is wrong, a few words of a real entry stay here. The other mistake would send somebody's private sentence away.
+function isOver(sofar, next, ahead, gap) {
+  if (ADDRESS.test(next) || (/(?:https?:\/\/|\b10\.\d{4,9}\/)\S*[/.\-_=]$/.test(sofar) && !/\s/.test(next))) return false;
+  const finished = FINISHED.test(sofar) && !OPEN.test(sofar), chatter = talks(ahead);
+  if (gap) {
+    if (OPEN.test(sofar)) return chatter && !/^\p{Ll}/u.test(next);
+    if (looksLikeStart(next)) return true;
+    if (!finished && /^\p{Ll}/u.test(next)) return chatter && looksLikeReference(sofar) && titleIsOver(sofar);
+    return chatter || PAGES.test(sofar) || !(PAGES.test(next) || onlyMeta(next));
+  }
+  if (OPEN.test(sofar) || /^[\p{Ll}\d]/u.test(next) && !finished) return false;
+  if (finished && PAGES.test(sofar)) return !onlyMeta(next) && !onlyMeta(ahead);
+  if (!looksLikeReference(sofar) || !titleIsOver(sofar)) return chatter && SPEAKS.test(next);
+  return chatter || (/^\p{Lu}/u.test(next) && isClosed(sofar) && (finished || !/^[\p{L}&'’ -]+\.?$/u.test(next)) && !onlyMeta(next) && !PAGES.test(ahead));
+}
+// Works of institutions have no author's name: "World Health Organization. Obesity, fact sheet 311, June 2016." A note about a person must not pass as one.
+const ORIGIN = /\b(?:organi[sz]ations?|institut\w*|universit\w*|college|commission|ministry|council|agency|association|society|foundation|fund|department|bureau|committee|centre|center|federation|united nations|journal|proceedings|proc\.|conf\.|conference|symposium|dissertation|thesis|standards?|report|handbook|encyclop[a-z]*|ed\.|eds\.|vol\.|ministerio|minist[eè]re|bundesamt|bundesministerium|pat\. appl\.?)(?![\p{L}])|\[[JMDC]\]/iu;
+const hasOrigin = (e) => ORIGIN.test(e) || PUBLISHER.test(e);
+function isInstitution(e) {
+  const stops = (e.match(/[\p{Ll}\d)]\. \p{Lu}/gu) ?? []).length;
+  return looksLikeReference(e) && hasOrigin(e) && !talks(e) && !unquoted(e).match(TELLING) && (stops > 1 || (stops > 0 && /(?:[,;.(] ?|\p{Lu}\p{Ll}+ )(?:19|20)\d\d[).]*$/u.test(e)));
+}
+// "New York: Scribner." or "Springer, 1999." behind the title: nothing more is to come.
+function isClosed(s) {
+  const r = readParts(s), at = r.title ? r.raw.indexOf(r.title) : -1, rest = at < 0 ? "" : r.raw.slice(at + r.title.length);
+  return /(?:[,;:(]\s*(?:\p{L}+\.? ?\d{0,2},? )?(?:19|20)\d\d[a-z]?[)\]]?\.?|(?:19|20)\d\d[a-z]?[)\]]?\.)$/u.test(rest)
+    || /(?:^|[.,;(])\s*(?!(?:In|En|Vol)\b)\p{Lu}[\p{L}.'’-]+(?:,? \p{Lu}[\p{L}.'’-]*){0,3}: ?(?:\p{Lu}[\p{L}.'’-]*|&|and|of)(?: (?:\p{Lu}[\p{L}.'’-]*|&|and|of)){0,5}\)?\.?$/u.test(rest)
+    || (/[.)]$/.test(rest) && PUBLISHER.test(rest.split(/[.;] /).at(-1)));
+}
+const titleIsOver = (s) => { const r = readParts(s), at = r.title ? r.raw.indexOf(r.title) : -1; return at >= 0 && words(r.raw.slice(at + r.title.length)).length > 0; };
+
+// The lines of one numbered entry: the entry itself, and the paragraphs that only stand behind it.
+function takeEntry(lines, left) {
+  const own = [];
+  let gap = false, over = false, rest = [];
+  const drop = () => { if (rest.length) left.push(join(rest)); rest = []; };
+  lines.forEach((l, i) => {
+    if (!l.trim()) { gap = true; drop(); return; }
+    if (!over && own.length) over = isOver(join(own), l.trim(), sentenceAt(lines, i), gap);
+    (over ? rest : own).push(l);
+    gap = false;
+  });
+  drop();
+  return join(own);
+}
+// The sentence that begins in line i.
+function sentenceAt(lines, i) {
+  const end = lines.findIndex((l, k) => k > i && (!l.trim() || k > i + 5 || looksLikeStart(l.trim())));
+  const text = join(lines.slice(i, end < 0 ? lines.length : end)), stop = sentenceEnd(text);
+  return stop < 0 ? text : text.slice(0, stop + 1);
 }
 
 export function cleanText(t) {
@@ -68,7 +162,7 @@ function findSections(lines) {
 
 const NUMBERS = [/^\s*\[\^?(\d{1,4})\]:?\s*/, /^\s*\((\d{1,4})\)\s+/, /^\s*(\d{1,4})[.)]\s+/, /^\s*(\d{1,4})\s{1,}(?=\p{Lu})/u, /^\s*(\d{1,3})(?=\p{Lu}\p{Ll})/u];
 
-function byNumber(lines) {
+function byNumber(lines, headed, left) {
   for (const re of NUMBERS) {
     let next = null, hits = 0;
     const cuts = [];
@@ -78,11 +172,15 @@ function byNumber(lines) {
       const n = +m[1];
       if (next === null ? n <= 400 && !(n > 31 && lines.length < 5) : n >= next && n <= next + 3) { cuts.push(i); next = n + 1; hits++; }
     });
-    if (hits < 2 || cuts[0] > 3) continue;
+    // Under a heading a note may stand before the first entry. Elsewhere this would be a stray number in a text.
+    const lead = lines.slice(0, cuts[0]).filter((l) => l.trim());
+    if (hits < 2 || (lead.length > 3 && !(headed && lead.length <= 15 && +re.exec(lines[cuts[0]])[1] === 1))) continue;
     // Real numbering covers the text. A few stray digits do not.
     const blocks = cuts.map((c, k) => lines.slice(c, cuts[k + 1] ?? lines.length));
     const good = blocks.filter((b) => looksLikeReference(join(b)) || /https?:\/\/\S/.test(join(b))).length;
-    if (good >= Math.max(1, hits * 0.6)) return blocks.map((b) => join([b[0].replace(re, ""), ...trimNoise(b.slice(1))]));
+    if (good < Math.max(1, hits * 0.6)) continue;
+    if (lead.length) left.push(join(lead));
+    return blocks.map((b) => takeEntry([b[0].replace(re, ""), ...trimNoise(b.slice(1))], left));
   }
   return null;
 }
@@ -99,32 +197,36 @@ function byLine(lines, headed) {
   const long = kept.filter((l) => l.trim().length > 130).length;
   if (long >= 2 || (long && kept.length < 4)) {
     let gap = false;
-    for (const l of kept.map((x) => x.trim().replace(/^[-*•▪]\s+/, ""))) {
+    for (const [i, l] of kept.map((x) => x.trim().replace(/^[-*•▪]\s+/, "")).entries()) {
       if (!l) { gap = true; continue; }
       const tail = /^(?:https?:|doi\b|10\.\d)/i.test(l);
-      if (!out.length || looksLikeReference(l) || looksLikeStart(l) || (gap && !tail)) out.push(l); else out[out.length - 1] = join([out.at(-1), l]);
+      if (!out.length || looksLikeReference(l) || looksLikeStart(l) || (gap && !tail) || isOver(out.at(-1), l, sentenceAt(kept, i), gap)) out.push(l); else out[out.length - 1] = join([out.at(-1), l]);
       gap = false;
     }
     return out;
   }
-  let cur = [];
+  let cur = [], gap = false;
   const push = () => { if (cur.length) out.push(join(cur)); cur = []; };
   kept.forEach((line, i) => {
     const l = line.trim();
     if (!l) {
       // A blank line ends an entry, unless the entry is obviously unfinished.
       if (cur.length && (!headed || looksLikeReference(join(cur)))) push();
+      gap = true;
       return;
     }
+    if (cur.length && isOver(join(cur), l, sentenceAt(kept, i), gap)) push();
+    gap = false;
     if (/^[-*•▪]\s+/.test(l)) { push(); cur.push(l.replace(/^[-*•▪]\s+/, "")); return; }
     if (!cur.length) { cur.push(l); return; }
     const sofar = join(cur);
     const indent = /^ */.exec(line)[0].length;
     const finished = looksLikeReference(sofar) && /(?:[.\])>”"]|\d|https?:\/\/\S+|10\.\d{4,9}\/\S+)$/.test(sofar) && !/(?:\b(?:pp?|vol|no|and|of|in|the|eds?)\.?|[,:;&]|\b\p{Lu}\.)$/iu.test(sofar);
     // A sentence before or after an entry does not belong to it.
-    const before = /[.!?:]$/.test(sofar) && !looksLikeStart(sofar) && !looksLikeEntry(sofar) && looksLikeStart(l);
+    // An address in front of an entry has a number and no year. A list of authors has neither.
+    const before = (looksLikeStart(l) || isInstitution(l)) && !looksLikeEntry(sofar) && !OPEN.test(sofar) && (talks(sofar) || (/[.!?:]$/.test(sofar) && !looksLikeStart(sofar)) || (/\d/.test(sofar) && !YEAR.test(sofar) && !/[.:] /.test(sofar)));
     const after = finished && indent <= min && looksLikeEntry(sofar) && /(?:\d|10\.\d+\/\S+)[.)]?$/.test(sofar) && words(l).length >= 4 && /^\p{Lu}/u.test(l) && !/^(?:https?|doi|pmid|available|accessed|retrieved|epub|e-?pub|in|isbn|url|online)\b/i.test(l);
-    if (hanging ? indent === min && looksLikeReference(sofar) : (finished && looksLikeStart(l)) || before || after) push();
+    if (before || (hanging ? indent === min && looksLikeReference(sofar) : (finished && looksLikeStart(l)) || after)) push();
     cur.push(l);
   });
   push();
@@ -132,21 +234,30 @@ function byLine(lines, headed) {
 }
 
 // One long paragraph with [1] ... [2] ... inside.
-function inline(text) {
+function inline(lines, left) {
+  const full = lines.filter((l) => l.trim());
+  if (!full.length || full.length > 40 || !/^\s*\[\d/.test(full[0])) return null;
+  const text = lines.join("\n");
   const marks = [...text.matchAll(/(?:^|\s)\[(\d{1,3})\]\s+/g)];
   const cuts = [];
   let next = null;
   for (const m of marks) if (next === null || +m[1] === next) { cuts.push(m); next = +m[1] + 1; }
   if (cuts.length < 2) return null;
-  return cuts.map((m, i) => text.slice(m.index + m[0].length, cuts[i + 1]?.index ?? text.length).trim());
+  return cuts.map((m, i) => takeEntry(text.slice(m.index + m[0].length, cuts[i + 1]?.index ?? text.length).trim().split("\n"), left));
 }
 
 export function splitBibtex(text) {
   const out = [];
-  const re = /@(\w+)\s*\{\s*([^,\s]*)\s*,/g;
+  const re = /@(\w+)\s*\{\s*(?:([^,\s]*)\s*,)?/g;
   for (let m; (m = re.exec(text)); ) {
     const kind = m[1].toLowerCase();
-    if (["comment", "string", "preamble"].includes(kind)) continue;
+    if (["comment", "string", "preamble"].includes(kind)) {
+      // Entries inside @comment{...} are switched off, and BibTeX does not read them either.
+      let j = text.indexOf("{", m.index) + 1;
+      for (let depth = 1; j < text.length && depth; j++) depth += text[j] === "{" ? 1 : text[j] === "}" ? -1 : 0;
+      re.lastIndex = j;
+      continue;
+    }
     const f = {};
     let i = re.lastIndex;
     for (;;) {
@@ -210,24 +321,49 @@ function plainLine(l) {
 // skipped: lines of the list that could not be read as a reference.
 export function readReferences(input) {
   const text = cleanText(input);
-  if (/@\w+\s*\{[^,]*,\s*[\w-]+\s*=/.test(text)) return Object.assign(splitBibtex(text).map(fromBibtex), { clear: true, skipped: [] });
-  if (/\\bibitem/.test(text)) return Object.assign(text.split(/\\bibitem(?:\[[^\]]*\])?\{[^}]*\}/).slice(1).map((s) => parseReference(unTex(s.split(/\\end\{thebibliography\}/)[0].replace(/\\newblock/g, " ")))).filter((r) => looksLikeReference(r.raw)), { clear: true, skipped: [] });
+  if (/@\w+\s*\{[^,]*,\s*[\w-]+\s*=/.test(text)) return Object.assign(splitBibtex(text.replace(/^\s*%.*$/gm, "")).map(fromBibtex), { clear: true, skipped: [] });
+  if (/\\bibitem/.test(text)) return fromTex(uncomment(text));
   const lines = text.split("\n").map(plainLine);
   const lists = findSections(lines).map((l) => readList(l, true)).filter((l) => l.entries.length);
   const good = lists.filter((l) => l.entries.length >= l.left.length);
   const used = good.length ? good : lists.length ? [lists.at(-1)] : [readList(lines, false)];
-  const entries = used.flatMap((l) => l.entries), left = used.flatMap((l) => l.left).filter((e) => words(e).length >= 2);
+  const refs = used.flatMap((l) => l.entries), entries = refs.map((r) => r.raw);
+  const left = used.flatMap((l) => [...l.left, ...l.cut]).filter((e) => words(e).length >= 2);
   // Nothing in a reference list disappears without a word.
-  return Object.assign(entries.map(parseReference), { clear: good.length > 0 || (!lists.length && !left.length && entries.filter((e) => looksLikeEntry(e) === 2).length * 2 >= entries.length), skipped: lists.length ? left : [], lists: used.length });
+  return Object.assign(refs, { clear: good.length > 0 || (!lists.length && !left.length && entries.filter((e) => looksLikeEntry(e) === 2).length * 2 >= entries.length), skipped: lists.length ? left : [], lists: used.length });
+}
+
+// Comments of LaTeX. An escaped percent sign and one in an address are none.
+const uncomment = (t) => t.replace(/\\begin\{comment\}[^]*?(?:\\end\{comment\}|$)|\\iffalse\b[^]*?(?:\\fi\b|$)/g, "")
+  .replace(/(\\(?:url|href|path)\s*\{[^}\n]*\})|(^|[^\\])((?:\\\\)*)%.*$/gm, (_, address, before, slashes) => address ?? before + slashes);
+function fromTex(text) {
+  const keep = [], [first, ...parts] = text.split(/\\bibitem\s*(?:\[[^\]]*\])?\s*\{[^}]*\}/);
+  const left = [unTex(first.split(/\\begin\s*\{thebibliography\}\s*(?:\{[^}]*\})?/)[1] ?? "")];
+  for (const part of parts) {
+    const lines = part.split(/\\(?:end\s*\{|(?:sub)*section\b|chapter\b|appendix\b)/)[0].replace(/\\newblock/g, " ").replace(/\\par\b/g, "\n\n").split("\n").map((l) => unTex(l));
+    const r = parseReference(takeEntry(lines.slice(lines.findIndex((l) => l)), left));
+    if (r.remark) left.push(r.remark);
+    if (looksLikeReference(r.raw)) keep.push(r); else left.push(r.raw);
+  }
+  return Object.assign(keep, { clear: true, skipped: left.filter((e) => words(e).length >= 2) });
+}
+
+// "My therapist told me to read this: Beck, A. T. (1961). ..." Returns what stands before the entry, and the entry.
+function splitLead(e) {
+  if (!looksLikeStart(e)) for (const m of e.slice(0, 400).matchAll(/[.:!?]["”)]?\s+(?=\p{Lu})/gu)) {
+    const at = m.index + m[0].length, before = e.slice(0, at), rest = e.slice(at);
+    if (words(before).length >= 3 && (talks(before) || before.match(TELLING)) && looksLikeStart(rest) && !PAGES.test(before) && looksLikeEntry(rest) === 2) return [before.trim(), rest];
+  }
+  return ["", e];
 }
 
 function readList(lines, headed) {
-  const full = lines.filter((l) => l.trim()), numbered = byNumber(full);
-  const blocks = numbered ?? (full.length <= 3 ? inline(lines.join("\n")) : null) ?? byLine(lines, headed);
-  // Under a heading, works of institutions count too: "World Health Organization. Obesity, fact sheet 311, June 2016."
-  const institution = (e) => { const stops = (e.match(/[\p{Ll}\d)]\. \p{Lu}/gu) ?? []).length; return !(e.replace(/["“][^"”]*["”]/g, "").match(TELLING) ?? []).length && looksLikeReference(e) && (stops > 1 || (stops && /(?:[,;.(] ?|\p{Lu}\p{Ll}+ )(?:19|20)\d\d[).]*$/u.test(e))); };
-  const keep = (e) => looksLikeEntry(e) || (headed && institution(e)) || (headed && numbered && words(e).length >= 4 && (e.match(TELLING) ?? []).length < 2);
-  return { entries: blocks.filter((e) => keep(e) && (headed || e.length < 1500)), left: blocks.filter((e) => !keep(e)) };
+  const full = lines.filter((l) => l.trim()), cut = [], numbered = byNumber(lines, headed, cut);
+  const blocks = numbered ?? inline(lines, cut) ?? byLine(lines, headed);
+  // Remarks go first, so that they do not decide what the entry is.
+  const own = blocks.map((e) => { const [before, rest] = splitLead(e), r = parseReference(rest); cut.push(before, r.remark ?? ""); return r; });
+  const keep = ({ raw: e }) => (looksLikeEntry(e) && (headed || e.length < 1500)) || (headed && !talks(e) && (isInstitution(e) || (numbered && words(e).length >= 4 && YEAR.test(e) && hasOrigin(e))));
+  return { entries: own.filter(keep), left: own.filter((r) => !keep(r)).map((r) => r.raw), cut: cut.filter(Boolean) };
 }
 
 const LANG = {
@@ -339,6 +475,31 @@ function sentenceEnd(s, from = 0) {
 }
 
 export function parseReference(input) {
+  const ref = readParts(input), at = remarkAt(ref);
+  return at ? Object.assign(readParts(ref.raw.slice(0, at)), { remark: ref.raw.slice(at).trim() }) : ref;
+}
+
+// Where does an entry stop and somebody's remark on the same line begin?
+function remarkAt(ref) {
+  const { raw } = ref, title = ref.title ? raw.indexOf(ref.title) : -1;
+  let from = title < 0 ? 0 : title + ref.title.length;
+  // Behind the pages or the address only dates, numbers, addresses and a publisher are kept.
+  const last = [...raw.slice(from).matchAll(new RegExp(PAGES, "gi"))].reduce((k, m) => (k && !onlyMeta(raw.slice(k, from + m.index)) ? k : from + m.index + m[0].length), 0);
+  if (last && (title >= 0 || looksLikeReference(raw.slice(0, last)))) { const k = last + metaLength(raw.slice(last)); return /[\p{L}\d]/u.test(raw.slice(k)) ? raw.slice(0, k).replace(/[\s(\[,;:/–-]+$/, "").length : 0; }
+  if (title < 0) return 0;
+  for (let b; (b = sentenceEnd(raw, from)) >= 0; from = b + 1) {
+    const head = raw.slice(0, b + 1), tail = raw.slice(b + 1), next = tail.trimStart();
+    if (!/[\p{L}\d]/u.test(next) || !looksLikeReference(head)) continue;
+    const stop = sentenceEnd(next), sentence = stop < 0 ? next : next.slice(0, stop + 1);
+    const over = b > title + ref.title.length && isClosed(head) && !PAGES.test(next);
+    if (talks(sentence)) return b + 1;
+    const k = raw.length - next.length + metaLength(next);
+    if (over && /[\p{L}\d]/u.test(raw.slice(k))) return raw.slice(0, k).replace(/[\s(\[,;:/–-]+$/, "").length;
+  }
+  return 0;
+}
+
+function readParts(input) {
   const raw = decode(input).replace(/^\s*(?:\[\^?\d{1,4}\]:?|\[[A-Za-z+]{1,12}\d{2,4}[a-z]?\]|\(\d{1,4}\)|\d{1,3}[.)])\s+/, "").replace(/[*_]{1,2}([^*_]+)[*_]{1,2}/g, "$1").trim();
   const ref = { raw };
   ref.doi = readDoi(raw);
@@ -408,11 +569,7 @@ export function parseReference(input) {
   if (v) { ref.volume = v[1]; ref.issue = v[2] || undefined; ref.pages = v[3]?.replace(/\s/g, "").replace(/[–\u2014]/g, "-"); }
   if (ref.pages === String(ref.year) && raw.split(ref.pages).length === 2) ref.pages = undefined;   // "Frontiers in Plant Science, 7, 2016"
   ref.pages ??= /\b(?:art(?:icle)?\.?|paper) ?(?:no\.?|number|id)? ?([a-z]{0,3}\d{2,})\b/i.exec(rest)?.[1];
-  // What stands behind the pages and the year is a remark, and nobody else's business.
-  const last = Math.max(v?.[3] ? raw.indexOf(v[3]) + v[3].length : -1, ref.year ? raw.indexOf(ref.year) + 4 : -1, title ? raw.indexOf(title) + title.length : -1);
-  const plain = (t) => t.replace(/https?:\/\/\S+/g, " ").replace(/\b10\.\d{4,9}\/\S+/g, " ").trim();
-  const remark = v?.[3] && raw.includes(v[3]) && last > 0 && /\.\s+\p{Lu}\p{L}*(?:[\s,]+[\p{L}\d'’-]+){2,}/u.test(plain(raw.slice(last))) && !/\b(?:doi|available|accessed|retrieved|dispon[ií]vel|epub|pubmed|patent|in|edited|press)\b/i.test(raw.slice(last));
-  ref.query = plain(remark ? raw.slice(0, last) : raw);
+  ref.query = raw.replace(/https?:\/\/\S+/g, " ").replace(/\b10\.\d{4,9}\/\S+/g, " ").trim();
   ref.venue = venueOf(rest, v);
   ref.type = typeOf(ref, s, rest);
   ref.lang = language(title || s);

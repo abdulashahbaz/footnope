@@ -1,33 +1,16 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { deflateRawSync, deflateSync, inflateRawSync, inflateSync } from "node:zlib";
+import { deflateSync } from "node:zlib";
 import { readReferences } from "../skills/footnope/scripts/parse.mjs";
-import { textFromFile } from "../skills/footnope/scripts/read.mjs";
+import { open, word } from "./files.mjs";
 
-const inflate = async (b, raw) => new Uint8Array(raw ? inflateRawSync(b) : inflateSync(b));
-const open = (buf, name) => textFromFile(new Uint8Array(buf), name, inflate);
 const refs = [
   "Kahneman, D., & Tversky, A. (1979). Prospect theory: An analysis of decision under risk. Econometrica, 47(2), 263-291.",
   "Müller, K. (2011). Soil water in the dry season of 2010 & later. Geoderma, 160(3), 201-210.",
 ];
 
-function zip(files) {
-  const parts = [], dir = [];
-  let at = 0;
-  for (const [name, text] of Object.entries(files)) {
-    const n = Buffer.from(name), d = deflateRawSync(Buffer.from(text)), h = Buffer.alloc(30), c = Buffer.alloc(46);
-    h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(8, 8); h.writeUInt32LE(d.length, 18); h.writeUInt16LE(n.length, 26);
-    c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(8, 10); c.writeUInt32LE(d.length, 20); c.writeUInt16LE(n.length, 28); c.writeUInt32LE(at, 42);
-    parts.push(h, n, d); dir.push(c, n); at += 30 + n.length + d.length;
-  }
-  const size = dir.reduce((k, b) => k + b.length, 0), e = Buffer.alloc(22);
-  e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(dir.length / 2, 10); e.writeUInt32LE(size, 12); e.writeUInt32LE(at, 16);
-  return Buffer.concat([...parts, ...dir, e]);
-}
 test("Word", async () => {
-  const p = (t) => `<w:p><w:r><w:t>${t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</w:t></w:r></w:p>`;
-  const text = await open(zip({ "word/document.xml": `<w:document><w:body>${p("Some text")}${p("References")}${refs.map(p).join("")}</w:body></w:document>` }), "a.docx");
-  assert.deepEqual(readReferences(text).map((r) => r.raw), refs);
+  assert.deepEqual(readReferences(await open(word(["Some text", "References", ...refs]), "a.docx")).map((r) => r.raw), refs);
 });
 
 // A page with two columns. The first entry of the right column continues the last one of the left column.

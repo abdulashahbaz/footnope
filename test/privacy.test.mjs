@@ -97,7 +97,7 @@ test("inside a list, sentences are left out and named", () => {
   assert.match(r.skipped.join(), /sleeps badly.*lives in Basel/);
 });
 test("a remark in the same line as an entry is not part of the question to the services", () => {
-  assert.equal(parseReference(`${BECK} The patient Maria Keller sleeps badly.`).query, BECK.slice(0, -1));
+  assert.equal(parseReference(`${BECK} The patient Maria Keller sleeps badly.`).query, BECK);
   assert.equal(parseReference(BECK).query, BECK);
 });
 test("a list without a heading is clear when it has nothing but entries", () => assert.equal(readReferences(`${BECK}\n${LECUN}`).clear, true));
