@@ -60,7 +60,7 @@ It reads Word, PDF, Markdown, LaTeX, BibTeX and plain text, also from standard i
 
 ## How well it works
 
-**An outside reviewer broke the first version.** It had no wrong accusation in its own test. Then a reviewer chose 25 hard references, and 6 of these real works were called "not found": three computer science papers with numbers of the ACM library, two German articles from 1901 and 1908 cited with English titles, and one with a title full of formulas. The rules were changed because of it. They are stricter now and catch less.
+**An outside reviewer broke the first version.** It had no wrong accusation in its own test. Then a reviewer chose 25 hard references, and 6 of these real works were called "not found": three computer science papers with numbers of the ACM library, two German articles from 1901 and 1908 cited with English titles, and one with a title full of formulas. The rules were changed because of it. They are stricter now and catch less. With them, 16 of the 25 are found, 9 end as "could not check", and none is "not found".
 
 **The proof after that.** The new rules were committed first. Only then 90 other hard real works were collected, each seen at its source: USENIX, ICLR and the Journal of Machine Learning Research, translated titles, formulas, group authors, renamed and small journals, reprints, articles of this year. With them came 20 invented or damaged ones, written the way chatbots do it. The first run:
 
