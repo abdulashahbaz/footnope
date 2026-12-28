@@ -8,7 +8,7 @@
 
 Chatbots invent sources that look right: a real journal, a likely volume, a DOI that leads somewhere else. footnope takes any text with a reference list and looks up every entry. It never calls something invented because it failed to find it. A red entry comes with evidence that a person can check:
 
-> **Not found.** Crossref lists 6,503 articles that The Lancet published from 2015 to 2017, and none has this title.
+> **Not found.** Crossref lists 6,503 articles that The Lancet published from 2015 to 2017, and a search among them does not find this one.
 
 ## Install
 
@@ -19,7 +19,7 @@ claude plugin marketplace add abdulashahbaz/footnope
 claude plugin install footnope@footnope
 ```
 
-Then ask "are these references real?", or let Claude check its own list before it hands it over. The skill tells it to do that. Remove it with `claude plugin uninstall footnope@footnope`. You can also copy the folder `skills/footnope` into your own skills folder.
+Then ask "are these references real?", or let Claude check its own list before it hands it over. The skill tells it to do that, to mark what was not found, and to leave the decision to you. Remove it with `claude plugin uninstall footnope@footnope`. You can also copy the folder `skills/footnope` into your own skills folder.
 
 As a command line tool, without any AI:
 
@@ -42,17 +42,17 @@ $ npx github:abdulashahbaz/footnope refs.txt
                      → The DOI 10.1111/jomf.12999 belongs to another work: “Disentangling between‐
                      and within‐person variation in relationship science” (Mund, 2024). Crossref
                      lists 261 articles that Journal of Marriage and Family published from 2017 to
-                     2019, and none has this title.
+                     2019, and a search among them does not find this one.
 ```
 
-It reads Word, PDF, Markdown, LaTeX, BibTeX and plain text, also from standard input. `--html report.html` writes a page to pass on, `--json` is for programs, `--split` shows how the list was cut without asking anybody. The exit code is 1 when there is something to look at.
+It reads Word, PDF, Markdown, LaTeX, BibTeX and plain text, also from standard input. `--html report.html` writes a page to pass on, `--json` is for programs, `--split` shows how the list was cut without asking anybody. If a text has no clear reference list, you see first what would be sent, and nothing leaves before you agree (`--yes` agrees in advance). A book with a list for every chapter is read list by list. The exit code is 1 when there is something to look at.
 
 ## The four answers
 
 | | |
 |---|---|
-| **found** | The work exists and the details fit. You get the link. |
-| **details wrong** | The work exists, but the year, the authors, the title or the DOI belong to something else. |
+| **found** | The work exists and nothing in the record contradicts the entry. You get the link, and a note where the record differs in a harmless way. |
+| **details wrong** | The work exists, but the year, the authors, the title, the journal, the volume, the first page or the DOI belong to something else, or the title says the opposite because a "not" is missing. |
 | **not found** | No service knows it, and there is evidence that one of them should. |
 | **could not check** | No service knows it, and that proves nothing. Books, theses, laws, web pages, small journals and many works that are not in English end up here. If the DOI is wrong, the answer says so. |
 
@@ -85,8 +85,9 @@ A third of the set was used while the rules were written. These numbers come fro
 
 1. **Identifiers first.** A DOI, arXiv number or PMID is resolved and its record compared with the entry.
 2. **Then a search** in Europe PMC and Crossref, for books in Open Library, for preprints and conference papers in arXiv and DataCite. Titles are compared word by word, so typing errors, missing accents and shortened journal names do no harm.
-3. **Then the question that matters: would the work be there if it existed?** For a journal article, footnope asks Crossref how many articles this journal has in the cited year and the years around it. If the coverage has holes, the answer is "could not check". If it is complete and the title is still missing, that count is the evidence.
-4. **If a service does not answer, nothing turns red.** "Not there" and "no answer" are never mixed up.
+3. **Then the question that matters: would the work be there if it existed?** For a journal article, footnope asks Crossref how many articles this journal has in the cited year and the years around it. Each of these years needs at least 20 articles and at least half of what is usual for the journal. That does not prove that every article is there, only that one missing would be unusual. With fewer the answer is "could not check". If there are enough, and neither the title nor the first author turns up among them, that count is the evidence.
+4. **Some entries never turn red**, because real ones look just as lost: a wrong or unregistered DOI without such a count, titles with formulas, articles from before 1950 or of the running year, journals that also print other languages, shortened journal names that fit several journals. The same holds when a record has the same year and first page and the same first author or journal. That record is shown, since it may be the same work under its original title.
+5. **If a service does not answer, nothing turns red.** "Not there" and "no answer" are never mixed up.
 
 ## Limits
 
@@ -102,17 +103,19 @@ A third of the set was used while the rules were written. These numbers come fro
 
 ## What leaves your computer
 
-The text of each reference goes to [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/), [Europe PMC](https://europepmc.org/RestfulWebService), [DataCite](https://support.datacite.org/docs/api), [arXiv](https://info.arxiv.org/help/api/index.html), [Open Library](https://openlibrary.org/developers/api) and [doi.org](https://www.doi.org/), as far as an entry needs them. The rest of your file stays where it is. Requests carry the name "footnope" and no e-mail address. If you set your own `OPENALEX_API_KEY`, OpenAlex is asked as well; that part has not been tested with a key.
+The text of each reference goes to [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/), [Europe PMC](https://europepmc.org/RestfulWebService), [DataCite](https://support.datacite.org/docs/api), [arXiv](https://info.arxiv.org/help/api/index.html), [Open Library](https://openlibrary.org/developers/api) and [doi.org](https://www.doi.org/), as far as an entry needs them. The rest of your file stays where it is. When the text is not clearly a reference list, the entries are shown first and nothing is sent until you agree. Even so, look at the list before you send something confidential: a program cannot know what is private. Requests carry the name "footnope" and no e-mail address. If you set your own `OPENALEX_API_KEY`, OpenAlex is asked as well; that part has not been tested with a key.
+
+The command line tool and the skill keep the questions and answers on your disk, so what you checked can be read there: in `%LOCALAPPDATA%\footnope\cache` on Windows, elsewhere in `~/.cache/footnope`. `FOOTNOPE_CACHE` sets another folder, `--no-cache` keeps nothing. Answers older than 30 days are deleted at the next run, and you can delete the folder at any time. The web page keeps answers only until you close it.
 
 ## Other tools
 
-I opened these pages on 25 December 2026. I did not run the programs, so this is what they say about themselves.
+I opened these pages on 25 December 2026, and VeriBib again on 28 December. I did not run the programs, so this is what they say about themselves.
 
 | | Reads | Needs | When nothing is found |
 |---|---|---|---|
 | footnope | Word, PDF, BibTeX, LaTeX, text | Node, nothing else | red only with proof that the journal is covered |
 | [refproof](https://github.com/maoji-y/refproof) | BibTeX, LaTeX, Word, RIS, text | Python, nothing else | "Not found" for journal and conference papers, "Unverified" for the rest |
-| [VeriBib](https://github.com/TakMashhido/VeriBib) | text, also from PDFs | Node, nothing else | "Likely fabricated" |
+| [VeriBib](https://github.com/TakMashhido/VeriBib) | BibTeX, RIS, text, also copied from PDFs, single DOIs | Node, nothing else | "Likely fabricated" |
 | [RefChecker](https://github.com/markrussinovich/refchecker) | PDF, LaTeX, BibTeX, text, arXiv links | Python, a language model for the search for invented works | a language model searches the web |
 | [hallucinator](https://github.com/gianlucasb/hallucinator) | PDF | Python or Rust, large downloads recommended | "suspicion, not proof" |
 | [CiteScan](https://github.com/aivolcano/CiteScan) | BibTeX | Python packages or Docker | reports the entry as an issue |
