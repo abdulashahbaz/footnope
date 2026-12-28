@@ -125,7 +125,7 @@ The command line tool and the skill keep the questions and answers on your disk,
 
 ## Other tools
 
-I opened these pages on 25 December 2026, and VeriBib again on 28 December. I did not run the programs, so this is what they say about themselves.
+These pages were read on 25 December 2026, and VeriBib again on 28 December. The programs were not run, so this is what they say about themselves.
 
 | | Reads | Needs | When nothing is found |
 |---|---|---|---|
