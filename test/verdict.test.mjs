@@ -22,6 +22,13 @@ test("a correct reference is found", async () => {
 test("small typing errors do not matter", async () => {
   assert.equal((await setup().check(FAMILY.replace("longitudinal", "longitudnal").replace("schedules", "schedule"))).verdict, FOUND);
 });
+test("a misspelled surname does not matter", async () => {
+  assert.equal((await setup().check(FAMILY.replace("Garcia", "Garzia"))).verdict, FOUND);
+});
+test("the title is recognised in an entry that does not say where it ends", async () => {
+  const r = await setup().check("Garcia A Miller T Okoye I (2014) Work schedules and family meals: A longitudinal study of parents Journal of Marriage and Family 76 500-515");
+  assert.equal(r.verdict, FOUND);
+});
 test("a wrong year is named", async () => {
   const r = await setup().check(FAMILY.replace("2014", "2009"));
   assert.equal(r.verdict, DETAILS);
