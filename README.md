@@ -10,6 +10,8 @@ Chatbots invent sources that look right: a real journal, a likely volume, a DOI 
 
 > **Not found.** Crossref lists 6,503 articles that The Lancet published from 2015 to 2017, and a search among them does not find this one.
 
+**[Try it in the browser](https://abdulashahbaz.github.io/footnope/)**, without installing anything.
+
 ## Install
 
 As a skill for Claude Code:
