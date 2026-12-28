@@ -248,7 +248,7 @@ export async function checkReference(ref, services, list = []) {
         add("Crossref", own);
         const there = pool.filter((x) => x.source === "Crossref" && x.issn?.includes(cover.issn));
         const foreign = there.filter((x) => language(x.title) !== "en").length;
-        if (foreign >= there.length / 4 && foreign) notes.push(`${cover.journal} also prints articles that are not in English`);
+        if ((foreign >= there.length / 4 && foreign) || foreignJournal(cover.title)) notes.push(`${cover.journal} also prints articles that are not in English`);
         else if (own.ok) proof = { kind: "journal", text: `Crossref lists ${cover.count.toLocaleString("en-US")} articles that ${cover.journal} published from ${ref.year - 1} to ${ref.year + 1}, and a search among them does not find this one.` };
       }
     }
@@ -281,11 +281,12 @@ function unfit(ref) {
   if (ref.type !== "article") return null;
   if (ref.year < 1950) return "Articles from before 1950 are often listed under another title, or in another language.";
   if (ref.year >= new Date().getFullYear()) return "Articles of the running year may not be listed yet.";
-  if (NOT_ENGLISH.test(ref.venue) || language(ref.venue ?? "") !== "en") return "This journal prints articles in other languages, and the title may be a translation.";
+  if (foreignJournal(ref.venue ?? "")) return "This journal prints articles in other languages, and the title may be a translation.";
   if (vagueJournal(ref.venue ?? "")) return `The short name “${ref.venue}” fits more than one journal.`;
   return null;
 }
-const NOT_ENGLISH = /\b(?:zeitschrift|annalen|annales|archiv|archives (?:de|des|du)|berichte|jahrb[uü]cher|abhandlungen|sitzungsberichte|mitteilungen|monatshefte|comptes|revue|cahiers|revista|rivista|anales|annali|bollettino|boletín|boletim|nuovo cimento|cuadernos|estudios|estudos|psychologische|physikalische|chemische|medizinische|doklady|izvestiya|zhurnal|uspekhi|acta (?:chirurgica|medica)|tidsskrift|tijdschrift|časopis|dergisi)\b/iu;
+const foreignJournal = (name) => NOT_ENGLISH.test(spellOut(name)) || NOT_ENGLISH.test(name) || (language(name) !== "en" && !/^biochimica et biophysica/i.test(name));
+const NOT_ENGLISH = /\b(?:zeitschrift|angew(?:andte)?|c\.? ?r\.? acad|naturwissenschaften|annalen|annales|archiv|archives (?:de|des|du)|berichte|jahrb[uü]cher|abhandlungen|sitzungsberichte|mitteilungen|monatshefte|comptes|revue|cahiers|revista|rivista|anales|annali|bollettino|boletín|boletim|nuovo cimento|cuadernos|estudios|estudos|psychologische|physikalische|chemische|medizinische|doklady|izvestiya|zhurnal|uspekhi|acta (?:chirurgica|medica)|tidsskrift|tijdschrift|časopis|dergisi)\b/iu;
 
 // Same year and first page, and the same first author or the same journal.
 function sameSpot(ref, rec) {
@@ -332,7 +333,7 @@ async function coverage(ref, pool, services) {
   const now = new Date().getFullYear();
   const enough = [ref.year - 1, ref.year, ref.year + 1].every((y) => y >= now || (j.perYear[y] ?? 0) >= Math.max(LEAST, usual * SHARE));
   const cited = words(ref.venue).join("") === words(j.title).join("");
-  return { ok: true, journal: cited ? ref.venue : j.title, issn: j.issn[0], count, enough };
+  return { ok: true, journal: cited ? ref.venue : j.title, title: j.title, issn: j.issn[0], count, enough };
 }
 
 function why(ref, silent, services, notes, doubt) {

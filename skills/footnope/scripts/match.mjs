@@ -89,7 +89,7 @@ export function contradicts(x, y) {
 }
 
 // Letters and signs that services write in many ways: $J/\\psi$, Λb0, La2-xSrxCuO4.
-export const hasFormula = (title) => /[$\\^=→←↔±×∼~<>≤≥∞√∑∫∂ℓħ\u2070-\u209F]|\p{Script=Greek}|\b\w\/\w\b|\b(?:[A-Z][a-z]?\d+(?:[-+.]\w+)?){2,}/u.test(title);
+export const hasFormula = (title) => /[$\\^=→←↔±×∼~<>≤≥∞√∑∫∂ℓħ\u2070-\u209F]|\p{Script=Greek}|\b[A-Z]\/\w+\b|\b(?:sqrt|[TGM]eV)\b|\b(?:[A-Z][a-z]?\d+(?:[-+.]\w+)?){2,}/u.test(title);
 
 // Is this title somewhere inside the raw text of the reference? Works without
 // knowing the citation style. Returns coverage (0 to 1) and whether the text

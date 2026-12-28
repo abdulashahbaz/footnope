@@ -1,6 +1,6 @@
 // Every guard that stands before "not found" gets a case of its own, and so do the report and the cache.
 import assert from "node:assert/strict";
-import { mkdtempSync, readdirSync, rmSync, utimesSync } from "node:fs";
+import { mkdtempSync, readdirSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -73,7 +73,7 @@ test("nothing from an entry or a record becomes HTML", () => {
   assert.equal(parts.lines.filter((l) => l.includes("&lt;img")).length, 4);
 });
 test("notes are part of the report", () => assert.match(entryParts({ text: "a", verdict: "found", problems: [], notes: ["the record says 2025"], match: { url: "https://doi.org/10.1/x" } }).lines.join(), /The record says 2025/));
-test("saved answers are used for 30 days and then asked again", () => {
+test("saved answers are used for 30 days and then deleted", () => {
   const dir = mkdtempSync(join(tmpdir(), "footnope-cache-"));
   try {
     const c = new DiskCache(dir);
@@ -84,5 +84,9 @@ test("saved answers are used for 30 days and then asked again", () => {
     assert.deepEqual(c.get("a"), { b: 1 });
     utimesSync(f, new Date(), new Date(Date.now() - 31 * day));
     assert.equal(c.get("a"), undefined);
+    writeFileSync(join(dir, "mine.json"), "{}");
+    utimesSync(join(dir, "mine.json"), new Date(), new Date(Date.now() - 99 * day));
+    new DiskCache(dir);
+    assert.deepEqual(readdirSync(dir), ["mine.json"]);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

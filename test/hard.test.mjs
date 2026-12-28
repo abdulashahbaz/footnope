@@ -8,7 +8,7 @@ import { world } from "./world.mjs";
 
 const years = (n, from = 1880, to = 2025) => ({ "dois-by-issued-year": Array.from({ length: to - from + 1 }, (_, i) => [from + i, n]) });
 const work = (DOI, title, who, year, journal, volume, page, ISSN, type = "journal-article") => ({ DOI, title: [title], author: who.map((family) => ({ family, given: "A." })), issued: { "date-parts": [[year]] }, "container-title": [journal], volume, page, ISSN: ISSN && [ISSN], type });
-const moreJournals = Object.fromEntries([["0003-3804", "Annalen der Physik", 200], ["0031-9007", "Physical Review Letters", 2600], ["1111-1111", "Journal of Steady Output", 100], ["2222-2222", "Journal of Two Languages", 100], ["0012-9682", "Econometrica", 90], ["2169-3536", "IEEE Access", 9000]].map(([issn, title, n]) => [issn, { title, ISSN: [issn], breakdowns: years(n) }]));
+const moreJournals = Object.fromEntries([["0003-3804", "Annalen der Physik", 200], ["0031-9007", "Physical Review Letters", 2600], ["1111-1111", "Journal of Steady Output", 100], ["2222-2222", "Journal of Two Languages", 100], ["0012-9682", "Econometrica", 90], ["6666-6666", "Angewandte Chemie Materialien", 90], ["2169-3536", "IEEE Access", 9000]].map(([issn, title, n]) => [issn, { title, ISSN: [issn], breakdowns: years(n) }]));
 const more = [
   work("10.1002/andp.19013090310", "Ueber das Gesetz der Energieverteilung im Normalspectrum", ["Planck"], 1901, "Annalen der Physik", "309", "553-563", "0003-3804"),
   work("10.1/steady", "Sobre el sueño de los pájaros en la ciudad", ["Moreno", "Ruiz"], 1998, "Journal of Steady Output", "12", "201-219", "1111-1111"),
@@ -39,6 +39,8 @@ const real = {
   "a German journal": STEADY.replace("Journal of Steady Output", "Zeitschrift für Physik"),
   "a formula in the title": "Aaij, R., Adeva, B., & Adinolfi, M. (2015). Observation of $J/\\psi p$ resonances consistent with pentaquark states. Physical Review Letters, 115, 72001.",
   "Greek letters in the title": STEADY.replace("Night shifts", "Λb0 decays at night"),
+  "a particle with a slash, and an energy": STEADY.replace("Night shifts", "Production of J/psi mesons at 7 TeV"),
+  "a German journal under its short name": STEADY.replace("Journal of Steady Output", "Angew. Chem. Mater."),
   "an article of the running year": STEADY.replace("2012", String(new Date().getFullYear())),
   "an ambiguous short journal name": STEADY.replace("Journal of Steady Output", "J. Output"),
   "a journal that prints two languages": "Arndt, K., & Lang, P. (2010). The household and the care of mountain meadows in autumn. Journal of Two Languages, 8(2), 100-109.",
