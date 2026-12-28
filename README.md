@@ -60,7 +60,26 @@ It reads Word, PDF, Markdown, LaTeX, BibTeX and plain text, also from standard i
 
 ## How well it works
 
-@@NUMBERS
+**No real reference was called "not found": 0 of 331.** With this many entries, a true rate of up to about 1 in 100 cannot be ruled out.
+
+| 554 references, live services | Real works called "not found" | Invented works caught |
+|---|---|---|
+| **footnope** | **0 of 331** | **94 of 119** |
+| calling every miss invented | 66 of 331 | 118 of 119 |
+| only asking whether the DOI exists | 2 of 331 | 19 of 119 |
+
+```
+node bench/run.mjs
+```
+
+This takes about 100 minutes the first time. The services change every day, so expect small differences. Every single answer is in [bench/results-final.json](bench/results-final.json).
+
+- **Real references as printed.** 205 were copied word for word from papers of 2010 to 2021. 136 were found, 66 ended as "could not check" and 3 as "details wrong". Two of those 3 are misprints in the papers, the third is a mistake of footnope: it read the end of a web address as part of the DOI.
+- **Real references made from records.** The other 126 are Crossref records written in seven citation styles, 48 of them with a slip such as a missing letter. All were found. They are the easy part, because Crossref is one of the services that footnope asks.
+- **Invented references.** Claude wrote them for this test. Of the articles in real journals 91 of 95 were caught, of the preprints 3 of 4. Of the 20 books, conference papers and articles in invented journals none was caught. One invented article was called "found", see the limits.
+- **One false part.** In 98 of 104 real works with other authors, a wrong year, half of another title or the DOI of another work, the answer was "details wrong".
+
+A third of the set was used while the rules were written. These numbers come from the other part, and no rule was changed after it was seen. The run needed three sittings. The first, on 25 December 2026, was interrupted before it printed anything. In the second, on 28 December, Europe PMC failed in the middle. At that point 25 of 119 invented works were caught, still without a wrong accusation. The third asked again only what had stayed without an answer.
 
 ## How it decides
 
@@ -71,11 +90,13 @@ It reads Word, PDF, Markdown, LaTeX, BibTeX and plain text, also from standard i
 
 ## Limits
 
-- It takes about @@SECONDS seconds for each entry, because Crossref allows visitors one request at a time. Answers are kept on disk for 30 days. With `--mailto you@example.org` Crossref allows more requests. That is off unless you type it, and it is not tested yet.
+- It takes about 11 seconds for each entry. Crossref allows visitors one request at a time, and needed 6 to 9 seconds for an answer during the test. Answers are kept on disk for 30 days. With `--mailto you@example.org` Crossref allows more requests. That is off unless you type it, and it is not tested yet.
 - Invented books, theses and conference papers are not caught, only marked "could not check".
 - An invented article in a journal that Crossref hardly covers is not caught either.
+- An invented title that begins with the whole title of a short real work can be called "found". It happened once in 119.
+- When a service fails three times in a row, the rest of the run goes on without it, and the entries that needed it become "could not check". Run it again. Finished answers are kept.
 - "Details wrong" can be the fault of the record. Look at both.
-- A list without numbers, blank lines or indents, copied with broken lines, is cut correctly in about nine of ten entries. In the other forms it was more than 98 of 100 (@@SPLIT).
+- A list without numbers, blank lines or indents, copied with broken lines, is cut correctly in 488 of 554 entries. In the other forms it was at least 550 of 554 (`node bench/split.mjs`).
 - PDFs must contain text. Scans are refused.
 - It does not read the works. A reference can exist and still not say what the text claims.
 - Tested on Windows 11 with Node 26 and Chrome. It is written for macOS and Linux too, but was not run there yet.
@@ -97,7 +118,7 @@ I opened these pages on 25 December 2026. I did not run the programs, so this is
 | [hallucinator](https://github.com/gianlucasb/hallucinator) | PDF | Python or Rust, large downloads recommended | "suspicion, not proof" |
 | [CiteScan](https://github.com/aivolcano/CiteScan) | BibTeX | Python packages or Docker | reports the entry as an issue |
 
-refproof is the closest one, and it does two things that footnope does not: it reports retracted papers, and it reads the data that Zotero, Mendeley and EndNote store in Word files. RefChecker also asks Semantic Scholar, DBLP and the ACL Anthology, which matters for computer science conferences.
+refproof is the closest one. Its page reports no false alarm on 320 real references. It also does two things that footnope does not: it reports retracted papers, and it reads the data that Zotero, Mendeley and EndNote store in Word files. RefChecker also asks Semantic Scholar, DBLP and the ACL Anthology, which matters for computer science conferences.
 
 ## License
 

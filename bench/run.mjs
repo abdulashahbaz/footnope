@@ -1,5 +1,5 @@
 // Runs footnope on the labelled set and prints the numbers of the README.
-//   node bench/run.mjs                 the final part (554 references, more than an hour the first time)
+//   node bench/run.mjs                 the final part (554 references, about 100 minutes the first time)
 //   node bench/run.mjs --part tune     the part that was used while writing the rules
 //   node bench/run.mjs --sample 40     a quick look at 40 random ones of the final part
 import { readFileSync, writeFileSync } from "node:fs";
