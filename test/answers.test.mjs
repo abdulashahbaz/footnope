@@ -95,6 +95,6 @@ test("long and senseless text is read in a moment, and nothing of it passes as a
 });
 test("a short run of capitals does not stop the reader either", () => {
   const start = performance.now();
-  readReferences(`References\n1. Smith J. (1990). A study of cats, ${"ACGT".repeat(9)}`);
+  readReferences(`References\n1. Smith J. (1990). A study of cats, ${"ACGT".repeat(12)}`);
   assert.ok(performance.now() - start < 1500);
 });
