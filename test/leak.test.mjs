@@ -110,6 +110,8 @@ const cases = {
   "annotated": H + [A, "  Summary: Zorro thinks this is weak, vol. 5(3), pp. 4-9.", B, "  Zorro's own copy."].join("\n"),
   "inline paragraph": `References\n[1] ${A} Zorro was here. [2] ${B} Copy: Zorro. [3] ${C} Zorro, Basel.`,
   "table": `| # | Reference | Owner |\n|---|---|---|\n| 1 | ${A} | Zorro |\n| 2 | ${B} | Zorro is ill |`,
+  "a name on its own line": H + [E, "Anna Zorro", E, "Zorro, Basel", E, "Zorro, Hauptstrasse 5", E].join("\n"),
+  "an entry that stops early": num(`1. ${E}`, "2. Fuchs R. Reading habits of urban foxes. 1999", "Zorro, Basel", `3. ${E}`),
   "footnotes with ibid": num(`1. ${A}`, "2. Ibid., p. 5. Zorro disagrees.", `3. ${B}`),
   "tex": `\\begin{thebibliography}{9}\n\\bibitem{a} LeCun, Y. \\newblock Deep learning. \\newblock {\\em Nature}, 521:436--444, 2015. %% Zorro\n\n\\vspace{1cm} Zorro, Basel\n\\bibitem[Zorro told me(2015)]{b} ${B.replace("&", "\\&")} \\todo{Zorro was here}\n\\bibitem{c} \\url{https://example.org/a%20b} Fuchs R. (1999). Reading 50\\% of foxes. J. Foxes 5, 1--9.\\\\% Zorro\n\\end{thebibliography}`,
   "bib": `Zorro @ Basel {a, b = c}\n@comment{Zorro, x = {y}, @article{q, title={Zorro in Basel}, author={Zorro}}}\n%@article{z, title={Zorro}}\n@article{a, title={Deep learning}, author={LeCun, Y.}, annote={Zorro}, file={C:/Zorro/x.pdf}, keywords={Zorro}, note={Zorro}, year={2015}, journal={Nature}}`,

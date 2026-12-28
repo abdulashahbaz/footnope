@@ -109,14 +109,18 @@ function isClosed(s) {
 }
 const titleIsOver = (s) => { const r = readParts(s), at = r.title ? r.raw.indexOf(r.title) : -1; return at >= 0 && words(r.raw.slice(at + r.title.length)).length > 0; };
 
+// When the next word would have fitted on the line with room to spare, somebody ended the paragraph there. That is as good as a blank line.
+const widthOf = (lines) => { const w = lines.map((l) => l.trim().length).filter(Boolean).sort((a, b) => a - b); return w[Math.floor(w.length * 0.9)] ?? 0; };
+const endsEarly = (line, next, width) => width >= 40 && line.trim().length + /^\S*/.exec(next.trim())[0].length + 1 < width * 0.75;
+
 // The lines of one numbered entry: the entry itself, and the paragraphs that only stand behind it.
-function takeEntry(lines, left) {
+function takeEntry(lines, left, width = widthOf(lines)) {
   const own = [];
   let gap = false, over = false, rest = [];
   const drop = () => { if (rest.length) left.push(join(rest)); rest = []; };
   lines.forEach((l, i) => {
     if (!l.trim()) { gap = true; drop(); return; }
-    if (!over && own.length) over = isOver(join(own), l.trim(), sentenceAt(lines, i), gap);
+    if (!over && own.length) over = isOver(join(own), l.trim(), sentenceAt(lines, i), gap || endsEarly(lines[i - 1], l, width));
     (over ? rest : own).push(l);
     gap = false;
   });
@@ -180,7 +184,8 @@ function byNumber(lines, headed, left) {
     const good = blocks.filter((b) => looksLikeReference(join(b)) || /https?:\/\/\S/.test(join(b))).length;
     if (good < Math.max(1, hits * 0.6)) continue;
     if (lead.length) left.push(join(lead));
-    return blocks.map((b) => takeEntry([b[0].replace(re, ""), ...trimNoise(b.slice(1))], left));
+    const width = widthOf(lines);
+    return blocks.map((b) => takeEntry([b[0].replace(re, ""), ...trimNoise(b.slice(1))], left, width));
   }
   return null;
 }
@@ -205,6 +210,7 @@ function byLine(lines, headed) {
     }
     return out;
   }
+  const width = widthOf(kept);
   let cur = [], gap = false;
   const push = () => { if (cur.length) out.push(join(cur)); cur = []; };
   kept.forEach((line, i) => {
@@ -215,7 +221,7 @@ function byLine(lines, headed) {
       gap = true;
       return;
     }
-    if (cur.length && isOver(join(cur), l, sentenceAt(kept, i), gap)) push();
+    if (cur.length && isOver(join(cur), l, sentenceAt(kept, i), gap || endsEarly(kept[i - 1], l, width))) push();
     gap = false;
     if (/^[-*•▪]\s+/.test(l)) { push(); cur.push(l.replace(/^[-*•▪]\s+/, "")); return; }
     if (!cur.length) { cur.push(l); return; }
