@@ -13,6 +13,9 @@ const firstPage = (p) => /[a-z]?\d+/i.exec(p ?? "")?.[0].toLowerCase();
 const ending = (t) => t.slice(main(t).length);
 const otherEnding = (a, b) => content(ending(a)).length >= 2 && content(ending(b)).length >= 2 && titleSimilarity(ending(a), ending(b)) < 0.55;
 
+// "Cash transfers and sleep in cities" is not the work "Cash transfers". A subtitle behind a colon is no such case.
+const titleGoesOn = (ref, at, end) => at >= 0 && ref.titleSure && /^\s+\p{Ll}/u.test(ref.raw.slice(end)) && content(ref.raw.slice(end, at + ref.title.length)).length >= 2;
+
 // How does a cited reference compare with one record of a service?
 export function compare(ref, rec) {
   const c = { rec, title: 0, problems: [], notes: [] };
@@ -32,7 +35,7 @@ export function compare(ref, rec) {
     else if (f.coverage >= 0.92) {
       // Same main title, but both go on, and differently: half of the title is wrong.
       if (t === main(rec.title) && t !== rec.title && ref.title && otherEnding(ref.title, rec.title)) { s = Math.min(s, 0.75); tooLong = true; }
-      else if (!f.goesOn && (f.leadIn ?? 0) <= 2) s = Math.max(s, f.coverage);
+      else if (!f.goesOn && !titleGoesOn(ref, at, f.end) && (f.leadIn ?? 0) <= 2) s = Math.max(s, f.coverage);
       else tooLong = true;
       spot = f;
     }
@@ -102,7 +105,9 @@ export function compare(ref, rec) {
     c.kind = ref.lang !== "en" || !ref.title ? "same" : "details";
     if (ref.title) (c.kind === "same" ? c.notes : c.problems).push({ kind: "title", text: `at this place in the journal the record has the title “${rec.title}”` });
   } else c.kind = "other";
-  c.rank = (c.kind === "same" ? 100 : c.kind === "details" ? 50 : 0) + c.title * 10 - c.problems.length * 5 - c.notes.length * 2 + (c.venue === "ok" ? 2 : 0) + (c.authors === "ok" ? 2 : 0) + (c.year === "ok" ? 1 : 0);
+  // Title, authors, journal, volume and page together name one work. A reprint elsewhere may fit the year better, but it is not the one that was cited.
+  const place = c.slot && c.venue === "ok" && c.title >= 0.9 && ["ok", "order"].includes(c.authors) ? 60 : 0;
+  c.rank = place + (c.kind === "same" ? 100 : c.kind === "details" ? 50 : 0) + c.title * 10 - c.problems.length * 5 - c.notes.length * 2 + (c.venue === "ok" ? 2 : 0) + (c.authors === "ok" ? 2 : 0) + (c.year === "ok" ? 1 : 0);
   return c;
 }
 const list = (a) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`);

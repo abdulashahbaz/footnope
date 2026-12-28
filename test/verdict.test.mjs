@@ -136,3 +136,14 @@ test("a title may be cited without its long subtitle", () => {
   assert.equal(compare(parseReference("Hardin, G. (1968). The tragedy of the commons. Science, 162(3859), 1243-1248."), rec).kind, "same");
   assert.equal(compare(parseReference("Hardin, G. (1968). The tragedy of the oceans. Science, 162(3859), 1243-1248."), rec).kind, "details");
 });
+test("a record with only the first words of the title is another work", () => {
+  const rec = { title: "Conditional Cash Transfers", authors: [], years: [2020], venue: ["The Politics of Social Protection"], type: "book-chapter" };
+  for (const next of ["and adolescent sleep in informal settlements", "in the lives of island ferry crews"])
+    assert.equal(compare(parseReference(`Vaughn, T., and L. Mbeki. “Conditional cash transfers ${next}.” The Lancet Global Health, vol. 7, no. 10, 2019, pp. e1391-e1400.`), rec).kind, "other");
+  assert.equal(compare(parseReference("Vaughn, T., and L. Mbeki. “Conditional cash transfers.” The Lancet Global Health, vol. 7, no. 10, 2019, pp. e1391-e1400."), rec).kind, "same");
+});
+test("the work at the cited place in the journal goes before a reprint in a book", async () => {
+  const r = await setup().check("Garcia, A., Miller, T., & Okoye, I. (2021). Work schedules and family meals: A longitudinal study of parents. Journal of Marriage and Family, 76(2), 500-515.");
+  assert.equal(r.verdict, DETAILS);
+  assert.match(r.problems[0].text, /the record says 2014, the reference says 2021/);
+});

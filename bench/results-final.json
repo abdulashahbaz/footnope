@@ -1,6 +1,6 @@
 {
  "date": "2026-12-28",
- "seconds": 536,
+ "seconds": 10,
  "results": [
   {
    "id": 3,
@@ -4080,9 +4080,8 @@
    "id": 720,
    "label": "bad",
    "kind": "invented article",
-   "verdict": "found",
-   "why": "",
-   "match": "https://doi.org/10.1017/9781108885775.007",
+   "verdict": "not found",
+   "why": "Crossref lists 1,224 articles that The Lancet Global Health published from 2018 to 2020, and none has this title.",
    "text": "Vaughn, T., and L. Mbeki. “Conditional cash transfers and adolescent sleep in informal settlements.” The Lancet Global Health, vol. 7, no. 10, 2019, pp. e1391-e1400."
   },
   {
