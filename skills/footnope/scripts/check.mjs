@@ -287,7 +287,7 @@ function unfit(ref) {
   return null;
 }
 const foreignJournal = (name) => NOT_ENGLISH.test(spellOut(name)) || NOT_ENGLISH.test(name) || (language(name) !== "en" && !/^biochimica et biophysica/i.test(name));
-const NOT_ENGLISH = /\b(?:zeitschrift|angew(?:andte)?|c\.? ?r\.? acad|naturwissenschaften|annalen|annales|archiv|archives (?:de|des|du)|berichte|jahrb[uü]cher|abhandlungen|sitzungsberichte|mitteilungen|monatshefte|comptes|revue|cahiers|revista|rivista|anales|annali|bollettino|boletín|boletim|nuovo cimento|cuadernos|estudios|estudos|psychologische|physikalische|chemische|medizinische|doklady|izvestiya|zhurnal|uspekhi|acta (?:chirurgica|medica)|tidsskrift|tijdschrift|časopis|dergisi)\b/iu;
+const NOT_ENGLISH = /\b(?:zeitschrift|dtsch|deutsche[rs]?|angew(?:andte)?|c\.? ?r\.? acad|naturwissenschaften|annalen|annales|archiv|archives (?:de|des|du)|berichte|jahrb[uü]cher|abhandlungen|sitzungsberichte|mitteilungen|monatshefte|comptes|revue|cahiers|revista|rivista|anales|annali|bollettino|boletín|boletim|nuovo cimento|cuadernos|estudios|estudos|psychologische|physikalische|chemische|medizinische|doklady|izvestiya|zhurnal|uspekhi|acta (?:chirurgica|medica)|tidsskrift|tijdschrift|časopis|dergisi)\b/iu;
 
 // Same year and first page, and the same first author or the same journal. Without a page the author, the journal and the volume must fit.
 function sameSpot(ref, rec) {
