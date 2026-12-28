@@ -73,6 +73,11 @@ test("a line that cannot be read is named and not dropped in silence", () => {
   assert.equal(r.length, 4);
   assert.deepEqual(r.skipped, ["See also the archive"]);
 });
+test("a book with a list for every chapter", () => {
+  const r = readReferences(`Chapter 1\nText.\n\nReferences\n${refs[0]}\n${refs[1]}\n\nChapter 2\nIn 2019 it rained, as Jones (1999) wrote.\n\nReferences\n${refs[2]}\n${refs[3]}\n\nAppendix\nTables`);
+  assert.deepEqual(r.map((x) => x.raw), refs);
+  assert.deepEqual([r.lists, r.clear, [...r.skipped]], [2, true, []]);
+});
 test("works without a year or still in press", () => {
   const r = parseReference("Smith, J., & Lee, K. (in press). Reading habits of working parents in winter. Journal of Marriage and Family.");
   assert.deepEqual([r.title, r.year, r.minor], ["Reading habits of working parents in winter", null, true]);

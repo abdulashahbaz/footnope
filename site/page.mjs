@@ -29,16 +29,23 @@ async function inflate(bytes, raw) {
 }
 
 let entries = [], run = 0;
-async function check() {
+async function check(agreed) {
   const refs = readReferences($("list").value);
   if (!refs.length) { $("say").textContent = "No references found in this text. One reference on each line always works."; return; }
-  const mine = ++run, skipped = refs.skipped ?? [];
+  const mine = ++run, skipped = refs.skipped, ask = !refs.clear && agreed !== true;
   $("skipped").hidden = !skipped.length;
   $("skipped").textContent = `These lines could not be read as a reference: ${skipped.map((l) => `“${l.slice(0, 160)}”`).join(" ")}`;
   $("say").textContent = "";
-  $("write").hidden = true; $("read").hidden = false; $("save").hidden = true;
+  $("write").hidden = true; $("read").hidden = false; $("save").hidden = true; $("send").hidden = !ask; $("care").hidden = ask;
   entries = refs.map((r) => ({ text: r.raw }));
-  $("refs").replaceChildren(...refs.map((r) => { const li = document.createElement("li"); li.className = "wait"; li.innerHTML = '<span class="txt"></span><span class="side"></span>'; li.firstChild.textContent = r.raw; return li; }));
+  $("refs").replaceChildren(...refs.map((r) => { const li = document.createElement("li"); li.className = ask ? "" : "wait"; li.innerHTML = '<span class="txt"></span><span class="side"></span>'; li.firstChild.textContent = r.raw; return li; }));
+  if (ask) {
+    const n = refs.length === 1 ? "this entry" : `these ${refs.length} entries`;
+    $("sum").textContent = `This text has no clear reference list. Only ${n} would be sent to the services. Nothing has been sent yet.`;
+    $("send").textContent = `Send ${n}`;
+    $("send").onclick = () => check(true);
+    return;
+  }
   const count = (v) => entries.filter((e) => e.verdict === v).length;
   const summary = () => ({ total: refs.length, found: count("found"), detailsWrong: count("details wrong"), notFound: count("not found"), couldNotCheck: count("could not check") });
   const progress = () => { const left = entries.filter((e) => !e.verdict).length; $("sum").innerHTML = left ? `${refs.length - left} of ${refs.length} checked. ${count("not found") ? `<b class="no">${count("not found")} not found.</b>` : ""}` : summaryHtml(summary()); };
@@ -65,7 +72,7 @@ async function take(file) {
   try { $("list").value = await textFromFile(new Uint8Array(await file.arrayBuffer()), file.name, inflate); $("say").textContent = ""; await check(); }
   catch (e) { $("say").textContent = e.message; }
 }
-$("go").onclick = check;
+$("go").onclick = () => check();
 $("example").onclick = () => { $("list").value = EXAMPLE; $("list").focus(); $("list").setSelectionRange(0, 0); $("list").scrollTop = 0; };
 $("file").onchange = (e) => { take(e.target.files[0]); e.target.value = ""; };
 $("again").onclick = () => { run++; $("read").hidden = true; $("write").hidden = false; $("list").focus(); };

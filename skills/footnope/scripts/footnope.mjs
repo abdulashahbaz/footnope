@@ -2,6 +2,7 @@
 // footnope: finds references that do not exist. Command line tool.
 import { readFileSync, writeFileSync } from "node:fs";
 import { basename } from "node:path";
+import { createInterface } from "node:readline/promises";
 import { constants, inflateRawSync, inflateSync } from "node:zlib";
 import { DiskCache } from "./cache.mjs";
 import { checkAll, DETAILS, FOUND, NOT_FOUND, UNCHECKED } from "./check.mjs";
@@ -20,10 +21,13 @@ const HELP = `footnope finds references that do not exist.
   --json          print the result as JSON
   --only-bad      hide the entries that were found
   --split         only show how the text was split, ask nobody
+  --yes           send the entries although the text has no clear reference list
   --no-cache      do not use or keep answers on disk
   --mailto ADDR   your own address for Crossref, which then allows more requests (off by default)
 
 Exit code: 0 nothing suspicious, 1 something to look at, 2 the check could not run.
+If the text is not clearly a reference list, the entries are shown first and
+nothing is sent until you agree.
 The entries go to Crossref, DataCite, Europe PMC, arXiv, Open Library and doi.org.
 Nothing else leaves this computer. With OPENALEX_API_KEY set, OpenAlex is asked too.`;
 
@@ -36,7 +40,7 @@ function stop(message) { console.error(`footnope: ${message}`); process.exit(2);
 
 if (flag("help") || args.includes("-h")) { console.log(HELP); process.exit(0); }
 if (flag("version")) { console.log("footnope 1.0.0"); process.exit(0); }
-const json = flag("json"), onlyBad = flag("only-bad"), split = flag("split"), noCache = flag("no-cache");
+const json = flag("json"), onlyBad = flag("only-bad"), split = flag("split"), noCache = flag("no-cache"), yes = flag("yes");
 const html = value("html"), mailto = value("mailto") ?? process.env.FOOTNOPE_MAILTO;
 const unknown = args.find((a) => a.startsWith("--"));
 if (unknown) stop(`${unknown} is not an option. See footnope --help.`);
@@ -48,13 +52,15 @@ const inflate = async (bytes, raw) => {
 };
 
 const refs = [], skipped = [];
+let clear = true;
 for (const name of args.length ? args : ["-"]) {
   let bytes;
   try { bytes = readFileSync(name === "-" ? 0 : name); } catch (e) { stop(e.code === "ENOENT" ? `there is no file ${name}` : e.code === "EISDIR" ? `${name} is a folder. Name the files in it.` : `${name} could not be read (${e.message})`); }
   try {
     const list = readReferences(await textFromFile(new Uint8Array(bytes), basename(name), inflate));
     refs.push(...list.map((r) => ({ ...r, file: name })));
-    skipped.push(...(list.skipped ?? []));
+    skipped.push(...list.skipped);
+    clear &&= list.clear || !list.length;
   } catch (e) { stop(e.message); }
 }
 if (!refs.length) stop("no references found. The text needs a heading such as “References”, or one reference on each line.");
@@ -64,6 +70,19 @@ if (split) {
   for (const l of skipped) console.log(`skipped  ${l}`);
   console.error(`\n${refs.length} references. Nobody was asked.`);
   process.exit(0);
+}
+
+// What is not clearly a reference list may be private. Show it, and send nothing before somebody agrees.
+if (!clear && !yes) {
+  const say = `This text has no clear reference list. ${refs.length === 1 ? "This entry" : `These ${refs.length} entries`} would be sent to Crossref and the other services. Nothing was sent.`;
+  if (json) { console.log(JSON.stringify({ tool: "footnope 1.0.0", sent: false, reason: say, next: "Show these entries to the person. Only if they agree, run the same command again with --yes.", entries: refs.map((r) => r.raw) }, null, 2)); process.exit(2); }
+  console.error(`\n${say}\n`);
+  refs.forEach((r, i) => console.error(`${String(i + 1).padStart(3)}  ${r.raw}`));
+  if (!process.stdin.isTTY || !process.stderr.isTTY) stop("nothing was sent. If these entries may be sent, run the same command again with --yes.");
+  const io = createInterface({ input: process.stdin, output: process.stderr });
+  const answer = await io.question("\nSend them? [y/N] ");
+  io.close();
+  if (!/^y(?:es)?$/i.test(answer.trim())) stop("nothing was sent.");
 }
 
 const tty = process.stdout.isTTY, color = process.env.FORCE_COLOR || (tty && !process.env.NO_COLOR);
