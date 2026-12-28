@@ -72,7 +72,7 @@ It reads Word, PDF, Markdown, LaTeX, BibTeX and plain text, also from standard i
 | 14 invented works | 0 | 0 | 10 | 4 |
 | 6 damaged ones | 0 | 6 | 0 | 0 |
 
-**So 1 of 90 real works was wrongly accused.** It is a physics article that was cited with the title of its preprint. The journal had printed it under another title, and footnope did not understand "Art. no. 214534". That was repaired, and in a second run none of the 90 is "not found" (61 found, 7 details wrong, 22 could not check). This second number proves little, because the set is no longer new. Every answer of both runs is in [bench/hard.json](bench/hard.json).
+**So 1 of 90 real works was wrongly accused.** It is a physics article that was cited with the title of its preprint. The journal had printed it under another title, and footnope did not understand "Art. no. 214534". That was repaired, and in all three later runs none of the 90 is "not found" (61 found, 7 details wrong, 22 could not check). These later numbers prove little, because the set is no longer new. The latest answers, and the first ones where they were different, are in [bench/hard.json](bench/hard.json).
 
 The older and easier set, repeated with the final rules:
 
@@ -113,9 +113,9 @@ A third of the older set was used while the rules were written, and these number
 - An invented article is not caught either if Crossref hardly covers the journal, or if it is one of the entries that never turn red (see above).
 - A journal that sends only a part of its articles to Crossref, but the same part every year, looks well covered. A real article from the missing part could turn red there.
 - When a service fails three times in a row, the rest of the run goes on without it, and the entries that needed it become "could not check". Run it again. Finished answers are kept.
-- "Details wrong" can be the fault of the record, or the record can be another work with the same title. In the second run of the hard set this happened to 7 of 90 real works, among them three that were cited with the title of the preprint. Look at both.
+- "Details wrong" can be the fault of the record, or the record can be another work with the same title. In the later runs of the hard set this happened to 7 of 90 real works, among them three that were cited with the title of the preprint. Look at both.
 - A list without numbers, blank lines or indents, copied with broken lines, is cut correctly in 526 of 554 entries. In the other forms it was at least 538 of 554 (`node bench/split.mjs`). Text that does not look like a part of a reference is left out, because it may be private, and it is named. Now and then this costs a real entry its last words, such as the publisher.
-- PDFs must contain text. Scans are refused.
+- PDFs must contain text. Scans are refused. An entry of more than 4,000 characters is left out and named.
 - It does not read the works. A reference can exist and still not say what the text claims.
 - Tested on Windows 11 with Node 26 and Chrome. It is written for macOS and Linux too, but was not run there yet. The `npx` way was tested from a local copy, and the skill as a copied folder. The two plugin commands have not been tried yet.
 
@@ -123,7 +123,7 @@ A third of the older set was used while the rules were written, and these number
 
 The text of each reference goes to [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/), [Europe PMC](https://europepmc.org/RestfulWebService), [DataCite](https://support.datacite.org/docs/api), [arXiv](https://info.arxiv.org/help/api/index.html), [Open Library](https://openlibrary.org/developers/api) and [doi.org](https://www.doi.org/), as far as an entry needs them. When the text is not clearly a reference list, the entries are shown first and nothing is sent until you agree.
 
-**What is guaranteed:** only text that footnope takes for a reference is sent, and `--split` shows exactly this text before anybody is asked. **What is not guaranteed** is that it always sees where a reference ends. In a list, an entry is over at the next number, at a blank line, at a line that ends early, and behind its pages, its DOI, its web address or its publisher. What follows is left out and named, and so are comments in LaTeX and BibTeX. The tests put private sentences in four languages before, between and behind the entries of lists in 16 forms, from numbered text to Word and PDF, and no word of them was in a request. These still get through:
+**What is guaranteed:** only text that footnope takes for a reference is sent, and `--split` shows exactly this text before anybody is asked. **What is not guaranteed** is that it always sees where a reference ends. In a list, an entry is over at the next number, at a blank line, at a line that ends early, and behind its pages, its DOI, its web address or its publisher. What follows is left out and named. Behind a heading that does not belong to a bibliography, only entries that name a journal, a publisher, pages or an address are sent. Comments in LaTeX and BibTeX are never read as entries. The tests put private sentences in four languages before, between and behind the entries of lists in 16 forms, from numbered text to Word and PDF, and no word of them was in a request. These still get through:
 
 - a note that has the form of a reference: "Berger, A. (2021). Letter about the divorce. Basel."
 - a remark inside an entry, for example in brackets behind the title
