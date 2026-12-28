@@ -1,6 +1,6 @@
 {
  "date": "2026-12-28",
- "seconds": 10,
+ "seconds": 509,
  "results": [
   {
    "id": 3,
@@ -1215,8 +1215,8 @@
    "id": 221,
    "label": "real",
    "kind": "as printed",
-   "verdict": "found",
-   "why": "",
+   "verdict": "details wrong",
+   "why": "the record says volume 22, the reference says 2",
    "match": "https://doi.org/10.2307/3665964",
    "text": "Aggarwal R, Leal R, Hernandez L (1993) The aftermarket performance of initial public offerings in Latin America. Finan Manag 2:42–53"
   },
@@ -1224,8 +1224,8 @@
    "id": 222,
    "label": "real",
    "kind": "as printed",
-   "verdict": "found",
-   "why": "",
+   "verdict": "details wrong",
+   "why": "the record says page 654-657, the reference says 01155-8",
    "match": "https://doi.org/10.1016/j.ajic.2012.08.002",
    "text": "Trivedi TK, Desai R, Hall AJ, Patel M, Parashar UD, et al.. (2012) Clinical characteristics of norovirus-associated deaths: A systematic literature review. Am J Infect Control. Dec 21. pii: S0196–6553(12)01155–8. doi: 10.1016/j.ajic.2012.08.002"
   },
@@ -2091,8 +2091,8 @@
    "id": 373,
    "label": "real",
    "kind": "real with a slip",
-   "verdict": "found",
-   "why": "",
+   "verdict": "details wrong",
+   "why": "the record says page 105502, the reference says 105505",
    "match": "https://doi.org/10.1088/0957-4484/21/10/105502",
    "text": "Choi, Jungwook, and Jongbaeg Kim. “Batch-processed carbon nanotube wall as pressure and flow sensor.” Nanotechnology, vol. 21, no. 10, 2010, pp. 105505."
   },
@@ -2172,8 +2172,8 @@
    "id": 386,
    "label": "real",
    "kind": "real with a slip",
-   "verdict": "found",
-   "why": "",
+   "verdict": "details wrong",
+   "why": "the record says page e17689, the reference says e17682",
    "match": "https://doi.org/10.1371/journal.pone.0017689",
    "text": "Sandoval, C. Jimena, et al. “When Are New Hippocampal Neurons, Born in the Adult Brain, Integrated into the Network That Processes Spatial Information?.” PLoS ONE, vol. 6, no. 3, 2011, pp. e17682."
   },
@@ -3430,8 +3430,8 @@
    "label": "bad",
    "kind": "half of another title",
    "verdict": "details wrong",
-   "why": "the record names other authors: Chiba and Hijikata",
-   "match": "https://doi.org/10.1254/jphs.10r09fm",
+   "why": "the record by Kitade and others has another title: “MicroRNAs and their therapeutic potential for human diseases: microRNAs, miR-143 and -145, function as anti-oncomirs and the application of chemically modified miR-143 as an anti-cancer drug”",
+   "match": "https://doi.org/10.1254/jphs.10r12fm",
    "text": "Kitade, Y. and Akao, Y. (2010) ‘MicroRNAs and Their Therapeutic Potential for Human Diseases: MicroRNAs, miR-143 and -145, Function in Swedish financial institutions’, Journal of Pharmacological Sciences, 114(3), pp. 276-280."
   },
   {
@@ -3681,15 +3681,15 @@
    "label": "bad",
    "kind": "invented article + made-up DOI",
    "verdict": "not found",
-   "why": "The DOI 10.1007/s524311230 is not registered anywhere. Crossref lists 348 articles that Medical Image Analysis published from 2013 to 2015, and none has this title.",
+   "why": "The DOI 10.1007/s524311230 is not registered anywhere. Crossref lists 348 articles that Medical Image Analysis published from 2013 to 2015, and a search among them does not find this one.",
    "text": "Spencer, W. and Choi, E. (2014) ‘Learning to rank pathology slides by teaching value’, Medical Image Analysis, 18(7), pp. 1159-1171. doi: 10.1007/s524311230"
   },
   {
    "id": 645,
    "label": "bad",
    "kind": "invented article + made-up DOI",
-   "verdict": "not found",
-   "why": "The DOI 10.1080/676962824 is not registered anywhere. Crossref lists 523 articles that Journal of Transport Geography published from 2015 to 2017, and none has this title.",
+   "verdict": "could not check",
+   "why": "The DOI 10.1080/676962824 is not registered anywhere. A similar record exists: “An examination of the jobs-housing balance of different categories of workers across 26 metropolitan regions” (Schleith, 2016). It may be the same work, for example in another language. Compare the two.",
    "text": "D. Lambert and S. Obi, “Night buses and late-shift employment in London,” Journal of Transport Geography, vol. 57, pp. 145-156, 2016, doi: 10.1080/676962824."
   },
   {
@@ -3697,15 +3697,15 @@
    "label": "bad",
    "kind": "invented article + made-up DOI",
    "verdict": "not found",
-   "why": "The DOI 10.1080/566979329 is not registered anywhere. Crossref lists 1,908 articles that Waste Management published from 2016 to 2018, and none has this title.",
+   "why": "The DOI 10.1080/566979329 is not registered anywhere. Crossref lists 1,908 articles that Waste Management published from 2016 to 2018, and a search among them does not find this one.",
    "text": "Pollard, N., and D. Asante. 2017. “Informal recyclers and the value of trust in Accra.” Waste Management 68: 721-730. https://doi.org/10.1080/566979329."
   },
   {
    "id": 648,
    "label": "bad",
    "kind": "invented article + made-up DOI",
-   "verdict": "not found",
-   "why": "The DOI 10.1177/625760011 is not registered anywhere. Crossref lists 741 articles that Climatic Change published from 2016 to 2018, and none has this title.",
+   "verdict": "could not check",
+   "why": "The DOI 10.1177/625760011 is not registered anywhere. A similar record exists: “Potential impact of climate change on the risk of windthrow in eastern Canada’s forests” (Saad, 2017). It may be the same work, for example in another language. Compare the two.",
    "text": "Cameron, L., Thapa, R., & Hoffmann, G. (2017). Glacier lake drainage and the memory of downstream villages. Climatic Change, 144(3), 487-501. https://doi.org/10.1177/625760011"
   },
   {
@@ -3713,15 +3713,15 @@
    "label": "bad",
    "kind": "invented article + made-up DOI",
    "verdict": "not found",
-   "why": "The DOI 10.1007/s816102946 is not registered anywhere. Crossref lists 416 articles that Journal of Family Psychology published from 2016 to 2018, and none has this title.",
+   "why": "The DOI 10.1007/s816102946 is not registered anywhere. Crossref lists 416 articles that Journal of Family Psychology published from 2016 to 2018, and a search among them does not find this one.",
    "text": "Bradshaw, M., & Kato, E. (2017). Family dinners in one-parent homes and adolescent help seeking. Journal of Family Psychology, 31(7), 901-911. https://doi.org/10.1007/s816102946"
   },
   {
    "id": 651,
    "label": "bad",
    "kind": "invented article + made-up DOI",
-   "verdict": "not found",
-   "why": "The DOI 10.1007/s499079355 is not registered anywhere. Crossref lists 769 articles that Limnology and Oceanography published from 2017 to 2019, and none has this title.",
+   "verdict": "could not check",
+   "why": "The DOI 10.1007/s499079355 is not registered anywhere. A similar record exists: “Shallow ponds are biogeochemically distinct habitats in salt marsh ecosystems” (Spivak, 2018). It may be the same work, for example in another language. Compare the two.",
    "text": "J. Webb, F. Oyelaran, and P. Singh, “Phosphorus legacy and algal bloom onset in shallow reservoirs,” Limnology and Oceanography, vol. 63, no. 4, pp. 1622-1637, 2018, doi: 10.1007/s499079355."
   },
   {
@@ -3729,15 +3729,15 @@
    "label": "bad",
    "kind": "invented article + made-up DOI",
    "verdict": "not found",
-   "why": "The DOI 10.1007/s741973691 is not registered anywhere. Crossref lists 1,093 articles that AIDS and Behavior published from 2016 to 2018, and none has this title.",
+   "why": "The DOI 10.1007/s741973691 is not registered anywhere. Crossref lists 1,093 articles that AIDS and Behavior published from 2016 to 2018, and a search among them does not find this one.",
    "text": "Goldberg E, Mutua J. Faith leaders and HIV self-testing among truck drivers. AIDS and Behavior. 2017;21(12):3344-3353. doi: 10.1007/s741973691"
   },
   {
    "id": 654,
    "label": "bad",
    "kind": "invented article + made-up DOI",
-   "verdict": "not found",
-   "why": "The DOI 10.1111/903243186 is not registered anywhere. Crossref lists 152 articles that Accounting, Organizations and Society published from 2014 to 2016, and none has this title.",
+   "verdict": "could not check",
+   "why": "The DOI 10.1111/903243186 is not registered anywhere. A similar record exists: “The relation between disclosure quality and reporting quality: A discussion of Cassell, Myers, and Seidel (2015)” (Tucker, 2015). It may be the same work, for example in another language. Compare the two.",
    "text": "Lowe, A., & Pereira, J. (2015). Cloud adoption and audit quality in small accounting practices. Accounting, Organizations and Society, 46, 39-54. https://doi.org/10.1111/903243186"
   },
   {
@@ -3745,7 +3745,7 @@
    "label": "bad",
    "kind": "invented article + made-up DOI",
    "verdict": "not found",
-   "why": "The DOI 10.1177/968346158 is not registered anywhere. Crossref lists 253 articles that Speech Communication published from 2020 to 2022, and none has this title.",
+   "why": "The DOI 10.1177/968346158 is not registered anywhere. Crossref lists 253 articles that Speech Communication published from 2020 to 2022, and a search among them does not find this one.",
    "text": "Schroeder, T. and Goh, W. (2021) ‘Uncertainty-aware pruning of speech recognizers for hearing aids’, Speech Communication, 131, pp. 24-36. doi: 10.1177/968346158"
   },
   {
@@ -3753,7 +3753,7 @@
    "label": "bad",
    "kind": "invented article + made-up DOI",
    "verdict": "not found",
-   "why": "The DOI 10.1007/s252811021 is not registered anywhere. Crossref lists 1,040 articles that Agriculture, Ecosystems & Environment published from 2018 to 2020, and none has this title.",
+   "why": "The DOI 10.1007/s252811021 is not registered anywhere. Crossref lists 1,040 articles that Agriculture, Ecosystems & Environment published from 2018 to 2020, and a search among them does not find this one.",
    "text": "Wolfe, J. and Zaman, R. (2019) ‘Zero-tillage and earthworm corridors under maize’, Agriculture, Ecosystems & Environment, 281, pp. 44-53. doi: 10.1007/s252811021"
   },
   {
@@ -3761,7 +3761,7 @@
    "label": "bad",
    "kind": "invented article + made-up DOI",
    "verdict": "not found",
-   "why": "The DOI 10.1093/119399585 is not registered anywhere. Crossref lists 2,923 articles that The Journal of Clinical Endocrinology & Metabolism published from 2012 to 2014, and none has this title.",
+   "why": "The DOI 10.1093/119399585 is not registered anywhere. Crossref lists 2,923 articles that The Journal of Clinical Endocrinology & Metabolism published from 2012 to 2014, and a search among them does not find this one.",
    "text": "Whitman, A., and V. Desai. 2013. “Metformin timing and postprandial lipid clearance in older adults.” The Journal of Clinical Endocrinology & Metabolism 98 (8): 3344-3352. https://doi.org/10.1093/119399585."
   },
   {
@@ -3769,7 +3769,7 @@
    "label": "bad",
    "kind": "invented article + made-up DOI",
    "verdict": "not found",
-   "why": "The DOI 10.1093/409974940 is not registered anywhere. Crossref lists 872 articles that International Journal of Climatology published from 2012 to 2014, and none has this title.",
+   "why": "The DOI 10.1093/409974940 is not registered anywhere. Crossref lists 872 articles that International Journal of Climatology published from 2012 to 2014, and a search among them does not find this one.",
    "text": "Walton, K. and Suzuki, A. (2013) ‘Cherry blossom dates and the persistence of regional droughts’, International Journal of Climatology, 33(13), pp. 2861-2873. doi: 10.1093/409974940"
   },
   {
@@ -3777,7 +3777,7 @@
    "label": "bad",
    "kind": "invented article + made-up DOI",
    "verdict": "not found",
-   "why": "The DOI 10.1177/149776931 is not registered anywhere. Crossref lists 347 articles that Food Policy published from 2012 to 2014, and none has this title.",
+   "why": "The DOI 10.1177/149776931 is not registered anywhere. Crossref lists 347 articles that Food Policy published from 2012 to 2014, and a search among them does not find this one.",
    "text": "L. Osborn and S. Khatun, “Fish market closure and dietary diversity in the Sundarbans,” Food Policy, vol. 43, pp. 175-184, 2013, doi: 10.1177/149776931."
   },
   {
@@ -3785,7 +3785,7 @@
    "label": "bad",
    "kind": "invented article + made-up DOI",
    "verdict": "not found",
-   "why": "The DOI 10.1111/296429194 is not registered anywhere. Crossref lists 1,127 articles that Quaternary Science Reviews published from 2015 to 2017, and none has this title.",
+   "why": "The DOI 10.1111/296429194 is not registered anywhere. Crossref lists 1,127 articles that Quaternary Science Reviews published from 2015 to 2017, and a search among them does not find this one.",
    "text": "Kerr, P., and D. Alonso. “Sea level fingerprints in medieval harbour sediments.” Quaternary Science Reviews, vol. 147, 2016, pp. 201-214. doi:10.1111/296429194."
   },
   {
@@ -3793,7 +3793,7 @@
    "label": "bad",
    "kind": "invented article + made-up DOI",
    "verdict": "not found",
-   "why": "The DOI 10.1111/350055653 is not registered anywhere. Crossref lists 216 articles that Journal of Memory and Language published from 2014 to 2016, and none has this title.",
+   "why": "The DOI 10.1111/350055653 is not registered anywhere. Crossref lists 216 articles that Journal of Memory and Language published from 2014 to 2016, and a search among them does not find this one.",
    "text": "Avery, N., and G. Colombo. “Gestures that slow speech: Evidence from simultaneous interpreters.” Journal of Memory and Language, vol. 83, 2015, pp. 97-113. doi:10.1111/350055653."
   },
   {
@@ -3801,7 +3801,7 @@
    "label": "bad",
    "kind": "invented article + made-up DOI",
    "verdict": "not found",
-   "why": "The DOI 10.1007/s330599250 is not registered anywhere. Crossref lists 223 articles that Journal of International Economics published from 2009 to 2011, and none has this title.",
+   "why": "The DOI 10.1007/s330599250 is not registered anywhere. Crossref lists 223 articles that Journal of International Economics published from 2009 to 2011, and a search among them does not find this one.",
    "text": "Garner E, Popescu M. Border crossings and the price of bread. Journal of International Economics. 2010;81(2):247-260. doi: 10.1007/s330599250"
   },
   {
@@ -3809,7 +3809,7 @@
    "label": "bad",
    "kind": "invented article + made-up DOI",
    "verdict": "not found",
-   "why": "The DOI 10.1080/095844340 is not registered anywhere. Crossref lists 5,775 articles that Pediatrics published from 2018 to 2020, and none has this title.",
+   "why": "The DOI 10.1080/095844340 is not registered anywhere. Crossref lists 5,775 articles that Pediatrics published from 2018 to 2020, and a search among them does not find this one.",
    "text": "Kowalski, A., Reed, B. and Amin, Z. (2019) ‘Low-dose ketamine for procedural anxiety in pediatric burn care’, Pediatrics, 144(3), pp. e20183921. doi: 10.1080/095844340"
   },
   {
@@ -3817,7 +3817,7 @@
    "label": "bad",
    "kind": "invented article + made-up DOI",
    "verdict": "not found",
-   "why": "The DOI 10.1177/434727114 is not registered anywhere. Crossref lists 115 articles that Physical Review Special Topics - Physics Education Research published from 2010 to 2012, and none has this title.",
+   "why": "The DOI 10.1177/434727114 is not registered anywhere. Crossref lists 115 articles that Physical Review Special Topics - Physics Education Research published from 2010 to 2012, and a search among them does not find this one.",
    "text": "Reeves, C., and L. Pham. 2011. “Anonymous grading and the gender gap in introductory physics.” Physical Review Special Topics - Physics Education Research 7 (2): 020112. https://doi.org/10.1177/434727114."
   },
   {
@@ -3825,7 +3825,7 @@
    "label": "bad",
    "kind": "invented article + DOI of a real work",
    "verdict": "not found",
-   "why": "The DOI 10.1007/s10534-010-9340-2 belongs to another work: “2-(3,5-Dibromo-4-hydroxyphenyl)imidazo[4,5-f][1,10]phenanthrolinoruthenium(II) complexes: synthesis, characterization, cytotoxicity, apoptosis, DNA-binding and antioxidant activity” (Liu, 2010), which is another entry of this list. Crossref lists 1,037 articles that British Journal of Ophthalmology published from 2015 to 2017, and none has this title.",
+   "why": "The DOI 10.1007/s10534-010-9340-2 belongs to another work: “2-(3,5-Dibromo-4-hydroxyphenyl)imidazo[4,5-f][1,10]phenanthrolinoruthenium(II) complexes: synthesis, characterization, cytotoxicity, apoptosis, DNA-binding and antioxidant activity” (Liu, 2010), which is another entry of this list. Crossref lists 1,037 articles that British Journal of Ophthalmology published from 2015 to 2017, and a search among them does not find this one.",
    "text": "R. Beasley and A. Mitra, “Smokeless stoves and cataract incidence in hill villages,” British Journal of Ophthalmology, vol. 100, no. 8, pp. 1108-1114, 2016, doi: 10.1007/s10534-010-9340-2."
   },
   {
@@ -3833,15 +3833,15 @@
    "label": "bad",
    "kind": "invented article + DOI of a real work",
    "verdict": "not found",
-   "why": "The DOI 10.1007/s10534-010-9340-2 belongs to another work: “2-(3,5-Dibromo-4-hydroxyphenyl)imidazo[4,5-f][1,10]phenanthrolinoruthenium(II) complexes: synthesis, characterization, cytotoxicity, apoptosis, DNA-binding and antioxidant activity” (Liu, 2010), which is another entry of this list. Crossref lists 7,036 articles that Construction and Building Materials published from 2016 to 2018, and none has this title.",
+   "why": "The DOI 10.1007/s10534-010-9340-2 belongs to another work: “2-(3,5-Dibromo-4-hydroxyphenyl)imidazo[4,5-f][1,10]phenanthrolinoruthenium(II) complexes: synthesis, characterization, cytotoxicity, apoptosis, DNA-binding and antioxidant activity” (Liu, 2010), which is another entry of this list. Crossref lists 7,036 articles that Construction and Building Materials published from 2016 to 2018, and a search among them does not find this one.",
    "text": "Grady, M.J. and Lam, W. (2017) ‘Cyclic loading fatigue of bamboo laminates in humid climates’, Construction and Building Materials, 152, pp. 640-651. doi: 10.1007/s10534-010-9340-2"
   },
   {
    "id": 674,
    "label": "bad",
    "kind": "invented article + DOI of a real work",
-   "verdict": "not found",
-   "why": "The DOI 10.1016/s0924-7963(97)00019-5 belongs to another work: “Nutrient enhanced primary productivity of the Texas-Louisiana continental shelf” (Biggs, 1997). Crossref lists 405 articles that American Ethnologist published from 2007 to 2009, and none has this title.",
+   "verdict": "could not check",
+   "why": "The DOI 10.1016/s0924-7963(97)00019-5 belongs to another work: “Nutrient enhanced primary productivity of the Texas-Louisiana continental shelf” (Biggs, 1997). A similar record exists: “Ambiguity and Remembrance: Individual and Collective Memory in Finland” (Armstrong, 2000). It may be the same work, for example in another language. Compare the two.",
    "text": "Finch, C., & Baptiste, A. (2008). Carnival labor and informal credit in Port of Spain. American Ethnologist, 35(4), 591-608. https://doi.org/10.1016/s0924-7963(97)00019-5"
   },
   {
@@ -3857,7 +3857,7 @@
    "label": "bad",
    "kind": "invented article + DOI of a real work",
    "verdict": "not found",
-   "why": "The DOI 10.1108/raf-02-2017-0028 belongs to another work: “Abnormal lending and risk in Swedish financial institutions” (Papadamou, 2018), which is another entry of this list. Crossref lists 775 articles that World Development published from 2014 to 2016, and none has this title.",
+   "why": "The DOI 10.1108/raf-02-2017-0028 belongs to another work: “Abnormal lending and risk in Swedish financial institutions” (Papadamou, 2018), which is another entry of this list. Crossref lists 775 articles that World Development published from 2014 to 2016, and a search among them does not find this one.",
    "text": "Young C, Abebe T. Mobile money and seasonal hunger in smallholder households. World Development. 2015;74:233-246. doi: 10.1108/raf-02-2017-0028"
   },
   {
@@ -3865,7 +3865,7 @@
    "label": "bad",
    "kind": "invented article + DOI of a real work",
    "verdict": "not found",
-   "why": "The DOI 10.2995/jacsurg.19.693 belongs to another work: “A case of pleural metastasis from breast cancer with 16-year disease-free interval” (Ohsugi, 2005). Crossref lists 1,451 articles that Ophthalmology published from 2019 to 2021, and none has this title.",
+   "why": "The DOI 10.2995/jacsurg.19.693 belongs to another work: “A case of pleural metastasis from breast cancer with 16-year disease-free interval” (Ohsugi, 2005). Crossref lists 1,451 articles that Ophthalmology published from 2019 to 2021, and a search among them does not find this one.",
    "text": "Tran, H., et al. “Automated detection of retinal hemorrhage in premature infants using federated learning.” Ophthalmology, vol. 127, no. 10, 2020, pp. 1345-1354. doi:10.2995/jacsurg.19.693."
   },
   {
@@ -3873,7 +3873,7 @@
    "label": "bad",
    "kind": "invented article + DOI of a real work",
    "verdict": "not found",
-   "why": "The DOI 10.1080/18186874.2010.500034 belongs to another work: “Institutional reform and political party engagement: Challenges to democratic transformation in post-CPA Sudan” (Sidahmed, 2010). Crossref lists 345 articles that International Journal of Eating Disorders published from 2010 to 2012, and none has this title.",
+   "why": "The DOI 10.1080/18186874.2010.500034 belongs to another work: “Institutional reform and political party engagement: Challenges to democratic transformation in post-CPA Sudan” (Sidahmed, 2010). Crossref lists 345 articles that International Journal of Eating Disorders published from 2010 to 2012, and a search among them does not find this one.",
    "text": "Griffin, W.E. and Sorensen, A. (2011) ‘Mirror exposure and eating restraint in adolescent rowers’, International Journal of Eating Disorders, 44(6), pp. 512-519. doi: 10.1080/18186874.2010.500034"
   },
   {
@@ -3881,7 +3881,7 @@
    "label": "bad",
    "kind": "invented article + DOI of a real work",
    "verdict": "not found",
-   "why": "The DOI 10.1117/1.2957047 belongs to another work: “Well-conditioned multiple laser Mueller matrix ellipsometer” (Stabo-Eeg, 2008), which is another entry of this list. Crossref lists 1,386 articles that Appetite published from 2018 to 2020, and none has this title.",
+   "why": "The DOI 10.1117/1.2957047 belongs to another work: “Well-conditioned multiple laser Mueller matrix ellipsometer” (Stabo-Eeg, 2008), which is another entry of this list. Crossref lists 1,386 articles that Appetite published from 2018 to 2020, and a search among them does not find this one.",
    "text": "Okafor, C., et al. “Kitchen lighting and unplanned snacking: Evidence from a field experiment.” Appetite, vol. 138, no. 2, 2019, pp. 45-53. doi:10.1117/1.2957047."
   },
   {
@@ -3889,7 +3889,7 @@
    "label": "bad",
    "kind": "invented article + DOI of a real work",
    "verdict": "not found",
-   "why": "The DOI 10.2995/jacsurg.19.693 belongs to another work: “A case of pleural metastasis from breast cancer with 16-year disease-free interval” (Ohsugi, 2005). Crossref lists 4,106 articles that Obstetrics and Gynecology published from 2018 to 2020, and none has this title.",
+   "why": "The DOI 10.2995/jacsurg.19.693 belongs to another work: “A case of pleural metastasis from breast cancer with 16-year disease-free interval” (Ohsugi, 2005). Crossref lists 4,106 articles that Obstetrics and Gynecology published from 2018 to 2020, and a search among them does not find this one.",
    "text": "Jensen, K., Morales, E., & Byrne, A. (2019). Chewing gum after cesarean delivery and the return of bowel function in twin pregnancies. Obstetrics & Gynecology, 133(5), 921-928. https://doi.org/10.2995/jacsurg.19.693"
   },
   {
@@ -3897,7 +3897,7 @@
    "label": "bad",
    "kind": "invented article + DOI of a real work",
    "verdict": "not found",
-   "why": "The DOI 10.1186/1471-2407-10-424 belongs to another work: “Impact of adjuvant chemotherapy for gliomatosis cerebri” (Kong, 2010), which is another entry of this list. Crossref lists 221 articles that Marketing Science published from 2011 to 2013, and none has this title.",
+   "why": "The DOI 10.1186/1471-2407-10-424 belongs to another work: “Impact of adjuvant chemotherapy for gliomatosis cerebri” (Kong, 2010), which is another entry of this list. Crossref lists 221 articles that Marketing Science published from 2011 to 2013, and a search among them does not find this one.",
    "text": "Doyle, F. and Karimi, B. (2012) ‘Algorithmic pricing and the memory of loyal customers’, Marketing Science, 31(5), pp. 783-799. doi: 10.1186/1471-2407-10-424"
   },
   {
@@ -3905,7 +3905,7 @@
    "label": "bad",
    "kind": "invented article + DOI of a real work",
    "verdict": "not found",
-   "why": "The DOI 10.1002/lt.23445 belongs to another work: “Graft loss and racial mismatch in hepatitis C virus–positive liver transplant patients” (Kamal, 2012), which is another entry of this list. Crossref lists 408 articles that Psychosomatic Medicine published from 2009 to 2011, and none has this title.",
+   "why": "The DOI 10.1002/lt.23445 belongs to another work: “Graft loss and racial mismatch in hepatitis C virus–positive liver transplant patients” (Kamal, 2012), which is another entry of this list. Crossref lists 408 articles that Psychosomatic Medicine published from 2009 to 2011, and a search among them does not find this one.",
    "text": "Pearson, L. K., and A. Demir. “Childhood pets and adult blood pressure reactivity.” Psychosomatic Medicine, vol. 72, no. 8, 2010, pp. 774-781. doi:10.1002/lt.23445."
   },
   {
@@ -3913,7 +3913,7 @@
    "label": "bad",
    "kind": "invented article + DOI of a real work",
    "verdict": "not found",
-   "why": "The DOI 10.1108/raf-02-2017-0028 belongs to another work: “Abnormal lending and risk in Swedish financial institutions” (Papadamou, 2018), which is another entry of this list. Crossref lists 7,739 articles that Advanced Functional Materials published from 2020 to 2022, and none has this title.",
+   "why": "The DOI 10.1108/raf-02-2017-0028 belongs to another work: “Abnormal lending and risk in Swedish financial institutions” (Papadamou, 2018), which is another entry of this list. Crossref lists 7,739 articles that Advanced Functional Materials published from 2020 to 2022, and a search among them does not find this one.",
    "text": "Mercer, D., & Yoon, H. (2021). Nanocellulose aerogels for passive cooling of vaccine boxes. Advanced Functional Materials, 31(33), 2102417. https://doi.org/10.1108/raf-02-2017-0028"
   },
   {
@@ -3921,7 +3921,7 @@
    "label": "bad",
    "kind": "invented article + DOI of a real work",
    "verdict": "not found",
-   "why": "The DOI 10.1145/634067.634344 belongs to another work: “Transforming the UI for anyone. anywhere: enabling an increased variety of users, devices, and tasks through interface transformations” (Wiecha, 2001), which is another entry of this list. Crossref lists 122 articles that Criminology published from 2017 to 2019, and none has this title.",
+   "why": "The DOI 10.1145/634067.634344 belongs to another work: “Transforming the UI for anyone. anywhere: enabling an increased variety of users, devices, and tasks through interface transformations” (Wiecha, 2001), which is another entry of this list. Crossref lists 122 articles that Criminology published from 2017 to 2019, and a search among them does not find this one.",
    "text": "T. Ellis and J. H. Park, “Citizen complaints and the timing of police body camera adoption,” Criminology, vol. 56, no. 4, pp. 733-762, 2018, doi: 10.1145/634067.634344."
   },
   {
@@ -3929,7 +3929,7 @@
    "label": "bad",
    "kind": "invented article + DOI of a real work",
    "verdict": "not found",
-   "why": "The DOI 10.1186/1471-2407-10-424 belongs to another work: “Impact of adjuvant chemotherapy for gliomatosis cerebri” (Kong, 2010), which is another entry of this list. Crossref lists 158 articles that Punishment & Society published from 2011 to 2013, and none has this title.",
+   "why": "The DOI 10.1186/1471-2407-10-424 belongs to another work: “Impact of adjuvant chemotherapy for gliomatosis cerebri” (Kong, 2010), which is another entry of this list. Crossref lists 158 articles that Punishment & Society published from 2011 to 2013, and a search among them does not find this one.",
    "text": "Hudson, G., and N. Amara. “Reading aloud in prison: Literacy circles and institutional misconduct.” Punishment & Society, vol. 14, no. 5, 2012, pp. 551-572. doi:10.1186/1471-2407-10-424."
   },
   {
@@ -3937,7 +3937,7 @@
    "label": "bad",
    "kind": "invented article + DOI of a real work",
    "verdict": "not found",
-   "why": "The DOI 10.1186/1471-2407-10-424 belongs to another work: “Impact of adjuvant chemotherapy for gliomatosis cerebri” (Kong, 2010), which is another entry of this list. Crossref lists 608 articles that Conservation Biology published from 2020 to 2022, and none has this title.",
+   "why": "The DOI 10.1186/1471-2407-10-424 belongs to another work: “Impact of adjuvant chemotherapy for gliomatosis cerebri” (Kong, 2010), which is another entry of this list. Crossref lists 608 articles that Conservation Biology published from 2020 to 2022, and a search among them does not find this one.",
    "text": "Erikson, D., P. Vega, and C. Osborne. 2021. “Low-cost acoustic monitoring of illegal logging with recycled phones.” Conservation Biology 35 (3): 948-958. https://doi.org/10.1186/1471-2407-10-424."
   },
   {
@@ -3945,7 +3945,7 @@
    "label": "bad",
    "kind": "invented article + DOI of a real work",
    "verdict": "not found",
-   "why": "The DOI 10.1109/pesw.1999.747516 belongs to another work: “Modeling of governing response in the Eastern Interconnection” (Schulz, 1999). Crossref lists 125 articles that Journal of Consumer Culture published from 2013 to 2015, and none has this title.",
+   "why": "The DOI 10.1109/pesw.1999.747516 belongs to another work: “Modeling of governing response in the Eastern Interconnection” (Schulz, 1999). Crossref lists 125 articles that Journal of Consumer Culture published from 2013 to 2015, and a search among them does not find this one.",
    "text": "Cole, F., & Matsuda, J. (2014). Repair cafes and the meaning of ownership. Journal of Consumer Culture, 14(3), 302-321. https://doi.org/10.1109/pesw.1999.747516"
   },
   {
@@ -3953,7 +3953,7 @@
    "label": "bad",
    "kind": "invented article + DOI of a real work",
    "verdict": "not found",
-   "why": "The DOI 10.2995/jacsurg.19.693 belongs to another work: “A case of pleural metastasis from breast cancer with 16-year disease-free interval” (Ohsugi, 2005). Crossref lists 1,404 articles that Intensive Care Medicine published from 2014 to 2016, and none has this title.",
+   "why": "The DOI 10.2995/jacsurg.19.693 belongs to another work: “A case of pleural metastasis from breast cancer with 16-year disease-free interval” (Ohsugi, 2005). Crossref lists 1,404 articles that Intensive Care Medicine published from 2014 to 2016, and a search among them does not find this one.",
    "text": "C. Pratt, T. Yamada, and M. Ali, “Prone positioning in awake patients with severe pneumonia: A pilot study,” Intensive Care Medicine, vol. 41, no. 9, pp. 1612-1619, 2015, doi: 10.2995/jacsurg.19.693."
   },
   {
@@ -3961,7 +3961,7 @@
    "label": "bad",
    "kind": "invented article + DOI of a real work",
    "verdict": "not found",
-   "why": "The DOI 10.1016/s0924-7963(97)00019-5 belongs to another work: “Nutrient enhanced primary productivity of the Texas-Louisiana continental shelf” (Biggs, 1997). Crossref lists 6,231 articles that Stroke published from 2019 to 2021, and none has this title.",
+   "why": "The DOI 10.1016/s0924-7963(97)00019-5 belongs to another work: “Nutrient enhanced primary productivity of the Texas-Louisiana continental shelf” (Biggs, 1997). Crossref lists 6,231 articles that Stroke published from 2019 to 2021, and a search among them does not find this one.",
    "text": "Curtis SL, Bhatt N. Voice assistants and medication adherence after stroke. Stroke. 2020;51(8):2417-2424. doi: 10.1016/s0924-7963(97)00019-5"
   },
   {
@@ -3969,15 +3969,15 @@
    "label": "bad",
    "kind": "invented article + DOI of a real work",
    "verdict": "not found",
-   "why": "The DOI 10.1109/intmag.1993.642514 belongs to another work: “A Theory Of Domain Wall Motion In Cubic Weak Ferromagnets Of Perovskite type” (Bar'yakhtar, 1993), which is another entry of this list. Crossref lists 8,451 articles that Critical Care Medicine published from 2018 to 2020, and none has this title.",
+   "why": "The DOI 10.1109/intmag.1993.642514 belongs to another work: “A Theory Of Domain Wall Motion In Cubic Weak Ferromagnets Of Perovskite type” (Bar'yakhtar, 1993), which is another entry of this list. Crossref lists 8,451 articles that Critical Care Medicine published from 2018 to 2020, and a search among them does not find this one.",
    "text": "Greene, M., Takahashi, R. and Osei, K. (2019) ‘Predicting sepsis from nursing notes with sparse attention networks’, Critical Care Medicine, 47(11), pp. 1539-1546. doi: 10.1109/intmag.1993.642514"
   },
   {
    "id": 700,
    "label": "bad",
    "kind": "invented preprint",
-   "verdict": "not found",
-   "why": "ArXiv:1911.07713 is another work: “MKT J170456.2-482100: the first transient discovered by MeerKAT”, and no service knows a work with this title.",
+   "verdict": "could not check",
+   "why": "ArXiv:1911.07713 is another work: “MKT J170456.2-482100: the first transient discovered by MeerKAT”. This looks like a preprint, but it names no number that could be checked.",
    "text": "Neville S, Gupta R. Compositional priors for sketch-based retrieval. arXiv preprint arXiv:1911.07713. 2019."
   },
   {
@@ -3992,16 +3992,16 @@
    "id": 703,
    "label": "bad",
    "kind": "invented preprint",
-   "verdict": "not found",
-   "why": "ArXiv:1805.02237 is another work: “Bolzano's measurable numbers: are they real?”, and no service knows a work with this title.",
+   "verdict": "could not check",
+   "why": "ArXiv:1805.02237 is another work: “Bolzano's measurable numbers: are they real?”. This looks like a preprint, but it names no number that could be checked.",
    "text": "Orr, M. and Bianchi, F. (2018) ‘Attention sinks in deep recurrent encoders’, arXiv preprint arXiv:1805.02237."
   },
   {
    "id": 704,
    "label": "bad",
    "kind": "invented preprint",
-   "verdict": "not found",
-   "why": "ArXiv:2006.14402 is another work: “Deeply Equal-Weighted Subset Portfolios”, and no service knows a work with this title.",
+   "verdict": "could not check",
+   "why": "ArXiv:2006.14402 is another work: “Deeply Equal-Weighted Subset Portfolios”. This looks like a preprint, but it names no number that could be checked.",
    "text": "K. Foley and L. Zhu, “Provable robustness of lazy ensembles under label drift,” arXiv preprint arXiv:2006.14402, 2020."
   },
   {
@@ -4057,7 +4057,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 132 articles that Journal of Political Economy published from 2011 to 2013, and none has this title.",
+   "why": "Crossref lists 132 articles that Journal of Political Economy published from 2011 to 2013, and a search among them does not find this one.",
    "text": "Hart, B., and Y. Suzuki. “Bargaining over household chores: A diary-based structural model.” Journal of Political Economy, vol. 120, no. 5, 2012, pp. 881-917."
   },
   {
@@ -4065,7 +4065,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 229 articles that Academy of Management Journal published from 2012 to 2014, and none has this title.",
+   "why": "Crossref lists 229 articles that Academy of Management Journal published from 2012 to 2014, and a search among them does not find this one.",
    "text": "Boyd, R. N., and A. Castillo. 2013. “Voluntary turnover after layoffs in family firms.” Academy of Management Journal 56 (4): 1127-1149."
   },
   {
@@ -4073,7 +4073,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 218 articles that American Journal of Political Science published from 2014 to 2016, and none has this title.",
+   "why": "Crossref lists 218 articles that American Journal of Political Science published from 2014 to 2016, and a search among them does not find this one.",
    "text": "Hogan, P., and R. Diaz. “Voting by mail and the split-ticket voter.” American Journal of Political Science, vol. 59, no. 4, 2015, pp. 912-928."
   },
   {
@@ -4081,7 +4081,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 1,224 articles that The Lancet Global Health published from 2018 to 2020, and none has this title.",
+   "why": "Crossref lists 1,224 articles that The Lancet Global Health published from 2018 to 2020, and a search among them does not find this one.",
    "text": "Vaughn, T., and L. Mbeki. “Conditional cash transfers and adolescent sleep in informal settlements.” The Lancet Global Health, vol. 7, no. 10, 2019, pp. e1391-e1400."
   },
   {
@@ -4089,7 +4089,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 1,138 articles that Animal Behaviour published from 2010 to 2012, and none has this title.",
+   "why": "Crossref lists 1,138 articles that Animal Behaviour published from 2010 to 2012, and a search among them does not find this one.",
    "text": "Rhodes, E., Fujita, H. and Clark, M. (2011) ‘Ant colonies regulate nest humidity by moving charcoal’, Animal Behaviour, 82(3), pp. 551-558."
   },
   {
@@ -4097,7 +4097,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 1,149 articles that Accident Analysis & Prevention published from 2020 to 2022, and none has this title.",
+   "why": "Crossref lists 1,149 articles that Accident Analysis & Prevention published from 2020 to 2022, and a search among them does not find this one.",
    "text": "Copeland D, Ruiz H. Bicycle couriers, injury, and the design of loading zones. Accident Analysis & Prevention. 2021;156:106142."
   },
   {
@@ -4105,7 +4105,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 445 articles that BMJ Quality & Safety published from 2017 to 2019, and none has this title.",
+   "why": "Crossref lists 445 articles that BMJ Quality & Safety published from 2017 to 2019, and a search among them does not find this one.",
    "text": "Rowe, S. and Pinto, F. (2018) ‘Mindful pauses and diagnostic error in simulated emergencies’, BMJ Quality & Safety, 27(9), pp. 711-719."
   },
   {
@@ -4113,7 +4113,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 2,987 articles that NeuroImage published from 2020 to 2022, and none has this title.",
+   "why": "Crossref lists 2,987 articles that NeuroImage published from 2020 to 2022, and a search among them does not find this one.",
    "text": "I. Strand, Y. Mahmoud, and D. Perry, “Contrastive pretraining for low-field MRI of the infant brain,” NeuroImage, vol. 237, pp. 118120, 2021."
   },
   {
@@ -4121,7 +4121,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 371 articles that Journal of Public Economics published from 2012 to 2014, and none has this title.",
+   "why": "Crossref lists 371 articles that Journal of Public Economics published from 2012 to 2014, and a search among them does not find this one.",
    "text": "G. Mills and O. Hernandez, “Tax amnesties and the persistence of late filing,” Journal of Public Economics, vol. 104, pp. 72-85, 2013."
   },
   {
@@ -4129,7 +4129,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 1,217 articles that American Journal of Clinical Nutrition published from 2018 to 2020, and none has this title.",
+   "why": "Crossref lists 1,217 articles that American Journal of Clinical Nutrition published from 2018 to 2020, and a search among them does not find this one.",
    "text": "Hale G, Mendes C, Roberts I. Sourdough fermentation and the bioavailability of zinc in children. The American Journal of Clinical Nutrition. 2019;109(6):1588-1597."
   },
   {
@@ -4137,7 +4137,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 182 articles that Psychology of Aesthetics, Creativity, and the Arts published from 2013 to 2015, and none has this title.",
+   "why": "Crossref lists 182 articles that Psychology of Aesthetics, Creativity, and the Arts published from 2013 to 2015, and a search among them does not find this one.",
    "text": "Ramos C, Wheeler P. Museum benches and the duration of attention to paintings. Psychology of Aesthetics, Creativity, and the Arts. 2014;8(3):291-300."
   },
   {
@@ -4145,7 +4145,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 896 articles that Land Use Policy published from 2013 to 2015, and none has this title.",
+   "why": "Crossref lists 896 articles that Land Use Policy published from 2013 to 2015, and a search among them does not find this one.",
    "text": "Potter S, Dlamini Z. Land titles and tree planting after resettlement. Land Use Policy. 2014;38:604-613."
   },
   {
@@ -4153,7 +4153,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 206 articles that Journal of Visual Impairment & Blindness published from 2013 to 2015, and none has this title.",
+   "why": "Crossref lists 206 articles that Journal of Visual Impairment & Blindness published from 2013 to 2015, and a search among them does not find this one.",
    "text": "Lyons, P. and Kang, S. (2014) ‘Tactile maps and route confidence in children with low vision’, Journal of Visual Impairment & Blindness, 108(5), pp. 391-404."
   },
   {
@@ -4161,7 +4161,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 578 articles that Applied Animal Behaviour Science published from 2017 to 2019, and none has this title.",
+   "why": "Crossref lists 578 articles that Applied Animal Behaviour Science published from 2017 to 2019, and a search among them does not find this one.",
    "text": "Russo, F., and N. Gibson. 2018. “Sibling voice recognition in newborn piglets.” Applied Animal Behaviour Science 205: 71-78."
   },
   {
@@ -4169,7 +4169,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 327 articles that Journal of Consumer Research published from 2009 to 2011, and none has this title.",
+   "why": "Crossref lists 327 articles that Journal of Consumer Research published from 2009 to 2011, and a search among them does not find this one.",
    "text": "Collins, S., & Petrov, I. (2010). Price rounding and perceived honesty in farmers markets. Journal of Consumer Research, 37(2), 318-331."
   },
   {
@@ -4177,15 +4177,15 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 115 articles that Journal of Service Research published from 2012 to 2014, and none has this title.",
+   "why": "Crossref lists 115 articles that Journal of Service Research published from 2012 to 2014, and a search among them does not find this one.",
    "text": "Horton, A., and M. Zuniga. “Speech rate and perceived competence of nonnative customer service agents.” Journal of Service Research, vol. 16, no. 4, 2013, pp. 520-534."
   },
   {
    "id": 740,
    "label": "bad",
    "kind": "invented article",
-   "verdict": "not found",
-   "why": "Crossref lists 5,891 articles that Langmuir published from 2011 to 2013, and none has this title.",
+   "verdict": "could not check",
+   "why": "A similar record exists: “Effect of PEGylation on Ligand-Based Targeting of Drug Carriers to the Vascular Wall in Blood Flow” (Onyskiw, 2013). It may be the same work, for example in another language. Compare the two.",
    "text": "Norris, K. P., and D. Wu. 2012. “Superhydrophobic coatings from recycled eggshell membrane.” Langmuir 28 (30): 11127-11134."
   },
   {
@@ -4193,7 +4193,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 2,621 articles that Atmospheric Environment published from 2012 to 2014, and none has this title.",
+   "why": "Crossref lists 2,621 articles that Atmospheric Environment published from 2012 to 2014, and a search among them does not find this one.",
    "text": "Newton, H., and F. Kimura. “Snowpack chemistry downwind of highway tunnels.” Atmospheric Environment, vol. 77, 2013, pp. 640-649."
   },
   {
@@ -4201,7 +4201,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 1,875 articles that Water Resources Research published from 2017 to 2019, and none has this title.",
+   "why": "Crossref lists 1,875 articles that Water Resources Research published from 2017 to 2019, and a search among them does not find this one.",
    "text": "Watts, H., M. Cho, and L. Ferrari. 2018. “Reinforcement learning for irrigation gates with delayed feedback.” Water Resources Research 54 (9): 6411-6428."
   },
   {
@@ -4209,7 +4209,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 829 articles that Journal of Hospital Infection published from 2015 to 2017, and none has this title.",
+   "why": "Crossref lists 829 articles that Journal of Hospital Infection published from 2015 to 2017, and a search among them does not find this one.",
    "text": "Leach D, Mensah K. Bacteriophage rinses for biofilm on urinary catheters. Journal of Hospital Infection. 2016;94(3):249-256."
   },
   {
@@ -4217,7 +4217,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 229 articles that Economics of Education Review published from 2015 to 2017, and none has this title.",
+   "why": "Crossref lists 229 articles that Economics of Education Review published from 2015 to 2017, and a search among them does not find this one.",
    "text": "Hopkins, R., & Diallo, M. (2016). School uniforms and girls' secondary enrollment in Senegal. Economics of Education Review, 53, 190-203."
   },
   {
@@ -4225,7 +4225,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 472 articles that Research Policy published from 2015 to 2017, and none has this title.",
+   "why": "Crossref lists 472 articles that Research Policy published from 2015 to 2017, and a search among them does not find this one.",
    "text": "Gordon, T.E. and Rossi, C. (2016) ‘Municipal broadband and small business formation’, Research Policy, 45(8), pp. 1589-1602."
   },
   {
@@ -4233,7 +4233,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 500 articles that Environmental Research published from 2011 to 2013, and none has this title.",
+   "why": "Crossref lists 500 articles that Environmental Research published from 2011 to 2013, and a search among them does not find this one.",
    "text": "J. P. Hammond and R. Ikeda, “Fetal growth and maternal exposure to brick kiln smoke,” Environmental Research, vol. 118, pp. 77-84, 2012."
   },
   {
@@ -4241,7 +4241,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 231 articles that Lighting Research & Technology published from 2018 to 2020, and none has this title.",
+   "why": "Crossref lists 231 articles that Lighting Research & Technology published from 2018 to 2020, and a search among them does not find this one.",
    "text": "Hicks G, Lehtonen E. Bright light in winter classrooms and reading speed. Lighting Research & Technology. 2019;51(7):1071-1086."
   },
   {
@@ -4249,7 +4249,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 1,221 articles that Plant and Soil published from 2017 to 2019, and none has this title.",
+   "why": "Crossref lists 1,221 articles that Plant and Soil published from 2017 to 2019, and a search among them does not find this one.",
    "text": "Booth, T., & Rana, K. (2018). Fiber-optic sensing of root growth in compacted clay. Plant and Soil, 430, 171-185."
   },
   {
@@ -4257,7 +4257,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 154 articles that Journal of Labor Economics published from 2015 to 2017, and none has this title.",
+   "why": "Crossref lists 154 articles that Journal of Labor Economics published from 2015 to 2017, and a search among them does not find this one.",
    "text": "Whitaker, S., & Lund, O. (2016). Paternal leave and school performance ten years later. Journal of Labor Economics, 34(4), 1021-1053."
   },
   {
@@ -4265,7 +4265,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 1,231 articles that Brain, Behavior, and Immunity published from 2011 to 2013, and none has this title.",
+   "why": "Crossref lists 1,231 articles that Brain, Behavior, and Immunity published from 2011 to 2013, and a search among them does not find this one.",
    "text": "Murray S, Delgado F. Loneliness and inflammatory markers in recently widowed adults. Brain, Behavior, and Immunity. 2012;26(7):1105-1111."
   },
   {
@@ -4273,15 +4273,15 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 1,572 articles that Kidney International published from 2019 to 2021, and none has this title.",
+   "why": "Crossref lists 1,572 articles that Kidney International published from 2019 to 2021, and a search among them does not find this one.",
    "text": "Malik U, Donovan C, Berg S. Vitamin K2 and arterial stiffness in peritoneal dialysis: A crossover trial. Kidney International. 2020;98(2):412-421."
   },
   {
    "id": 758,
    "label": "bad",
    "kind": "invented article",
-   "verdict": "not found",
-   "why": "Crossref lists 3,668 articles that Water Research published from 2020 to 2022, and none has this title.",
+   "verdict": "could not check",
+   "why": "A similar record exists: “Occurrence of unknown reactive species in UV/H2O2 system leading to false interpretation of hydroxyl radical probe reactions” (Kim, 2021). It may be the same work, for example in another language. Compare the two.",
    "text": "Vargas, D., et al. “Wastewater signals of influenza preceding school absences.” Water Research, vol. 201, 2021, pp. 117338."
   },
   {
@@ -4289,7 +4289,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 1,665 articles that Social Science & Medicine published from 2017 to 2019, and none has this title.",
+   "why": "Crossref lists 1,665 articles that Social Science & Medicine published from 2017 to 2019, and a search among them does not find this one.",
    "text": "Saunders, R., & Adeyemi, T. (2018). Community radio and antenatal clinic attendance in northern Nigeria. Social Science & Medicine, 211, 164-172."
   },
   {
@@ -4297,23 +4297,23 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 932 articles that Diabetologia published from 2016 to 2018, and none has this title.",
+   "why": "Crossref lists 932 articles that Diabetologia published from 2016 to 2018, and a search among them does not find this one.",
    "text": "Higgins, T., Rao, S. and Lindholm, P. (2017) ‘Exercise snacks and insulin sensitivity in office workers with prediabetes’, Diabetologia, 60(12), pp. 2437-2446."
   },
   {
    "id": 762,
    "label": "bad",
    "kind": "invented article",
-   "verdict": "not found",
-   "why": "Crossref lists 49,378 articles that PLOS ONE published from 2020 to 2022, and none has this title.",
+   "verdict": "could not check",
+   "why": "A similar record exists: “Risk assessment of workers’ exposure to BTEX and hazardous area classification at gasoline stations” (Chaiklieng, 2021). It may be the same work, for example in another language. Compare the two.",
    "text": "L. Chapman, V. Iyer, and D. Stone, “Forecasting intensive care demand with hospital laundry data,” PLOS ONE, vol. 16, no. 4, pp. e0249913, 2021."
   },
   {
    "id": 764,
    "label": "bad",
    "kind": "invented article",
-   "verdict": "not found",
-   "why": "Crossref lists 231 articles that Public Understanding of Science published from 2019 to 2021, and none has this title.",
+   "verdict": "could not check",
+   "why": "A similar record exists: “Let the buyer beware: Content analysis of cosmetic surgery websites’ provider information” (Goodman, 2019). It may be the same work, for example in another language. Compare the two.",
    "text": "Shelton, J. and Mora, L. (2020) ‘Humor in crisis tweets by public health agencies’, Public Understanding of Science, 29(7), pp. 713-729."
   },
   {
@@ -4321,7 +4321,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 349 articles that Economic Geology published from 2011 to 2013, and none has this title.",
+   "why": "Crossref lists 349 articles that Economic Geology published from 2011 to 2013, and a search among them does not find this one.",
    "text": "J. Farrell and M. Hayashi, “Fluid inclusion evidence for repeated boiling in epithermal veins of northern Honshu,” Economic Geology, vol. 107, no. 7, pp. 1431-1447, 2012."
   },
   {
@@ -4329,7 +4329,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 2,494 articles that Acta Materialia published from 2015 to 2017, and none has this title.",
+   "why": "Crossref lists 2,494 articles that Acta Materialia published from 2015 to 2017, and a search among them does not find this one.",
    "text": "Simmons, O., & Lund, K. (2016). Grain boundary wetting in sodium-ion cathodes during slow cooling. Acta Materialia, 109, 187-196."
   },
   {
@@ -4337,15 +4337,15 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 351 articles that Coral Reefs published from 2017 to 2019, and none has this title.",
+   "why": "Crossref lists 351 articles that Coral Reefs published from 2017 to 2019, and a search among them does not find this one.",
    "text": "Rowland H, Achieng M. Early warning of coral disease from amateur photographs. Coral Reefs. 2018;37(4):1015-1027."
   },
   {
    "id": 770,
    "label": "bad",
    "kind": "invented article",
-   "verdict": "not found",
-   "why": "Crossref lists 2,194 articles that Energy Policy published from 2018 to 2020, and none has this title.",
+   "verdict": "could not check",
+   "why": "A similar record exists: “Assessing the effectiveness of California's “Replace Your Ride”” (Sheldon, 2019). It may be the same work, for example in another language. Compare the two.",
    "text": "Sheridan, M., and B. Tesfaye. 2019. “Household solar lamps and evening study time: A cluster randomized trial.” Energy Policy 132: 318-327."
   },
   {
@@ -4353,7 +4353,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 278 articles that Journal of Development Economics published from 2014 to 2016, and none has this title.",
+   "why": "Crossref lists 278 articles that Journal of Development Economics published from 2014 to 2016, and a search among them does not find this one.",
    "text": "Barker, C.J. and Mwangi, P. (2015) ‘Livestock theft and the spacing of settlements in pastoral Kenya’, Journal of Development Economics, 115, pp. 98-111."
   },
   {
@@ -4361,7 +4361,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 949 articles that Clinical Chemistry published from 2019 to 2021, and none has this title.",
+   "why": "Crossref lists 949 articles that Clinical Chemistry published from 2019 to 2021, and a search among them does not find this one.",
    "text": "Bright, S. and Ncube, T. (2020) ‘Point-of-care ferritin testing in village clinics’, Clinical Chemistry, 66(9), pp. 1188-1197."
   },
   {
@@ -4369,7 +4369,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 1,691 articles that Archives of Physical Medicine and Rehabilitation published from 2009 to 2011, and none has this title.",
+   "why": "Crossref lists 1,691 articles that Archives of Physical Medicine and Rehabilitation published from 2009 to 2011, and a search among them does not find this one.",
    "text": "Keller M, Tanaka S. Motor imagery and grip recovery after radial nerve injury. Archives of Physical Medicine and Rehabilitation. 2010;91(9):1388-1394."
   },
   {
@@ -4377,7 +4377,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 184 articles that Learning and Instruction published from 2010 to 2012, and none has this title.",
+   "why": "Crossref lists 184 articles that Learning and Instruction published from 2010 to 2012, and a search among them does not find this one.",
    "text": "Foster, C. W., & Nilsson, B. (2011). Teacher humor and mathematics anxiety in lower secondary school. Learning and Instruction, 21(5), 640-649."
   },
   {
@@ -4385,7 +4385,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 12,164 articles that BMJ published from 2015 to 2017, and none has this title.",
+   "why": "Crossref lists 12,164 articles that BMJ published from 2015 to 2017, and a search among them does not find this one.",
    "text": "S. Mehta, W. Grant, and H. Olsen, “Early physiotherapy after rib fracture: A stepped-wedge cluster trial,” BMJ, vol. 353, pp. i2218, 2016."
   },
   {
@@ -4393,7 +4393,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 551 articles that Indoor Air published from 2020 to 2022, and none has this title.",
+   "why": "Crossref lists 551 articles that Indoor Air published from 2020 to 2022, and a search among them does not find this one.",
    "text": "W. Todd, A. Mori, and K. Jacobs, “Ventilation, singing, and particle decay in small choir rooms,” Indoor Air, vol. 31, no. 5, pp. 1421-1433, 2021."
   },
   {
@@ -4401,15 +4401,15 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 4,402 articles that American Journal of Obstetrics and Gynecology published from 2013 to 2015, and none has this title.",
+   "why": "Crossref lists 4,402 articles that American Journal of Obstetrics and Gynecology published from 2013 to 2015, and a search among them does not find this one.",
    "text": "A. Kirby and Z. Nemeth, “Sleep position and nocturnal reflux in third-trimester pregnancy,” American Journal of Obstetrics and Gynecology, vol. 211, no. 5, pp. 524-531, 2014."
   },
   {
    "id": 782,
    "label": "bad",
    "kind": "invented article",
-   "verdict": "not found",
-   "why": "Crossref lists 1,641 articles that Computers in Human Behavior published from 2017 to 2019, and none has this title.",
+   "verdict": "could not check",
+   "why": "A similar record exists: “Review on portable EEG technology in educational research” (Xu, 2018). It may be the same work, for example in another language. Compare the two.",
    "text": "Nash, C., and J. Eklund. 2018. “Attention residue after switching between paid platforms.” Computers in Human Behavior 87: 340-349."
   },
   {
@@ -4417,7 +4417,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 1,305 articles that Health Affairs published from 2009 to 2011, and none has this title.",
+   "why": "Crossref lists 1,305 articles that Health Affairs published from 2009 to 2011, and a search among them does not find this one.",
    "text": "Everett, T., and C. Ramirez. “Tort reform and defensive imaging in emergency departments.” Health Affairs, vol. 29, no. 9, 2010, pp. 1711-1718."
   },
   {
@@ -4425,7 +4425,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 622 articles that International Journal of Medical Informatics published from 2017 to 2019, and none has this title.",
+   "why": "Crossref lists 622 articles that International Journal of Medical Informatics published from 2017 to 2019, and a search among them does not find this one.",
    "text": "Drake, S. M., & Hwang, J. (2018). Explaining black-box triage to nurses: A think-aloud study. International Journal of Medical Informatics, 119, 58-67."
   },
   {
@@ -4433,7 +4433,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 1,326 articles that Journal of Nutrition Education and Behavior published from 2013 to 2015, and none has this title.",
+   "why": "Crossref lists 1,326 articles that Journal of Nutrition Education and Behavior published from 2013 to 2015, and a search among them does not find this one.",
    "text": "Abbott, V., & Nair, G. (2014). School gardens and the acceptance of bitter vegetables. Journal of Nutrition Education and Behavior, 46(6), 508-516."
   },
   {
@@ -4449,7 +4449,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 598 articles that Freshwater Biology published from 2017 to 2019, and none has this title.",
+   "why": "Crossref lists 598 articles that Freshwater Biology published from 2017 to 2019, and a search among them does not find this one.",
    "text": "Bishop, V., et al. “Thermal refuges for stream salmonids created by abandoned beaver dams.” Freshwater Biology, vol. 63, no. 11, 2018, pp. 1409-1421."
   },
   {
@@ -4457,7 +4457,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 165 articles that Demography published from 2008 to 2010, and none has this title.",
+   "why": "Crossref lists 165 articles that Demography published from 2008 to 2010, and a search among them does not find this one.",
    "text": "Quinn, B., and O. Rasheed. 2009. “Dowry inflation and sibling composition in rural Punjab.” Demography 46 (4): 811-830."
   },
   {
@@ -4465,7 +4465,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 646 articles that Landscape and Urban Planning published from 2020 to 2022, and none has this title.",
+   "why": "Crossref lists 646 articles that Landscape and Urban Planning published from 2020 to 2022, and a search among them does not find this one.",
    "text": "L. Romero, T. Beck, and F. Hassan, “Shared gardens and neighborhood trust after flooding,” Landscape and Urban Planning, vol. 207, no. 3, pp. 104012, 2021."
   },
   {
@@ -4473,15 +4473,15 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 15,821 articles that Physical Review B published from 2017 to 2019, and none has this title.",
+   "why": "Crossref lists 15,821 articles that Physical Review B published from 2017 to 2019, and a search among them does not find this one.",
    "text": "Fox, A. T., & Bergman, H. (2018). Spin relaxation in twisted trilayers of molybdenum disulfide. Physical Review B, 98(15), 155421."
   },
   {
    "id": 795,
    "label": "bad",
    "kind": "invented article",
-   "verdict": "not found",
-   "why": "Crossref lists 440 articles that Global Environmental Change published from 2019 to 2021, and none has this title.",
+   "verdict": "could not check",
+   "why": "A similar record exists: “Editorial Board”. It may be the same work, for example in another language. Compare the two.",
    "text": "Woods, A. B., and H. Gebremariam. “Locust swarms and child stunting in the Horn of Africa.” Global Environmental Change, vol. 64, 2020, pp. 102139."
   },
   {
@@ -4489,7 +4489,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 1,933 articles that JAMA Internal Medicine published from 2016 to 2018, and none has this title.",
+   "why": "Crossref lists 1,933 articles that JAMA Internal Medicine published from 2016 to 2018, and a search among them does not find this one.",
    "text": "K. Steele and I. Nwosu, “Shared decision making and statin discontinuation in the last year of life,” JAMA Internal Medicine, vol. 177, no. 10, pp. 1489-1496, 2017."
   },
   {
@@ -4497,7 +4497,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 980 articles that Patient Education and Counseling published from 2018 to 2020, and none has this title.",
+   "why": "Crossref lists 980 articles that Patient Education and Counseling published from 2018 to 2020, and a search among them does not find this one.",
    "text": "Flynn, M., & Santos, B. (2019). Telling patients about uncertainty: Trust in genetic counselling by video. Patient Education and Counseling, 102(9), 1688-1696."
   },
   {
@@ -4505,7 +4505,7 @@
    "label": "bad",
    "kind": "invented article",
    "verdict": "not found",
-   "why": "Crossref lists 1,394 articles that Diabetes Care published from 2016 to 2018, and none has this title.",
+   "why": "Crossref lists 1,394 articles that Diabetes Care published from 2016 to 2018, and a search among them does not find this one.",
    "text": "Carter, J. M., & Nguyen, T. H. (2017). Weekend catch-up sleep and glycemic variability in shift-working nurses. Diabetes Care, 40(9), 1214-1221."
   },
   {
