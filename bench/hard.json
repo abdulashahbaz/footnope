@@ -1,5 +1,40 @@
 {
  "about": "Collected on 28 December 2026, after the rules were committed. 90 real works that are hard for this program, and 20 that are invented or damaged. Works from venues, INSPIRE, arXiv, PubMed and DOAJ were drawn by a fixed pseudo-random order from the lists that these sources gave for a venue, a year, a language or a country, so nobody picked the easy ones. The 17 old works were chosen by hand. 'source' is the page or record where the entry was seen: for the works before 1950 with a translated title it is the record of the original, and the English title is the one of a published translation or a plain translation. The invented works were written by Claude and are unknown to OpenAlex too. None of the entries stands in set.json, in the tests or in the list of the reviewer.",
+ "runs": [
+  {
+   "date": "2026-12-28",
+   "rules": "f6e5a1d",
+   "real": {
+    "could not check": 22,
+    "found": 58,
+    "details wrong": 9,
+    "not found": 1
+   },
+   "invented": {
+    "not found": 10,
+    "could not check": 4
+   },
+   "damaged": {
+    "details wrong": 6
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "rules": "1660971",
+   "real": {
+    "could not check": 22,
+    "found": 61,
+    "details wrong": 7
+   },
+   "invented": {
+    "not found": 10,
+    "could not check": 4
+   },
+   "damaged": {
+    "details wrong": 6
+   }
+  }
+ ],
  "references": [
   {
    "id": 1,
@@ -656,7 +691,7 @@
    "source": "https://inspirehep.net/literature/625472",
    "answer": {
     "verdict": "could not check",
-    "why": "No service knows it, but works in this language are only partly covered."
+    "why": "The title has formulas or special signs, which every service writes in its own way."
    }
   },
   {
@@ -702,6 +737,11 @@
    "text": "D. Reznik et al., \"Phonons as a probe of the magnetic state in doped and undoped BaFe2As2,\" Phys. Rev. B, vol. 80, Art. no. 214534, 2009.",
    "source": "http://arxiv.org/abs/0908.4359",
    "answer": {
+    "verdict": "details wrong",
+    "why": "at this place in the journal the record has the title “Phonons in doped and undopedBaFe2As2investigated by inelastic x-ray scattering”",
+    "record": "https://doi.org/10.1103/physrevb.80.214534"
+   },
+   "first": {
     "verdict": "not found",
     "why": "Crossref lists 17,982 articles that Physical Review B published from 2008 to 2010, and a search among them does not find this one."
    }
@@ -776,6 +816,11 @@
    "text": "F. I. P. Bastos, \"New internacional and Brazilian agendas on drug policies and HIV/Aids prevention among drug users,\" Tempus Actas de Saúde Coletiva, vol. 4, no. 2, Art. no. 97, 2010.",
    "source": "https://doaj.org/article/001970d67e4e4264add9d8fd0545269e",
    "answer": {
+    "verdict": "details wrong",
+    "why": "the record says page 67, the reference says 97",
+    "record": "https://doi.org/10.18569/tempus.v4i2.792"
+   },
+   "first": {
     "verdict": "found",
     "why": "",
     "record": "https://doi.org/10.18569/tempus.v4i2.792"
@@ -896,6 +941,14 @@
    "text": "Heisenberg, W. (1927). On the perceptual content of quantum theoretical kinematics and mechanics. Zeitschrift für Physik, 43(3-4), 172-198.",
    "source": "https://doi.org/10.1007/BF01397280",
    "answer": {
+    "verdict": "found",
+    "why": "",
+    "notes": [
+     "at this place in the journal the record has the title “�ber den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik”"
+    ],
+    "record": "https://doi.org/10.1007/bf01397280"
+   },
+   "first": {
     "verdict": "details wrong",
     "why": "at this place in the journal the record has the title “�ber den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik”",
     "record": "https://doi.org/10.1007/bf01397280"
@@ -953,6 +1006,14 @@
    "text": "S. Banach, \"On operations in abstract sets and their application to integral equations,\" Fundamenta Mathematicae, vol. 3, pp. 133-181, 1922.",
    "source": "https://doi.org/10.4064/fm-3-1-133-181",
    "answer": {
+    "verdict": "found",
+    "why": "",
+    "notes": [
+     "at this place in the journal the record has the title “Sur les opérations dans les ensembles abstraits et leur application aux équations intégrales”"
+    ],
+    "record": "https://doi.org/10.4064/fm-3-1-133-181"
+   },
+   "first": {
     "verdict": "details wrong",
     "why": "at this place in the journal the record has the title “Sur les opérations dans les ensembles abstraits et leur application aux équations intégrales”",
     "record": "https://doi.org/10.4064/fm-3-1-133-181"
@@ -965,6 +1026,14 @@
    "text": "Hopf, H. (1931). On the mappings of the three-dimensional sphere onto the two-dimensional sphere. Mathematische Annalen, 104(1), 637-665.",
    "source": "https://doi.org/10.1007/BF01457962",
    "answer": {
+    "verdict": "found",
+    "why": "",
+    "notes": [
+     "at this place in the journal the record has the title “�ber die Abbildungen der dreidimensionalen Sph�re auf die Kugelfl�che”"
+    ],
+    "record": "https://doi.org/10.1007/bf01457962"
+   },
+   "first": {
     "verdict": "details wrong",
     "why": "at this place in the journal the record has the title “�ber die Abbildungen der dreidimensionalen Sph�re auf die Kugelfl�che”",
     "record": "https://doi.org/10.1007/bf01457962"
@@ -977,6 +1046,14 @@
    "text": "W. Pauli, On the connection between the closing of electron groups in the atom and the complex structure of spectra, Z. Phys. 31, 765 (1925).",
    "source": "https://doi.org/10.1007/BF02980631",
    "answer": {
+    "verdict": "found",
+    "why": "",
+    "notes": [
+     "at this place in the journal the record has the title “Über den Zusammenhang des Abschlusses der Elektronengruppen im Atom mit der Komplexstruktur der Spektren”"
+    ],
+    "record": "https://doi.org/10.1007/bf02980631"
+   },
+   "first": {
     "verdict": "details wrong",
     "why": "at this place in the journal the record has the title “Über den Zusammenhang des Abschlusses der Elektronengruppen im Atom mit der Komplexstruktur der Spektren”",
     "record": "https://doi.org/10.1007/bf02980631"
@@ -1319,9 +1396,5 @@
     "record": "https://doi.org/10.1126/science.185.4157.1124"
    }
   }
- ],
- "ran": {
-  "date": "2026-12-28",
-  "rules": "f6e5a1d"
- }
+ ]
 }
