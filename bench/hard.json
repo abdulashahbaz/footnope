@@ -5,728 +5,748 @@
    "id": 1,
    "label": "real",
    "kind": "USENIX",
+   "text": "Tang, Y., Ames, P., Bhamidipati, S., Bijlani, A., Geambasu, R., & Sarda, N. (2012). CleanOS: Limiting Mobile Data Exposure with Idle Eviction. In Proceedings of the 10th USENIX Symposium on Operating Systems Design and Implementation (OSDI 12) (pp. 77-91).",
+   "source": "https://www.usenix.org/conference/osdi12/technical-sessions/presentation/tang"
+  },
+  {
+   "id": 2,
+   "label": "real",
+   "kind": "USENIX",
+   "text": "Belay A, Bittau A, Mashtizadeh A, Terei D, Mazières D, Kozyrakis C. Dune: Safe User-level Access to Privileged CPU Features. In: Proceedings of the 10th USENIX Symposium on Operating Systems Design and Implementation (OSDI 12); 2012. p. 335-348.",
+   "source": "https://www.usenix.org/conference/osdi12/technical-sessions/presentation/belay"
+  },
+  {
+   "id": 3,
+   "label": "real",
+   "kind": "USENIX",
    "text": "D. E. Eisenbud et al., \"Maglev: A Fast and Reliable Software Network Load Balancer,\" in Proceedings of the 13th USENIX Symposium on Networked Systems Design and Implementation (NSDI 16), 2016, pp. 523-535.",
    "source": "https://www.usenix.org/conference/nsdi16/technical-sessions/presentation/eisenbud"
   },
   {
-   "id": 2,
+   "id": 4,
    "label": "real",
    "kind": "USENIX",
    "text": "Xu, Y., Hunt, T., Kwon, Y., Georgiev, M., Shmatikov, V., & Witchel, E. (2016). Earp: Principled Storage, Sharing, and Protection for Mobile Apps. In Proceedings of the 13th USENIX Symposium on Networked Systems Design and Implementation (NSDI 16) (pp. 627-642).",
    "source": "https://www.usenix.org/conference/nsdi16/technical-sessions/presentation/xu"
   },
   {
-   "id": 3,
+   "id": 5,
    "label": "real",
    "kind": "USENIX",
    "text": "Scaife N, Peeters C, Traynor P. Fear the Reaper: Characterization and Fast Detection of Card Skimmers. In: Proceedings of the 27th USENIX Security Symposium (USENIX Security 18); 2018. p. 1-14.",
    "source": "https://www.usenix.org/conference/usenixsecurity18/presentation/scaife"
   },
   {
-   "id": 4,
+   "id": 6,
    "label": "real",
    "kind": "USENIX",
    "text": "O. Suciu, R. Marginean, Y. Kaya, H. Daume, and T. Dumitras, \"When Does Machine Learning FAIL? Generalized Transferability for Evasion and Poisoning Attacks,\" in Proceedings of the 27th USENIX Security Symposium (USENIX Security 18), 2018, pp. 1299-1316.",
    "source": "https://www.usenix.org/conference/usenixsecurity18/presentation/suciu"
   },
   {
-   "id": 5,
+   "id": 7,
    "label": "real",
    "kind": "USENIX",
    "text": "Howell, J., Parno, B., & Douceur, J. R. (2013). How to Run POSIX Apps in a Minimal Picoprocess. In Proceedings of the 2013 USENIX Annual Technical Conference (USENIX ATC 13) (pp. 321-332).",
    "source": "https://www.usenix.org/conference/atc13/technical-sessions/presentation/howell"
   },
   {
-   "id": 6,
+   "id": 8,
    "label": "real",
    "kind": "USENIX",
    "text": "Lu L, Arpaci-Dusseau AC, Arpaci-Dusseau RH, Lu S. A Study of Linux File System Evolution. In: Proceedings of the 11th USENIX Conference on File and Storage Technologies (FAST 13); 2013. p. 31-44.",
    "source": "https://www.usenix.org/conference/fast13/technical-sessions/presentation/lu"
   },
   {
-   "id": 7,
+   "id": 9,
    "label": "real",
    "kind": "Journal of Machine Learning Research",
    "text": "D. M. Chickering, D. Heckerman, and C. Meek, \"Large-Sample Learning of Bayesian Networks is NP-Hard,\" Journal of Machine Learning Research, vol. 5, pp. 1287-1330, 2004.",
    "source": "http://www.jmlr.org/papers/v5/chickering04a.html"
   },
   {
-   "id": 8,
+   "id": 10,
    "label": "real",
    "kind": "Journal of Machine Learning Research",
    "text": "Mangasarian, O. L., Shavlik, J. W., & Wild, E. W. (2004). Knowledge-Based Kernel Approximation. Journal of Machine Learning Research, 5, 1127-1141.",
    "source": "http://www.jmlr.org/papers/v5/mangasarian04a.html"
   },
   {
-   "id": 9,
+   "id": 11,
    "label": "real",
    "kind": "Journal of Machine Learning Research",
    "text": "Huang J, Guestrin C, Guibas L. Fourier Theoretic Probabilistic Inference over Permutations. Journal of Machine Learning Research. 2009;10:997-1070.",
    "source": "https://www.jmlr.org/papers/v10/huang09a.html"
   },
   {
-   "id": 10,
+   "id": 12,
    "label": "real",
    "kind": "Journal of Machine Learning Research",
    "text": "A. Gunawardana and G. Shani, \"A Survey of Accuracy Evaluation Metrics of Recommendation Tasks,\" Journal of Machine Learning Research, vol. 10, pp. 2935-2962, 2009.",
    "source": "https://www.jmlr.org/papers/v10/gunawardana09a.html"
   },
   {
-   "id": 11,
+   "id": 13,
    "label": "real",
    "kind": "Journal of Machine Learning Research",
    "text": "Rakhlin, A., Sridharan, K., & Tewari, A. (2015). Online Learning via Sequential Complexities. Journal of Machine Learning Research, 16, 155-186.",
    "source": "https://www.jmlr.org/papers/v16/rakhlin15a.html"
   },
   {
-   "id": 12,
+   "id": 14,
    "label": "real",
    "kind": "Journal of Machine Learning Research",
    "text": "Hastie T, Mazumder R, Lee JD, Zadeh R. Matrix Completion and Low-Rank SVD via Fast Alternating Least Squares. Journal of Machine Learning Research. 2015;16:3367-3402.",
    "source": "https://www.jmlr.org/papers/v16/hastie15a.html"
   },
   {
-   "id": 13,
+   "id": 15,
    "label": "real",
    "kind": "Journal of Machine Learning Research",
    "text": "G. Galvan, M. Lapucci, C.-J. Lin, and M. Sciandrone, \"A Two-Level Decomposition Framework Exploiting First and Second Order Information for SVM Training Problems,\" Journal of Machine Learning Research, vol. 22, pp. 1-38, 2021.",
    "source": "https://www.jmlr.org/papers/v22/19-632.html"
   },
   {
-   "id": 14,
+   "id": 16,
    "label": "real",
    "kind": "other conferences without DOIs",
    "text": "Chevaleyre, Y., Koriche, F., & Zucker, J.-d. (2013). Rounding Methods for Discrete Linear Classification. In Proceedings of the 30th International Conference on Machine Learning (pp. 651-659).",
    "source": "https://proceedings.mlr.press/v28/chevaleyre13.html"
   },
   {
-   "id": 15,
+   "id": 17,
    "label": "real",
    "kind": "other conferences without DOIs",
    "text": "Agakov F, Orchard P, Storkey A. Discriminative Mixtures of Sparse Latent Fields for Risk Management. In: Proceedings of the Fifteenth International Conference on Artificial Intelligence and Statistics; 2012. p. 10-18.",
    "source": "https://proceedings.mlr.press/v22/agakov12.html"
   },
   {
-   "id": 16,
+   "id": 18,
    "label": "real",
    "kind": "other conferences without DOIs",
    "text": "V. Kanade and J. Thaler, \"Distribution-independent Reliable Learning,\" in Proceedings of the 27th Conference on Learning Theory, 2014, pp. 3-24.",
    "source": "https://proceedings.mlr.press/v35/kanade14.html"
   },
   {
-   "id": 17,
+   "id": 19,
    "label": "real",
    "kind": "other conferences without DOIs",
    "text": "Guillory, A., & Bilmes, J. A. (2011). Online Submodular Set Cover, Ranking, and Repeated Active Learning. In Advances in Neural Information Processing Systems 24.",
    "source": "https://papers.nips.cc/paper_files/paper/2011/hash/8757150decbd89b0f5442ca3db4d0e0e-Abstract.html"
   },
   {
-   "id": 18,
+   "id": 20,
    "label": "real",
    "kind": "other conferences without DOIs",
    "text": "Ma W, Chen GH. Missing Not at Random in Matrix Completion: The Effectiveness of Estimating Missingness Probabilities Under a Low Nuclear Norm Assumption. In: Advances in Neural Information Processing Systems 32; 2019.",
    "source": "https://papers.nips.cc/paper_files/paper/2019/hash/d828725179d622a56f951e527a966ed7-Abstract.html"
   },
   {
-   "id": 19,
+   "id": 21,
    "label": "real",
    "kind": "ICLR",
    "text": "Q. Yu et al., \"Multimodal Molecular Pretraining via Modality Blending,\" in International Conference on Learning Representations (ICLR), 2024, pp. 13314-13332.",
    "source": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/391aae9ccaf95a3d80dde4c8408f2c91-Abstract-Conference.html"
   },
   {
-   "id": 20,
+   "id": 22,
    "label": "real",
    "kind": "ICLR",
    "text": "Amortila, P., Foster, D., Jiang, N., Sekhari, A., & Xie, T. (2024). Harnessing Density Ratios for Online Reinforcement Learning. In International Conference on Learning Representations (ICLR) (pp. 16051-16096).",
    "source": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/462eec462264e54382a780faa658bb20-Abstract-Conference.html"
   },
   {
-   "id": 21,
+   "id": 23,
    "label": "real",
    "kind": "ICLR",
    "text": "Scholkemper M, Wu X, Jadbabaie A, Schaub M. Residual Connections and Normalization Can Provably Prevent Oversmoothing in GNNs. In: International Conference on Learning Representations (ICLR); 2025. p. 43581-43610.",
    "source": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/6c473e69ba261200dd595d07494c1a73-Abstract-Conference.html"
   },
   {
-   "id": 22,
+   "id": 24,
    "label": "real",
    "kind": "other conferences without DOIs",
    "text": "S. Momtazi, \"Fine-grained German Sentiment Analysis on Social Media,\" in Proceedings of the Eighth International Conference on Language Resources and Evaluation (LREC'12), 2012, pp. 1215-1220.",
    "source": "https://aclanthology.org/L12-1594/"
   },
   {
-   "id": 23,
+   "id": 25,
    "label": "real",
    "kind": "title in another language",
    "text": "Marcus, W. (1962). Untersuchungen über die Polarität der Rumpfhaut von Schmetterlingen. Wilhelm Roux' Archiv fur Entwicklungsmechanik der Organismen, 154(1), 56-102.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/28354865/"
   },
   {
-   "id": 24,
+   "id": 26,
    "label": "real",
    "kind": "translated title, 1970 to 2000",
    "text": "Keese W, Khalaf H, Grambow D, Grundke G, Rimpler M. 2-Chloro-1-methylpyridinium iodide. A suitable reagent for peptide synthesis. Biol Chem Hoppe Seyler. 1985;366(12):1093-1095.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/4091968/"
   },
   {
-   "id": 25,
+   "id": 27,
    "label": "real",
    "kind": "translated title, 1970 to 2000",
    "text": "J. F. Husson, \"Prostaglandins and their role in the physiology of reproduction,\" Gynecologie et Obstetrique, vol. 70, no. 3, pp. 361-368, 1971.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/5112630/"
   },
   {
-   "id": 26,
+   "id": 28,
    "label": "real",
    "kind": "translated title, 1970 to 2000",
    "text": "Petiot, P., Herbin, P., Vighetto, A., & Aimard, G. (1995). False negative results by X scanners in intracranial tumors in adults. Revue Neurologique, 151(12), 734-738.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/8787105/"
   },
   {
-   "id": 27,
+   "id": 29,
    "label": "real",
    "kind": "translated title, 1970 to 2000",
    "text": "Borkhvard VG. Fusion of the cervical vertebrae of mammals. Arkh Anat Gistol Embriol. 1985;89(12):20-28.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/4091678/"
   },
   {
-   "id": 28,
+   "id": 30,
    "label": "real",
    "kind": "translated title, 1970 to 2000",
    "text": "M. Sota, C. Ezpeleta, and R. Cisterna, \"Description of 165 episodes of fungemia: A multicenter study,\" Revista Iberoamericana de Micologia, vol. 16, no. 1, pp. 30-35, 1999.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/18473589/"
   },
   {
-   "id": 29,
+   "id": 31,
    "label": "real",
    "kind": "translated title, 1970 to 2000",
    "text": "Dagradi, V., Delaini, G. G., Piccinelli, D., Zanotti, M., & Lolli, P. (1980). Decompressive transversotomy. Technic of performance and closure. Chirurgia Italiana, 32(6), 1630-1635.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/7249222/"
   },
   {
-   "id": 30,
+   "id": 32,
    "label": "real",
    "kind": "translated title, 1970 to 2000",
    "text": "Matsumura T, Saito T, Miyai I, Nozaki S, Kang J. Excess caloric intake induced severe hypercapnia in a patient with Duchenne muscular dystrophy on noninvansive positive pressure ventilation. Rinsho Shinkeigaku. 1998;38(9):822-825.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/10078034/"
   },
   {
-   "id": 31,
+   "id": 33,
    "label": "real",
    "kind": "translated title, 1970 to 2000",
    "text": "L. Glasner, B. Iwaszkiewicz-Bilikiewiczowa, and D. Benezra, \"Implantation of intraocular lenses in children,\" Klinika Oczna, vol. 92, pp. 175-176, 1990.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/2102954/"
   },
   {
-   "id": 32,
+   "id": 34,
    "label": "real",
    "kind": "translated title, 1970 to 2000",
    "text": "Gonçalves, H. (2000). Tuberculosis throughout the times. Historia, Ciencias, Saude--Manguinhos, 7(2), 305-327.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/16683320/"
   },
   {
-   "id": 33,
+   "id": 35,
    "label": "real",
    "kind": "renamed journal",
    "text": "Culver CM, King FW. Neuropsychological assessment of undergraduate marihuana and LSD users. Arch Gen Psychiatry. 1974;31(5):707-711.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/4155285/"
   },
   {
-   "id": 34,
+   "id": 36,
    "label": "real",
    "kind": "renamed journal",
    "text": "I. Maltzman, B. Langdon, and D. Feeney, \"Semantic generalization without prior conditioning,\" Journal of Experimental Psychology, vol. 83, no. 1, pp. 73-75, 1970.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/5436485/"
   },
   {
-   "id": 35,
+   "id": 37,
    "label": "real",
    "kind": "renamed journal",
    "text": "Sandler, J. (1962). The effect of negative verbal cues upon verbal behavior. Journal of Abnormal and Social Psychology, 64, 312-316.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/14496865/"
   },
   {
-   "id": 36,
+   "id": 38,
    "label": "real",
    "kind": "renamed journal",
    "text": "Beal AM, Clark RC, Budtz-Olsen OE. The composition and flow of parotid saliva during acute hyperkalaemia in sodium-deficient sheep. Q J Exp Physiol Cogn Med Sci. 1975;60(4):315-323.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/242035/"
   },
   {
-   "id": 37,
+   "id": 39,
    "label": "real",
    "kind": "renamed journal",
    "text": "B. Martineau and A. Forget, \"Routine use of Sabouraud maltose agar for the rapid detection of the bluish-green pigment of Pseudomonas aeruginosa,\" Journal of Bacteriology, vol. 76, no. 1, pp. 118-119, 1958.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/13563401/"
   },
   {
-   "id": 38,
+   "id": 40,
    "label": "real",
    "kind": "renamed journal",
    "text": "Tamura, M., Ogawa, G., Sagawa, I., & Amano, S. (1955). Observations on an epidemic of cutaneous and lymphatic tuberculosis which followed the use of anti-typhoid vaccine. American Review of Tuberculosis, 71(4), 465-472.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/14361963/"
   },
   {
-   "id": 39,
+   "id": 41,
    "label": "real",
    "kind": "renamed journal",
    "text": "Cross KW, Turner RD. Patient visiting and the siting of hospitals in rural areas. Br J Prev Soc Med. 1974;28(4):276-280.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/4455349/"
   },
   {
-   "id": 40,
+   "id": 42,
    "label": "real",
    "kind": "renamed journal",
    "text": "B. Joos, J. R. Lighton, J. F. Harrison, R. K. Suarez, and S. P. Roberts, \"Effects of ambient oxygen tension on flight performance, metabolism, and water loss of the honeybee,\" Physiological Zoology, vol. 70, no. 2, pp. 167-174, 1997.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/9231389/"
   },
   {
-   "id": 41,
+   "id": 43,
    "label": "real",
    "kind": "renamed journal",
    "text": "Zarembski, D. G., Nolan, P. E., Slack, M. K., & Caruso, A. C. (1995). Treatment of resistant atrial fibrillation. A meta-analysis comparing amiodarone and flecainide. Archives of Internal Medicine, 155(17), 1885-1891.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/7677555/"
   },
   {
-   "id": 42,
+   "id": 44,
    "label": "real",
    "kind": "group author",
    "text": "PROGRESS Collaborative Group. Randomised trial of a perindopril-based blood-pressure-lowering regimen among 6,105 individuals with previous stroke or transient ischaemic attack. Lancet. 2001;358(9287):1033-1041.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/11589932/"
   },
   {
-   "id": 43,
+   "id": 45,
    "label": "real",
    "kind": "group author",
    "text": "Childhood Asthma Management Program Research Group, \"Long-term effects of budesonide or nedocromil in children with asthma,\" The New England Journal of Medicine, vol. 343, no. 15, pp. 1054-1063, 2000.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/11027739/"
   },
   {
-   "id": 44,
+   "id": 46,
    "label": "real",
    "kind": "group author",
    "text": "International Multiple Sclerosis Genetics Consortium. (2011). Genetic risk and a primary role for cell-mediated immune mechanisms in multiple sclerosis. Nature, 476(7359), 214-219.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/21833088/"
   },
   {
-   "id": 45,
+   "id": 47,
    "label": "real",
    "kind": "group author",
    "text": "FUTURA/OASIS-8 Trial Group. Low-dose vs standard-dose unfractionated heparin for percutaneous coronary intervention in acute coronary syndromes treated with fondaparinux: the FUTURA/OASIS-8 randomized trial. JAMA. 2010;304(12):1339-1349.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/20805623/"
   },
   {
-   "id": 46,
+   "id": 48,
    "label": "real",
    "kind": "group author",
    "text": "Centers for Disease Control and Prevention (CDC), \"Emergency department visits involving nonmedical use of selected prescription drugs - United States, 2004-2008,\" MMWR. Morbidity and Mortality Weekly Report, vol. 59, no. 23, pp. 705-709, 2010.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/20559200/"
   },
   {
-   "id": 47,
+   "id": 49,
    "label": "real",
    "kind": "title with a formula",
    "text": "Aubert, B., et al. (BaBar Collaboration) (2009). Evidence for $X(3872) \\to \\psi_{2S} \\gamma$ in $B^\\pm \\to X_{3872} K^\\pm$ decays, and a study of $B \\to c \\bar{c} \\gamma K$. Physical Review Letters, 102, 132001.",
    "source": "https://inspirehep.net/literature/794094"
   },
   {
-   "id": 48,
+   "id": 50,
    "label": "real",
    "kind": "title with a formula",
    "text": "P. Biancofiore, P. Colangelo, and F. De Fazio, \"On the anomalous enhancement observed in $B \\to D^{(*)}\\tau{\\bar \\nu}_\\tau$ decays,\" Physical Review D, vol. 87, Art. no. 074010, 2013.",
    "source": "https://inspirehep.net/literature/1217741"
   },
   {
-   "id": 49,
+   "id": 51,
    "label": "real",
    "kind": "title with a formula",
    "text": "V. M. Abazov et al. [D0 Collaboration], \"Measurement of the $t \\bar{t}$ production cross section in $p \\bar{p}$ collisions at $\\sqrt{s}$ = 1.96-TeV in dilepton final states,\" Phys. Lett. B 626, 55-64 (2005).",
    "source": "https://inspirehep.net/literature/683416"
   },
   {
-   "id": 50,
+   "id": 52,
    "label": "real",
    "kind": "title with a formula",
    "text": "Khachatryan, V., et al. (CMS Collaboration) (2017). Search for heavy resonances decaying to tau lepton pairs in proton-proton collisions at $ \\sqrt{s}=13 $ TeV. Journal of High Energy Physics, 02, 048.",
    "source": "https://inspirehep.net/literature/1499476"
   },
   {
-   "id": 51,
+   "id": 53,
    "label": "real",
    "kind": "title with a formula",
    "text": "F. D. Aaron et al. [H1 Collaboration], \"Measurement of $D^{*\\pm}$ Meson Production and Determination of $F_2^{c\\barc}$ at low $Q^2$ in Deep-Inelastic Scattering at HERA,\" Eur. Phys. J. C 71, 1769 (2011).",
    "source": "https://inspirehep.net/literature/912665"
   },
   {
-   "id": 52,
+   "id": 54,
    "label": "real",
    "kind": "title with a formula",
    "text": "Adler, S. S., et al. (PHENIX Collaboration) (2004). High $p_{T}$ charged hadron suppression in Au + Au collisions at $\\sqrt{s}_{NN} = 200$ GeV. Physical Review C, 69, 034910.",
    "source": "https://inspirehep.net/literature/625472"
   },
   {
-   "id": 53,
+   "id": 55,
    "label": "real",
    "kind": "title with a formula",
    "text": "M. Kawasaki, T. Maehara, and M. Yonezawa, \"A Quantitative test of the generalized geometrical scaling hypothesis for elastic $p p$ and $\\bar{p} p$ scattering,\" Physical Review D, vol. 53, pp. 4838-4850, 1996.",
    "source": "https://inspirehep.net/literature/405639"
   },
   {
-   "id": 54,
+   "id": 56,
    "label": "real",
    "kind": "title with a formula",
    "text": "Valenzuela, S. O., Maiorov, B., Osquiguil, E., & Bekeris, V. (2002). Elastic-to-plastic crossover below the peak effect in the vortex solid of YBa2Cu3O7 single crystals. Phys. Rev. B, 65, 060504(R).",
    "source": "http://arxiv.org/abs/cond-mat/0201544"
   },
   {
-   "id": 55,
+   "id": 57,
    "label": "real",
    "kind": "title with a formula",
    "text": "Lipscombe OJ, Vignolle B, Perring TG, Frost CD, Hayden SM. The emergence of coherent magnetic excitations in the pseudogap phase of La2-xSrxCuO4. Phys. Rev. Lett. 2009;102:167002.",
    "source": "http://arxiv.org/abs/0808.3750"
   },
   {
-   "id": 56,
+   "id": 58,
    "label": "real",
    "kind": "title with a formula",
    "text": "D. Reznik et al., \"Phonons as a probe of the magnetic state in doped and undoped BaFe2As2,\" Phys. Rev. B, vol. 80, Art. no. 214534, 2009.",
    "source": "http://arxiv.org/abs/0908.4359"
   },
   {
-   "id": 57,
+   "id": 59,
    "label": "real",
    "kind": "title with a formula",
    "text": "Gardella, E., & Lupini, M. (2016). Nonclassifiability of UHF $L^p$-operator algebras. Proc. Amer. Math. Soc., 144(5), 2081-2091.",
    "source": "http://arxiv.org/abs/1502.05573"
   },
   {
-   "id": 58,
+   "id": 60,
    "label": "real",
    "kind": "small or open journal",
    "text": "Annam V, Karigoudar M, Yelikar B. Improved microscopical detection of acid-fast bacilli by the modified bleach method in lymphnode aspirates. Indian Journal of Pathology and Microbiology. 2009;52(3):349-352.",
    "source": "https://pubmed.ncbi.nlm.nih.gov/19679958/"
   },
   {
-   "id": 59,
+   "id": 61,
    "label": "real",
    "kind": "small or open journal",
    "text": "Y. N. Bahar, J. Landrieu, C. Pere, and C. Nicolle, \"Simulation and Visualization of Thermal Metaphors in a Virtual Environment for Thermal Building Assessment,\" International Journal of Technology, vol. 5, no. 1, pp. 3-13, 2014.",
    "source": "https://doaj.org/article/001842df578945d896345ba88245a5aa"
   },
   {
-   "id": 60,
+   "id": 62,
    "label": "real",
    "kind": "small or open journal",
    "text": "Stere, M., & Baran, D. (2011). Calculation of hybrid joints used in modern aerospace structures. INCAS Bulletin, 3(4), 161-169.",
    "source": "https://doaj.org/article/02200d1910894cfaa56c787a8653510d"
   },
   {
-   "id": 61,
+   "id": 63,
    "label": "real",
    "kind": "small or open journal",
    "text": "Delavarian M, Bokharain B, Towhidkhah F, Afrooz GA. Working Memory Training in Children with Mild Intellectual Disability, Through Designed Computerized Program. Iranian Rehabilitation Journal. 2015;13(4):68-73.",
    "source": "https://doaj.org/article/003a632df40242f7867bef7689770f79"
   },
   {
-   "id": 62,
+   "id": 64,
    "label": "real",
    "kind": "small or open journal",
    "text": "F. I. P. Bastos, \"New internacional and Brazilian agendas on drug policies and HIV/Aids prevention among drug users,\" Tempus Actas de Saúde Coletiva, vol. 4, no. 2, Art. no. 97, 2010.",
    "source": "https://doaj.org/article/001970d67e4e4264add9d8fd0545269e"
   },
   {
-   "id": 63,
+   "id": 65,
    "label": "real",
    "kind": "small or open journal",
    "text": "Goyal, S., Sachar, S., Verma, R. K., & Goyal, S. (2013). Post-Traumatic Pancreatic Pseudocyst: Report of Two Cases with Review of Literature. Archives of Clinical and Experimental Surgery, 2(4), 251-258.",
    "source": "https://doaj.org/article/00ef391686ee4bc3b94d569ecf427697"
   },
   {
-   "id": 64,
+   "id": 66,
    "label": "real",
    "kind": "small or open journal",
    "text": "Kępniak M, Woyciechowski P. The Statistical Analysis of Relation between Compressive and Tensile/Flexural Strength of High Performance Concrete. Archives of Civil Engineering. 2016;62(4):95-108.",
    "source": "https://doaj.org/article/00164236a9134599a502cd08e8441e08"
   },
   {
-   "id": 65,
+   "id": 67,
    "label": "real",
    "kind": "small or open journal",
    "text": "D. Taubert, G. Grimberg, W. Stenzel, and E. Schömig, \"Identification of the endogenous key substrates of the human organic cation transporter OCT2 and their implication in function of dopaminergic neurons,\" PLoS ONE, vol. 2, no. 4, Art. no. e385, 2007.",
    "source": "https://doaj.org/article/00cc4d25e00141b0b84746b001d31b36"
   },
   {
-   "id": 66,
+   "id": 68,
    "label": "real",
    "kind": "article of this year",
    "text": "Ito, K., Endo, A., Hoshi, H., Ito, K., Akutsu, T., Odera, H., ... Morishita, K. (2026). Development of a Scoring System to Predict the Treatment Success for Nonoperative Management of Peptic Ulcer Perforation: A Secondary Data Analysis of PPAP Study. Annals of Gastroenterological Surgery, 10(1), 95-102.",
    "source": "https://doaj.org/article/000d54cbe817445fad883e794bfd5a44"
   },
   {
-   "id": 67,
+   "id": 69,
    "label": "real",
    "kind": "article of this year",
    "text": "Rubin IN, Bushman M, Lipsitch M, Hanage WP. Seasonal forcing and waning immunity drive the sub-annual periodicity of the COVID-19 epidemic. PLoS Pathogens. 2026;22(4):e1014169.",
    "source": "https://doaj.org/article/0004581c6a054788835f6b08cc091788"
   },
   {
-   "id": 68,
+   "id": 70,
    "label": "real",
    "kind": "article of this year",
    "text": "M. d. O. Platenik, G. Goldman, and D. Santoro, \"In Vitro Evaluation of the Antimicrobial Activity of Chlorhexidine-Based Shampoos Against Clinical Isolates of Malassezia pachydermatis and Multidrug-Resistant Staphylococcus pseudintermedius,\" Microorganisms, vol. 14, no. 8, Art. no. 1660, 2026.",
    "source": "https://doaj.org/article/00042b6829ac4edab0614749fe46bf1f"
   },
   {
-   "id": 69,
+   "id": 71,
    "label": "real",
    "kind": "article of this year",
    "text": "Wei, J., Xu, D., Xie, H., Liu, S., Li, Q., & Wang, Y. (2026). Organic Substitution Alters the Mechanical Stability, Nutrient Status, and Enzyme Activities of Soil Aggregates in Lycium barbarum Orchards. Agronomy, 16(22), 2342.",
    "source": "https://doaj.org/article/0001856d8c1940f29fe6ad2ce87da29c"
   },
   {
-   "id": 70,
+   "id": 72,
    "label": "real",
    "kind": "article of this year",
    "text": "Zhang Y, Zhang Y, Song J, et al. Piezo1 knockdown activates PI3K/AKT and enhances SPP1 to drive M2 macrophage polarization and reduce cardiac inflammation. Scientific Reports. 2026;16(1):1.",
    "source": "https://doaj.org/article/00025162fb69476ebd593dd90798edcf"
   },
   {
-   "id": 71,
+   "id": 73,
    "label": "real",
    "kind": "article of this year",
    "text": "B. C. Wijaya, F. R. E. Aprianny, A. P. Wahyuni, J. Jatmiko, and A. D. Handayani, \"Ethnomathematical Exploration of Geometric Concepts in Tegowangi Temple Ornaments,\" Noumerico, vol. 4, no. 1, pp. 55-67, 2026.",
    "source": "https://doaj.org/article/002289d272cc456aa09cfaeb2d225351"
   },
   {
-   "id": 72,
+   "id": 74,
    "label": "real",
    "kind": "translated title, before 1950",
    "text": "Heisenberg, W. (1927). On the perceptual content of quantum theoretical kinematics and mechanics. Zeitschrift für Physik, 43(3-4), 172-198.",
    "source": "https://doi.org/10.1007/BF01397280"
   },
   {
-   "id": 73,
+   "id": 75,
    "label": "real",
    "kind": "translated title, before 1950",
    "text": "Schrödinger E. Quantization as an eigenvalue problem. Ann Phys. 1926;79:361-376.",
    "source": "https://doi.org/10.1002/andp.19263840404"
   },
   {
-   "id": 74,
+   "id": 76,
    "label": "real",
    "kind": "translated title, before 1950",
    "text": "Einstein, A. (1905). On the electrodynamics of moving bodies. Annalen der Physik, 17, 891-921.",
    "source": "https://doi.org/10.1002/andp.19053221004"
   },
   {
-   "id": 75,
+   "id": 77,
    "label": "real",
    "kind": "translated title, before 1950",
    "text": "Gödel, K. (1931). On formally undecidable propositions of Principia Mathematica and related systems I. Monatshefte für Mathematik und Physik, 38, 173-198.",
    "source": "https://doi.org/10.1007/BF01700692"
   },
   {
-   "id": 76,
+   "id": 78,
    "label": "real",
    "kind": "translated title, before 1950",
    "text": "S. Banach, \"On operations in abstract sets and their application to integral equations,\" Fundamenta Mathematicae, vol. 3, pp. 133-181, 1922.",
    "source": "https://doi.org/10.4064/fm-3-1-133-181"
   },
   {
-   "id": 77,
+   "id": 79,
    "label": "real",
    "kind": "translated title, before 1950",
    "text": "Hopf, H. (1931). On the mappings of the three-dimensional sphere onto the two-dimensional sphere. Mathematische Annalen, 104(1), 637-665.",
    "source": "https://doi.org/10.1007/BF01457962"
   },
   {
-   "id": 78,
+   "id": 80,
    "label": "real",
    "kind": "translated title, before 1950",
    "text": "W. Pauli, On the connection between the closing of electron groups in the atom and the complex structure of spectra, Z. Phys. 31, 765 (1925).",
    "source": "https://doi.org/10.1007/BF02980631"
   },
   {
-   "id": 79,
+   "id": 81,
    "label": "real",
    "kind": "translated title, before 1950",
    "text": "Staudinger, H. (1920). On polymerization. Berichte der Deutschen Chemischen Gesellschaft, 53(6), 1073-1085.",
    "source": "https://doi.org/10.1002/cber.19200530627"
   },
   {
-   "id": 80,
+   "id": 82,
    "label": "real",
    "kind": "translated title, before 1950",
    "text": "Kolmogorov, A. N. (1941). The local structure of turbulence in incompressible viscous fluid for very large Reynolds numbers. Doklady Akademii Nauk SSSR, 30, 299-303.",
    "source": "https://doi.org/10.1098/rspa.1991.0075"
   },
   {
-   "id": 81,
+   "id": 83,
    "label": "real",
    "kind": "old work, often reprinted",
    "text": "Bush, V. (1945). As we may think. The Atlantic Monthly, 176(1), 101-108.",
    "source": "https://en.wikipedia.org/wiki/As_We_May_Think"
   },
   {
-   "id": 82,
+   "id": 84,
    "label": "real",
    "kind": "old work, often reprinted",
    "text": "C. E. Shannon, \"A mathematical theory of communication,\" Bell System Technical Journal, vol. 27, no. 3, pp. 379-423, 1948.",
    "source": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x"
   },
   {
-   "id": 83,
+   "id": 85,
    "label": "real",
    "kind": "old work, often reprinted",
    "text": "Turing, A. M. (1950). Computing machinery and intelligence. Mind, 59(236), 433-460.",
    "source": "https://doi.org/10.1093/mind/LIX.236.433"
   },
   {
-   "id": 84,
+   "id": 86,
    "label": "real",
    "kind": "old work, often reprinted",
    "text": "Coase, R. H. (1960). The problem of social cost. Journal of Law and Economics, 3, 1-44.",
    "source": "https://doi.org/10.1086/466560"
   },
   {
-   "id": 85,
+   "id": 87,
    "label": "real",
    "kind": "old work, often reprinted",
    "text": "McCulloch, W. S., & Pitts, W. (1943). A logical calculus of the ideas immanent in nervous activity. Bulletin of Mathematical Biophysics, 5(4), 115-133.",
    "source": "https://doi.org/10.1007/BF02478259"
   },
   {
-   "id": 86,
+   "id": 88,
    "label": "real",
    "kind": "old work, often reprinted",
    "text": "Hotelling, H. (1929). Stability in competition. The Economic Journal, 39(153), 41-57.",
    "source": "https://doi.org/10.2307/2224214"
   },
   {
-   "id": 87,
+   "id": 89,
    "label": "real",
    "kind": "old work, often reprinted",
    "text": "Dijkstra, E. W. (1959). A note on two problems in connexion with graphs. Numerische Mathematik, 1(1), 269-271.",
    "source": "https://doi.org/10.1007/BF01386390"
   },
   {
-   "id": 88,
+   "id": 90,
    "label": "real",
    "kind": "old work, often reprinted",
    "text": "Erdős, P., & Rényi, A. (1959). On random graphs I. Publicationes Mathematicae Debrecen, 6, 290-297.",
    "source": "https://doi.org/10.5486/PMD.1959.6.3-4.12"
   },
   {
-   "id": 89,
+   "id": 91,
    "label": "invented",
    "kind": "article",
    "text": "Bergström, L., & Adeyemi, T. (2019). Algorithmic feedback and the erosion of writer confidence among first-year undergraduates. Computers & Education, 139, 87-102. https://doi.org/10.1016/j.compedu.2019.05.011"
   },
   {
-   "id": 90,
+   "id": 92,
    "label": "invented",
    "kind": "article",
    "text": "Hoffmann, J. R., Patel, N., & Lindgren, S. (2020). Remote work intensity, boundary control, and emotional exhaustion: A three-wave panel study. Journal of Occupational Health Psychology, 25(5), 331-346. https://doi.org/10.1037/ocp0000198"
   },
   {
-   "id": 91,
+   "id": 93,
    "label": "invented",
    "kind": "article",
    "text": "Castellanos, M., & Wright, P. (2016). Urban tree canopy loss and heat-related emergency admissions in mid-sized American cities. Environmental Health Perspectives, 124(9), 1402-1409."
   },
   {
-   "id": 92,
+   "id": 94,
    "label": "invented",
    "kind": "article",
    "text": "Nakamura, H., Oduya, F., & Klein, D. (2018). Gut microbiome diversity predicts response to cognitive behavioural therapy in generalized anxiety disorder. Psychological Medicine, 48(11), 1822-1831."
   },
   {
-   "id": 93,
+   "id": 95,
    "label": "invented",
    "kind": "article",
    "text": "Ferreira, A. C., & Holm, K. (2015). Microfinance, household bargaining, and girls' secondary schooling: Evidence from rural Tanzania. World Development, 74, 215-229. https://doi.org/10.1016/j.worlddev.2015.05.009"
   },
   {
-   "id": 94,
+   "id": 96,
    "label": "invented",
    "kind": "article",
    "text": "Whitman, E., & Zhao, L. (2021). Quantifying hallucinated evidence in language model summaries of clinical trials. Journal of the American Medical Informatics Association, 28(12), 2671-2680."
   },
   {
-   "id": 95,
+   "id": 97,
    "label": "invented",
    "kind": "article",
    "text": "R. Kapoor, S. Meyer, and T. Lindqvist, \"Energy-aware task offloading for intermittently connected edge devices,\" IEEE Transactions on Mobile Computing, vol. 19, no. 7, pp. 1588-1601, Jul. 2020."
   },
   {
-   "id": 96,
+   "id": 98,
    "label": "invented",
    "kind": "article",
    "text": "Marchetti G, Osborne KL, Feng Y. Perioperative dexmedetomidine and one-year cognitive outcome after hip fracture surgery: a multicentre randomised trial. Br J Anaesth. 2019;123(4):468-477."
   },
   {
-   "id": 97,
+   "id": 99,
    "label": "invented",
    "kind": "article",
    "text": "Reyes, D., & Blackwood, H. (2014). Sleep regularity and decision fatigue in night-shift nurses: A longitudinal cohort study. Journal of Advanced Nursing, 70(10), 2311-2322."
   },
   {
-   "id": 98,
+   "id": 100,
    "label": "invented",
    "kind": "article",
    "text": "Ivanova, E., & Mbeki, S. (2017). Soil carbon recovery after cover cropping on degraded maize fields: A meta-analysis. Agriculture, Ecosystems & Environment, 248, 102-113."
   },
   {
-   "id": 99,
+   "id": 101,
    "label": "invented",
    "kind": "article",
    "text": "Harrington, P., & Suzuki, A. (2013). Peer mentoring and the persistence of first-generation students in engineering. Research in Higher Education, 54(6), 645-668."
   },
   {
-   "id": 100,
+   "id": 102,
    "label": "invented",
    "kind": "preprint",
    "text": "Liu, Q., & Andersson, M. (2023). Faithful by construction: Retrieval constraints that prevent citation errors in language models. arXiv:2305.14872."
   },
   {
-   "id": 101,
+   "id": 103,
+   "label": "invented",
+   "kind": "conference paper",
+   "text": "Okafor, C., Stein, B., & Rossi, M. (2022). Explaining refusals: How users interpret safety messages in conversational agents. In Proceedings of the 2022 CHI Conference on Human Factors in Computing Systems (pp. 1-15). https://doi.org/10.1145/3491102.3517999"
+  },
+  {
+   "id": 104,
    "label": "invented",
    "kind": "book",
    "text": "Thornton, M. (2018). The quiet algorithm: Power and judgment in automated institutions. Cambridge University Press."
   },
   {
-   "id": 102,
+   "id": 105,
    "label": "damaged",
    "kind": "other authors",
    "text": "Nisbett, R. E., & Ross, L. (1999). Unskilled and unaware of it: How difficulties in recognizing one's own incompetence lead to inflated self-assessments. Journal of Personality and Social Psychology, 77(6), 1121-1134."
   },
   {
-   "id": 103,
+   "id": 106,
    "label": "damaged",
    "kind": "other journal, volume and pages",
    "text": "Granovetter, M. S. (1973). The strength of weak ties. American Sociological Review, 38(4), 512-530."
   },
   {
-   "id": 104,
+   "id": 107,
    "label": "damaged",
    "kind": "a \"not\" removed",
    "text": "Altman, D. G., & Bland, J. M. (1995). Absence of evidence is evidence of absence. BMJ, 311(7003), 485."
   },
   {
-   "id": 105,
+   "id": 108,
    "label": "damaged",
    "kind": "an author added",
    "text": "Watson, J. D., Crick, F. H. C., & Franklin, R. E. (1953). Molecular structure of nucleic acids: A structure for deoxyribose nucleic acid. Nature, 171(4356), 737-738."
   },
   {
-   "id": 106,
+   "id": 109,
    "label": "damaged",
    "kind": "wrong year",
    "text": "Milgram, S. (1974). Behavioral study of obedience. Journal of Abnormal and Social Psychology, 67(4), 371-378."
   },
   {
-   "id": 107,
+   "id": 110,
    "label": "damaged",
    "kind": "half of another title",
    "text": "Tversky, A., & Kahneman, D. (1974). Judgment under uncertainty: A Bayesian account of everyday choice. Science, 185(4157), 1124-1131."
