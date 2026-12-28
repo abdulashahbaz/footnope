@@ -104,6 +104,8 @@ export function compare(ref, rec) {
   if (strongTitle && (!c.short || (["ok", "order"].includes(c.authors) && c.year !== "off") || (c.authors !== "none" && c.slot))) {
     if (c.authors === "none") c.problems.push({ kind: "authors", text: `the record names other authors: ${nameList(people)}` });
     if (c.authors === "strangers" || c.authors === "added") c.problems.push({ kind: "authors", text: `${list(c.strangers.slice(0, 3))} ${c.strangers.length > 1 ? "are" : "is"} not among the authors in the record: ${nameList(people)}` });
+    // One name that the record does not have can be a slip of the record, so it is told and decides nothing. A record with one author may be short of the others.
+    else if (c.strangers?.length && known.length >= 2 && ["ok", "order"].includes(c.authors)) c.told = `${list(c.strangers.slice(0, 3))} ${c.strangers.length > 1 ? "are" : "is"} not among the authors in the record: ${nameList(people)}`;
     if (c.authors === "first") c.problems.push({ kind: "authors", text: `the first author in the record is ${people[0].family}` });
     if (c.authors === "order") c.problems.push({ kind: "authors", text: `the first author in the record is ${people[0].family}, not ${ref.authors[0]}` });
     if (c.year === "off") {
@@ -164,7 +166,7 @@ export async function checkReference(ref, services, list = []) {
   const conflict = () => pool.map((r) => compare(ref, r)).find((c) => c.kind === "details" && c.title >= 0.95 && ["ok", "order"].includes(c.authors) && c.year === "ok" && c.problems.every((p) => ["journal", "volume", "page"].includes(p.kind)));
   const done = (c) => c?.kind === "same" && !open(c);
   const answer = (verdict, extra) => ({ verdict, ...extra, notes: [...(extra.notes ?? []), ...notes], asked: [...asked], silent: [...silent] });
-  const good = (c, more = []) => answer(c.problems.length + more.length ? DETAILS : FOUND, { problems: [...more, ...c.problems], notes: c.notes.map((n) => n.text), match: brief(c.rec) });
+  const good = (c, more = []) => answer(c.problems.length + more.length ? DETAILS : FOUND, { problems: [...more, ...c.problems], notes: [...c.notes.map((n) => n.text), c.told].filter(Boolean), match: brief(c.rec) });
 
   // 1. Identifiers are the strongest evidence, for and against.
   let badId = null;   // { text } when a DOI, arXiv number or PMID contradicts the reference

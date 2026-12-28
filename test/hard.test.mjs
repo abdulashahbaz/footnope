@@ -109,3 +109,12 @@ for (const [name, text] of Object.entries(fine)) test(`still found: ${name}`, as
   const r = await check(text);
   assert.equal(r.verdict, FOUND, JSON.stringify(r.problems));
 });
+
+test("one false co-author is found with a note that names the person", async () => {
+  const more = [work("10.1016/0022-3956(75)90026-6", "Mini-mental state: A practical method for grading the cognitive state of patients for the clinician", ["Folstein", "Folstein", "McHugh"], 1975, "Journal of Psychiatric Research", "12", "189-198", "0022-3956")];
+  const cite = (second) => `Folstein, M. F., ${second}, S. E., & McHugh, P. R. (1975). Mini-mental state: A practical method for grading the cognitive state of patients for the clinician. Journal of Psychiatric Research, 12(3), 189-198.`;
+  const bad = await check(cite("Hartmann"), { more }), good = await check(cite("Folstein"), { more });
+  assert.equal(bad.verdict, FOUND);
+  assert.match(bad.notes.join(), /Hartmann is not among the authors in the record: Folstein, Folstein and McHugh/);
+  assert.deepEqual([good.verdict, good.notes.length], [FOUND, 0]);
+});
