@@ -93,3 +93,8 @@ test("long and senseless text is read in a moment, and nothing of it passes as a
     assert.deepEqual(refs.map((r) => r.raw), name === "one line of citations" ? [] : [A], name);
   }
 });
+test("a short run of capitals does not stop the reader either", () => {
+  const start = performance.now();
+  readReferences(`References\n1. Smith J. (1990). A study of cats, ${"ACGT".repeat(9)}`);
+  assert.ok(performance.now() - start < 1500);
+});
