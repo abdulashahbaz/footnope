@@ -32,3 +32,9 @@ test("a scan is refused with advice", async () => {
   await assert.rejects(open(Buffer.from("%PDF-1.4\n1 0 obj <</Type /Catalog /Pages 2 0 R>> endobj\n2 0 obj <</Type /Pages /Kids [] /Count 0>> endobj\n"), "scan.pdf"), /has no text in it/);
 });
 test("old encodings", async () => assert.equal(await open(Buffer.from([0x4d, 0xfc, 0x6c]), "a.txt"), "Mül"));
+
+test("a bibliography in parts keeps the entries that name no journal and no town", () => {
+  const parts = (a, b) => readReferences(`References\n\n${a}\n\nHiatt, J. (2006). ADKAR: a model for change in business, government, and our community. Prosci.\n\n${b}\n\nFiala, T., and Holusa, J. (2019). Occurrence of the invasive bark beetle on common juniper trees. Forests, 10.`);
+  for (const [a, b] of [["Primary sources", "Books and articles"], ["A", "B"], ["Quellen", "Literatur"]]) assert.equal(parts(a, b).length, 2, a);
+  assert.deepEqual(parts("Primary sources", "Secondary sources").skipped, ["Primary sources", "Secondary sources"]);
+});

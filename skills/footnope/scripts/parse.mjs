@@ -95,6 +95,9 @@ function isOver(sofar, next, ahead, gap) {
 }
 // Works of institutions have no author's name: "World Health Organization. Obesity, fact sheet 311, June 2016." A note about a person must not pass as one.
 const ORIGIN = /\b(?:organi[sz]ations?|institut\w*|universit\w*|college|commission|ministry|council|agency|association|society|foundation|fund|department|bureau|committee|centre|center|federation|united nations|journal|proceedings|proc\.|conf\.|conference|symposium|dissertation|thesis|standards?|report|handbook|encyclop[a-z]*|ed\.|eds\.|vol\.|ministerio|minist[eè]re|bundesamt|bundesministerium|pat\. appl\.?)(?![\p{L}])|\[[JMDC]\]/iu;
+// The usual parts of a bibliography, and the letters of the alphabet.
+const PART = /^(?:\p{Lu}|.*(?<!\p{L})(?:sources?|books?|articles?|papers?|journals?|literature|publications?|reports?|websites?|web|online|print|theses|chapters?|legislation|references|works|quellen|literatur|bücher|aufsätze|artikel|zeitschriften|livres|ouvrages|fuentes|libros|artículos|fontes|livros|artigos|fonti|libri|articoli|boeken|artikelen|książki|artykuły)(?!\p{L}).*)$/iu;
+const TOWN = /[.,;(] ?\p{Lu}[\p{L}.'’-]+(?:,? \p{Lu}[\p{L}.'’-]*){0,3}: ?\p{Lu}[^.:]{2,60}\.?$/u;   // "New York: Harper & Row."
 const hasOrigin = (e) => ORIGIN.test(e) || PUBLISHER.test(e);
 function isInstitution(e) {
   const stops = (e.match(/[\p{Ll}\d)]\. \p{Lu}/gu) ?? []).length;
@@ -113,6 +116,9 @@ const titleIsOver = (s) => { const r = readParts(s), at = r.title ? r.raw.indexO
 const widthOf = (lines) => { const w = lines.map((l) => l.trim().length).filter(Boolean).sort((a, b) => a - b); return w[Math.floor(w.length * 0.9)] ?? 0; };
 const endsEarly = (line, next, width) => width >= 40 && line.trim().length + /^\S*/.exec(next.trim())[0].length + 1 < width * 0.75;
 
+// Nothing longer is read as one entry. Without this limit a table or a DNA sequence behind the list would cost minutes.
+const LONGEST = 4000;
+
 // The lines of one numbered entry: the entry itself, and the paragraphs that only stand behind it.
 function takeEntry(lines, left, width = widthOf(lines)) {
   const own = [];
@@ -120,7 +126,7 @@ function takeEntry(lines, left, width = widthOf(lines)) {
   const drop = () => { if (rest.length) left.push(join(rest)); rest = []; };
   lines.forEach((l, i) => {
     if (!l.trim()) { gap = true; drop(); return; }
-    if (!over && own.length) over = isOver(join(own), l.trim(), sentenceAt(lines, i), gap || endsEarly(lines[i - 1], l, width));
+    if (!over && own.length) over = join(own).length > LONGEST || isOver(join(own), l.trim(), sentenceAt(lines, i), gap || endsEarly(lines[i - 1], l, width));
     (over ? rest : own).push(l);
     gap = false;
   });
@@ -129,8 +135,8 @@ function takeEntry(lines, left, width = widthOf(lines)) {
 }
 // The sentence that begins in line i.
 function sentenceAt(lines, i) {
-  const end = lines.findIndex((l, k) => k > i && (!l.trim() || k > i + 5 || looksLikeStart(l.trim())));
-  const text = join(lines.slice(i, end < 0 ? lines.length : end)), stop = sentenceEnd(text);
+  const next = lines.slice(i + 1, i + 6), end = next.findIndex((l) => !l.trim() || looksLikeStart(l.trim()));
+  const text = join([lines[i], ...(end < 0 ? next : next.slice(0, end))]), stop = sentenceEnd(text);
   return stop < 0 ? text : text.slice(0, stop + 1);
 }
 
@@ -221,7 +227,7 @@ function byLine(lines, headed) {
       gap = true;
       return;
     }
-    if (cur.length && isOver(join(cur), l, sentenceAt(kept, i), gap || endsEarly(kept[i - 1], l, width))) push();
+    if (cur.length && (join(cur).length > LONGEST || isOver(join(cur), l, sentenceAt(kept, i), gap || endsEarly(kept[i - 1], l, width)))) push();
     gap = false;
     if (/^[-*•▪]\s+/.test(l)) { push(); cur.push(l.replace(/^[-*•▪]\s+/, "")); return; }
     if (!cur.length) { cur.push(l); return; }
@@ -367,9 +373,12 @@ function readList(lines, headed) {
   const full = lines.filter((l) => l.trim()), cut = [], numbered = byNumber(lines, headed, cut);
   const blocks = numbered ?? inline(lines, cut) ?? byLine(lines, headed);
   // Remarks go first, so that they do not decide what the entry is.
-  const own = blocks.map((e) => { const [before, rest] = splitLead(e), r = parseReference(rest); cut.push(before, r.remark ?? ""); return r; });
-  const keep = ({ raw: e }) => (looksLikeEntry(e) && (headed || e.length < 1500)) || (headed && !talks(e) && (isInstitution(e) || (numbered && words(e).length >= 4 && YEAR.test(e) && hasOrigin(e))));
-  return { entries: own.filter(keep), left: own.filter((r) => !keep(r)).map((r) => r.raw), cut: cut.filter(Boolean) };
+  const own = blocks.map((e) => { if (e.length > (headed ? LONGEST : 1500)) return { raw: e }; const [before, rest] = splitLead(e), r = parseReference(rest); cut.push(before, r.remark ?? ""); return r; });
+  const keep = ({ raw: e }) => e.length <= (headed ? LONGEST : 1500) && (looksLikeEntry(e) || (headed && !talks(e) && (isInstitution(e) || (numbered && words(e).length >= 4 && YEAR.test(e) && hasOrigin(e)))));
+  // "Interview with patient 7": behind a new heading something else may begin. From there on an entry has to name where it was published.
+  let strange = false;
+  const kept = new Set(own.filter((r) => { const ok = keep(r) && !(strange && !hasOrigin(r.raw) && !PAGES.test(r.raw) && !TOWN.test(r.raw)); if (headed && !ok && !talks(r.raw) && !PART.test(r.raw) && r.raw.length < 60 && /^\p{Lu}.*[^.,;:]$/u.test(r.raw)) strange = true; return ok; }));
+  return { entries: own.filter((r) => kept.has(r)), left: own.filter((r) => !kept.has(r)).map((r) => r.raw), cut: cut.filter(Boolean) };
 }
 
 const LANG = {
@@ -535,7 +544,7 @@ function readParts(input) {
   ref.years = [...new Set(ranked.filter((r, i) => !i || r.k >= 2).map((r) => r.y))];   // "Space 2004 Conference" is a name and not a date
 
   // Physics style without a title: "A.V. Radyushkin, Phys. Rev. D 58, 114008 (1998)".
-  const bare = names.length && /^[\s,.:]*((?:\p{Lu}[\p{L}.&]*\.? ?){1,7}?)\s*,?\s*(?:vol\.? ?)?([A-H]?\d{1,4})(?:\s?\([\d-]+\))?\s*,\s*(?:pp?\.? ?)?([A-Z]?\d{1,7})(?:\s?[-–]\s?\w+)?\s*,?\s*\((1[5-9]\d\d|20\d\d)\)/u.exec(s.slice(end));
+  const bare = names.length && /^[\s,.:]*((?:\p{Lu}[\p{L}.&]*(?: |(?=[\s,\d]))){1,7}?)\s*,?\s*(?:vol\.? ?)?([A-H]?\d{1,4})(?:\s?\([\d-]+\))?\s*,\s*(?:pp?\.? ?)?([A-Z]?\d{1,7})(?:\s?[-–]\s?\w+)?\s*,?\s*\((1[5-9]\d\d|20\d\d)\)/u.exec(s.slice(end));
   if (bare) return Object.assign(ref, { title: "", titleSure: false, venue: bare[1].trim(), volume: bare[2], pages: bare[3], year: +bare[4], type: "article", lang: "en" });
 
   // Title: quoted, or after the bracketed year, or the sentence after the authors.
@@ -550,7 +559,7 @@ function readParts(input) {
     const tail = s.slice(from).replace(/^[\s.,:;)\]]+/, "").replace(/^\((?:n\. ?d\.?|in press|forthcoming|submitted|accepted|no date)[^)]*\)[\s.,:]*/i, "");
     const stop = sentenceEnd(tail);
     // Elsevier and physics style: only commas between title and journal.
-    const comma = names.length && /^[^.?!]{15,300}?, (?=(?:\p{Lu}[\p{L}]*\.? ?){1,9}(?:\d|\(|vol))/u.exec(tail);
+    const comma = names.length && /^[^.?!]{15,300}?, (?=(?:\p{Lu}\p{L}*(?:\. ?| |(?=[\d(]))){1,9}(?:\d|\(|vol))/u.exec(tail);
     if (comma && (stop < 0 || comma[0].length - 2 < stop || tail.slice(0, stop).length > 240)) { title = tail.slice(0, comma[0].length - 2); rest = tail.slice(comma[0].length); sure = sure || names.length > 0; }
     else if (stop > 0) {
       // "More coffee, less crime? The relationship between ...": the title goes on after the question.
@@ -561,7 +570,8 @@ function readParts(input) {
     else { title = tail; }
   }
   // "Cement chemistry, Thomas Telford": nothing follows, so the last part is the publisher.
-  const pub = !/\w/.test(rest) && /^(.*\p{L}{3,}.*\s.+?), ((?:\p{Lu}[\p{L}.&'’-]*\s?){1,5})\.?$/u.exec(title);
+  const comma = title.lastIndexOf(", "), tail = title.slice(comma + 2);
+  const pub = !/\w/.test(rest) && comma > 0 && tail.length < 100 && /\p{L}{3}.*\s./u.test(title.slice(0, comma)) && /^(?:\p{Lu}[\p{L}.&'’-]*(?:\s|\.?$)){1,5}$/u.test(tail) && [title, title.slice(0, comma), tail.replace(/\.$/, "")];
   if (pub && names.length) { title = pub[1]; rest = `${pub[2]}. `; }
   title = title.replace(/\s*\[(?:internet|online|preprint|in [a-z]+|electronic version|abstract|phd|doctoral)[^\]]*\]\s*$/i, "").replace(/^[\s.,:;]+|[\s.,:;]+$/g, "").trim();
   ref.title = title;

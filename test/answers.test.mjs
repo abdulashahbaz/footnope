@@ -81,3 +81,15 @@ test("page numbers between the lines are dropped, and numbers that belong to an 
   const split = readReferences(`References\n1. ${A[0]}\nlearning. Nature, 521(7553), 436-\n444\n2. ${B.join("\n")}`);
   assert.equal(split[0].pages, "436-444");
 });
+
+test("long and senseless text is read in a moment, and nothing of it passes as an entry", () => {
+  const A = "Smith, J. (1990). A study of cats. Journal of Cats, 1(3), 1-9.";
+  for (const [name, text] of Object.entries({
+    "one line of citations": "In 2021 Smith, J. met (Doe, 2020) and ".repeat(2000), "capitals": `References\n1. ${A}\n2. Smith J. (1990). A study of cats, ${"ACGT".repeat(5000)}`,
+    "short lines": `References\n${A}\n${"Aa bb.\n".repeat(1500)}`, "many sentences": `References\n1. ${A}\n2. Smith J. (1990). ${"A b. ".repeat(4000)}`,
+  })) {
+    const start = performance.now(), refs = readReferences(text);
+    assert.ok(performance.now() - start < 5000, name);
+    assert.deepEqual(refs.map((r) => r.raw), name === "one line of citations" ? [] : [A], name);
+  }
+});
