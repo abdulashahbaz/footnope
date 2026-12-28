@@ -60,43 +60,59 @@ It reads Word, PDF, Markdown, LaTeX, BibTeX and plain text, also from standard i
 
 ## How well it works
 
-**No real reference was called "not found": 0 of 331.** With this many entries, a true rate of up to about 1 in 100 cannot be ruled out.
+**An outside reviewer broke the first version.** It had no wrong accusation in its own test. Then a reviewer chose 25 hard references, and 6 of these real works were called "not found": three computer science papers with numbers of the ACM library, two German articles from 1901 and 1908 cited with English titles, and one with a title full of formulas. The rules were changed because of it. They are stricter now and catch less.
 
-| 554 references, live services | Real works called "not found" | Invented works caught |
+**The proof after that.** The new rules were committed first. Only then 90 other hard real works were collected, each seen at its source: USENIX, ICLR and the Journal of Machine Learning Research, translated titles, formulas, group authors, renamed and small journals, reprints, articles of this year. With them came 20 invented or damaged ones, written the way chatbots do it. The first run:
+
+| Hard set, 110 references | found | details wrong | not found | could not check |
+|---|---|---|---|---|
+| **90 real works** | 58 | 9 | **1** | 22 |
+| 14 invented works | 0 | 0 | 10 | 4 |
+| 6 damaged ones | 0 | 6 | 0 | 0 |
+
+**So 1 of 90 real works was wrongly accused.** It is a physics article that was cited with the title of its preprint. The journal had printed it under another title, and footnope did not understand "Art. no. 214534". That was repaired, and in a second run none of the 90 is "not found" (61 found, 7 details wrong, 22 could not check). This second number proves little, because the set is no longer new. Every answer of both runs is in [bench/hard.json](bench/hard.json).
+
+The older and easier set, repeated with the final rules:
+
+| 554 references | Real works called "not found" | Invented works caught |
 |---|---|---|
-| **footnope** | **0 of 331** | **95 of 119** |
-| calling every miss invented | 66 of 331 | 119 of 119 |
+| **footnope** | **0 of 205** as printed, 0 of 126 made from records | **80 of 119** |
+| calling every miss invented | 66 of 205, 0 of 126 | 119 of 119 |
 | only asking whether the DOI exists | 2 of 331 | 19 of 119 |
+
+With 0 of 205, a true rate of about 1.5 percent cannot be ruled out. For hard references it is higher, as the first table shows.
 
 ```
 node bench/run.mjs
+node bench/hard.mjs
 ```
 
-This takes about 100 minutes the first time. The services change every day, so expect small differences. Every single answer is in [bench/results-final.json](bench/results-final.json).
+The first takes about 100 minutes without saved answers, the second about 15. The services change every day, so expect small differences. All answers are in [bench/results-final.json](bench/results-final.json).
 
-- **Real references as printed.** 205 were copied word for word from papers of 2010 to 2021. 136 were found, 66 ended as "could not check" and 3 as "details wrong". Two of those 3 are misprints in the papers, the third is a mistake of footnope: it read the end of a web address as part of the DOI.
-- **Real references made from records.** The other 126 are Crossref records written in seven citation styles, 48 of them with a slip such as a missing letter. All were found. They are the easy part, because Crossref is one of the services that footnope asks.
-- **Invented references.** Claude wrote them for this test. Of the articles in real journals 92 of 95 were caught, of the preprints 3 of 4. Of the 20 books, conference papers and articles in invented journals none was caught.
+- **Real references as printed.** 205 were copied word for word from papers of 2010 to 2021. 134 were found, 66 ended as "could not check" and 5 as "details wrong". Three of those 5 are misprints in the papers. In the other two, footnope misread the entry: it took the end of a web address for a part of the DOI, and a publisher's number for a page.
+- **Real references made from records.** The other 126 are Crossref records written in seven citation styles, 48 of them with a slip such as a missing letter. They are the easy part, because Crossref is one of the services that footnope asks. 124 were found. In the other two the slip was in the page number, and it was named.
+- **Invented references.** Claude wrote them for this test. Of the articles in real journals 80 of 95 were caught. Of the 24 preprints, books, conference papers and articles in invented journals none was caught. The earlier rules caught 95 of the 119, but they also accused the reviewer's six real works.
 - **One false part.** In 98 of 104 real works with other authors, a wrong year, half of another title or the DOI of another work, the answer was "details wrong".
 
-A third of the set was used while the rules were written. These numbers come from the other part. With the rules frozen before it was seen, 94 of the 119 invented works were caught and none of the real ones was accused. After that two faults were repaired. One showed up in this set: a title that merely begins like a short real one was taken for it. The other was found by hand: a reprint in a book was preferred to the article that was cited. The table shows the same run with both repairs. The run needed three sittings. The first, on 25 December 2026, was interrupted before it printed anything. In the second, on 28 December, Europe PMC failed in the middle. At that point 25 of 119 invented works were caught, still without a wrong accusation. The third asked again only what had stayed without an answer.
+A third of the older set was used while the rules were written, and these numbers come from the other part. It has been run several times by now, so it is a check against new faults and not a fresh proof.
 
 ## How it decides
 
 1. **Identifiers first.** A DOI, arXiv number or PMID is resolved and its record compared with the entry.
 2. **Then a search** in Europe PMC and Crossref, for books in Open Library, for preprints and conference papers in arXiv and DataCite. Titles are compared word by word, so typing errors, missing accents and shortened journal names do no harm.
-3. **Then the question that matters: would the work be there if it existed?** For a journal article, footnope asks Crossref how many articles this journal has in the cited year and the years around it. Each of these years needs at least 20 articles and at least half of what is usual for the journal. That does not prove that every article is there, only that one missing would be unusual. With fewer the answer is "could not check". If there are enough, and neither the title nor the first author turns up among them, that count is the evidence.
+3. **Then the question that matters: would the work be there if it existed?** For a journal article, footnope asks Crossref how many articles this journal has in the cited year and the years around it. Each of these years needs at least 20 articles and at least half of what is usual for the journal. That does not prove that every article is there, only that one missing would be unusual. With fewer the answer is "could not check". If there are enough, and neither a search for the title nor one for the first author shows anything that fits, that count is the evidence.
 4. **Some entries never turn red**, because real ones look just as lost: a wrong or unregistered DOI without such a count, titles with formulas, articles from before 1950 or of the running year, journals that also print other languages, shortened journal names that fit several journals. The same holds when a record has the same year and first page and the same first author or journal. That record is shown, since it may be the same work under its original title.
 5. **If a service does not answer, nothing turns red.** "Not there" and "no answer" are never mixed up.
 
 ## Limits
 
-- It took 11 seconds for each entry in the long test and 18 in a list of eight. Crossref allows visitors one request at a time, and needed 6 to 9 seconds for an answer during the test. Answers are kept on disk for 30 days. With `--mailto you@example.org` Crossref allows more requests. That is off unless you type it, and it is not tested yet.
-- Invented books, theses and conference papers are not caught, only marked "could not check".
-- An invented article in a journal that Crossref hardly covers is not caught either.
+- It took 11 seconds for each entry in the long test and up to 20 in a list of eight. Crossref allows visitors one request at a time, and needed 6 to 9 seconds for an answer during the test. Answers are kept on disk for 30 days. With `--mailto you@example.org` Crossref allows more requests. That is off unless you type it, and it is not tested yet.
+- Invented books, theses, preprints and conference papers are not caught, only marked "could not check". If a DOI or arXiv number is wrong, the answer says so.
+- An invented article is not caught either if Crossref hardly covers the journal, or if it is one of the entries that never turn red (see above).
+- A journal that sends only a part of its articles to Crossref, but the same part every year, looks well covered. A real article from the missing part could turn red there.
 - When a service fails three times in a row, the rest of the run goes on without it, and the entries that needed it become "could not check". Run it again. Finished answers are kept.
-- "Details wrong" can be the fault of the record. Look at both.
-- A list without numbers, blank lines or indents, copied with broken lines, is cut correctly in 488 of 554 entries. In the other forms it was at least 550 of 554 (`node bench/split.mjs`).
+- "Details wrong" can be the fault of the record, or the record can be another work with the same title. In the second run of the hard set this happened to 7 of 90 real works, among them three that were cited with the title of the preprint. Look at both.
+- A list without numbers, blank lines or indents, copied with broken lines, is cut correctly in 507 of 554 entries. In the other forms it was at least 540 of 554 (`node bench/split.mjs`). Lines that do not look like a reference are left out, because they may be private, and they are named.
 - PDFs must contain text. Scans are refused.
 - It does not read the works. A reference can exist and still not say what the text claims.
 - Tested on Windows 11 with Node 26 and Chrome. It is written for macOS and Linux too, but was not run there yet. The `npx` way was tested from a local copy, and the skill as a copied folder. The two plugin commands have not been tried yet.
