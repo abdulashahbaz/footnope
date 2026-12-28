@@ -4,7 +4,7 @@ import { decode, words } from "./match.mjs";
 const HEADING = /^[\s#*_>\d.]*(references?(?: list| cited)?|(?:selected |annotated )?bibliography|works (?:cited|consulted)|cited works|further reading|sources cited|literature(?: cited)?|sources|cited literature|notes and references|references and notes|literatur(?:verzeichnis)?|quellen(?:verzeichnis)?|références(?: bibliographiques)?|bibliographie|bibliografía|referencias(?: bibliográficas)?|referências(?: bibliográficas)?|bibliografia|riferimenti(?: bibliografici)?|bibliografie|literatura|参考文献|список литературы)[\s:*_#.]*$/iu;
 const AFTER = /^[\s#*_\d.]*(appendix|appendices|supplement(?:ary|al)?(?: \w+)?|acknowledge?ments?|figure legends?|figures|tables|about the authors?|author contributions?|funding|anhang|competing interests|conflicts? of interest|annexe?s?)\b[^.]{0,40}$/i;
 
-const CHAPTER = /^[\s#*_]*(?:chapter|kapitel|chapitre|cap[ií]tulo|part|unit|lecture)\s+(?:\d+|[ivxlc]+)\b/i;
+const CHAPTER = /^[\s#*_]*(?:chapter|kapitel|chapitre|cap[ií]tulo|part|unit|lecture)\s+(?:\d+|[ivxlc]+)\s*(?:[.:–-]\s*\p{L}[^,]*)?$/iu;
 
 const YEAR = /\b(1[5-9]\d\d|20[0-4]\d)[a-z]?\b/;
 const UP = "\\p{Lu}";
@@ -61,7 +61,7 @@ function findSections(lines) {
   const heads = lines.flatMap((l, i) => (l.length < 60 && HEADING.test(l) && lines.slice(i + 1, i + 12).some((x) => looksLikeReference(x) || YEAR.test(x)) ? [i] : []));
   return heads.map((at, k) => {
     let end = heads[k + 1] ?? lines.length;
-    for (let i = at + 2; i < end; i++) if (lines[i].length < 60 && (AFTER.test(lines[i]) || CHAPTER.test(lines[i])) && !YEAR.test(lines[i])) { end = i; break; }
+    for (let i = at + 2; i < end; i++) if (lines[i].length < 60 && (AFTER.test(lines[i]) || (k + 1 < heads.length && CHAPTER.test(lines[i]))) && !YEAR.test(lines[i])) { end = i; break; }
     return lines.slice(at + 1, end);
   });
 }
@@ -224,7 +224,9 @@ export function readReferences(input) {
 function readList(lines, headed) {
   const full = lines.filter((l) => l.trim()), numbered = byNumber(full);
   const blocks = numbered ?? (full.length <= 3 ? inline(lines.join("\n")) : null) ?? byLine(lines, headed);
-  const keep = (e) => looksLikeEntry(e) || (headed && numbered && words(e).length >= 4 && (e.match(TELLING) ?? []).length < 2);
+  // Under a heading, works of institutions count too: "World Health Organization. Obesity, fact sheet 311, June 2016."
+  const institution = (e) => { const stops = (e.match(/[\p{Ll}\d)]\. \p{Lu}/gu) ?? []).length; return !(e.replace(/["“][^"”]*["”]/g, "").match(TELLING) ?? []).length && looksLikeReference(e) && (stops > 1 || (stops && /(?:[,;.(] ?|\p{Lu}\p{Ll}+ )(?:19|20)\d\d[).]*$/u.test(e))); };
+  const keep = (e) => looksLikeEntry(e) || (headed && institution(e)) || (headed && numbered && words(e).length >= 4 && (e.match(TELLING) ?? []).length < 2);
   return { entries: blocks.filter((e) => keep(e) && (headed || e.length < 1500)), left: blocks.filter((e) => !keep(e)) };
 }
 

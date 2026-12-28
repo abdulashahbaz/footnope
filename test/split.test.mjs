@@ -78,6 +78,16 @@ test("a book with a list for every chapter", () => {
   assert.deepEqual(r.map((x) => x.raw), refs);
   assert.deepEqual([r.lists, r.clear, [...r.skipped]], [2, true, []]);
 });
+test("a broken line that begins like a chapter does not end the list", () => {
+  const r = readReferences(`References\n${refs[0]}\nKahneman, D., & Tversky, A. (2013). Prospect theory. Handbook of Financial Decision Making:\nPart I, World Scientific.\n${refs[1]}\n${refs[2]}\nChapter 4 Press, 2004.\n${refs[3]}`);
+  assert.ok(refs.every((t) => r.some((x) => x.raw.startsWith(t.slice(0, 40)))));
+});
+test("works of institutions stay in a list with a heading, sentences do not", () => {
+  const good = ["World Health Organization. Commercial tests for the diagnosis of tuberculosis: policy statement. Geneva, Switzerland: World Health Organization; 2011.", "World Health Organisation. Obesity and Overweight, fact sheet 311, updated June 2016.", "Esri. ArcGIS Desktop: Release 10.2. Esri Press, Redlands, 2013."];
+  const r = readReferences(`References\n${refs[0]}\n${good.join("\n")}\nMaria Keller lives in Basel since 2021 and works at the bank.\nMaria Keller moved to Basel in 2021.`);
+  assert.deepEqual(r.map((x) => x.raw), [refs[0], ...good]);
+  assert.equal(r.skipped.length, 2);
+});
 test("works without a year or still in press", () => {
   const r = parseReference("Smith, J., & Lee, K. (in press). Reading habits of working parents in winter. Journal of Marriage and Family.");
   assert.deepEqual([r.title, r.year, r.minor], ["Reading habits of working parents in winter", null, true]);
