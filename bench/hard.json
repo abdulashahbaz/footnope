@@ -3,7 +3,7 @@
  "runs": [
   {
    "date": "2026-12-28",
-   "rules": "f6e5a1d",
+   "rules": "f4ca1c3",
    "real": {
     "could not check": 22,
     "found": 58,
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-28",
-   "rules": "1660971",
+   "rules": "41e0180",
    "real": {
     "could not check": 22,
     "found": 61,
@@ -36,7 +36,7 @@
   },
   {
    "date": "2026-12-28",
-   "rules": "4ee3d78",
+   "rules": "66bcf5e",
    "real": {
     "could not check": 22,
     "found": 61,
@@ -52,7 +52,7 @@
   },
   {
    "date": "2026-12-28",
-   "rules": "e883c4c",
+   "rules": "0515d46",
    "real": {
     "could not check": 22,
     "found": 61,
