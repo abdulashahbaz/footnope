@@ -16,7 +16,7 @@ node "<folder of this skill>/scripts/footnope.mjs" paper.docx --json
 ```
 
 - Takes `.docx`, `.pdf`, `.md`, `.tex`, `.bib`, `.txt`, or `-` for text on standard input. For pasted text, write it to a temporary file first.
-- Entries are looked up one after another at the pace the free services ask for, which is about 10 seconds for each. For more than 10 entries, run it in the background and say how long it will take.
+- Entries are looked up one after another at the pace the free services ask for, which is 10 to 20 seconds for each. For more than 10 entries, run it in the background and say how long it will take.
 - Finished answers are kept on disk. If the run stops, start it again.
 - `--html report.html` writes a page for people. `--split` shows how the list was cut into entries without asking anybody. Use it when the count looks wrong.
 - Exit code 0: nothing suspicious. 1: something to look at. 2: the check could not run.

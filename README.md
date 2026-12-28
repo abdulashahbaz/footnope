@@ -90,7 +90,7 @@ A third of the set was used while the rules were written. These numbers come fro
 
 ## Limits
 
-- It takes about 11 seconds for each entry. Crossref allows visitors one request at a time, and needed 6 to 9 seconds for an answer during the test. Answers are kept on disk for 30 days. With `--mailto you@example.org` Crossref allows more requests. That is off unless you type it, and it is not tested yet.
+- It took 11 seconds for each entry in the long test and 18 in a list of eight. Crossref allows visitors one request at a time, and needed 6 to 9 seconds for an answer during the test. Answers are kept on disk for 30 days. With `--mailto you@example.org` Crossref allows more requests. That is off unless you type it, and it is not tested yet.
 - Invented books, theses and conference papers are not caught, only marked "could not check".
 - An invented article in a journal that Crossref hardly covers is not caught either.
 - An invented title that begins with the whole title of a short real work can be called "found". It happened once in 119.
@@ -99,7 +99,7 @@ A third of the set was used while the rules were written. These numbers come fro
 - A list without numbers, blank lines or indents, copied with broken lines, is cut correctly in 488 of 554 entries. In the other forms it was at least 550 of 554 (`node bench/split.mjs`).
 - PDFs must contain text. Scans are refused.
 - It does not read the works. A reference can exist and still not say what the text claims.
-- Tested on Windows 11 with Node 26 and Chrome. It is written for macOS and Linux too, but was not run there yet.
+- Tested on Windows 11 with Node 26 and Chrome. It is written for macOS and Linux too, but was not run there yet. The `npx` way was tested from a local copy, and the skill as a copied folder. The two plugin commands have not been tried yet.
 
 ## What leaves your computer
 
