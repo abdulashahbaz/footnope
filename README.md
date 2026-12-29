@@ -117,7 +117,7 @@ A third of the older set was used while the rules were written, and these number
 - A list without numbers, blank lines or indents, copied with broken lines, is cut correctly in 526 of 554 entries. In the other forms it was at least 538 of 554 (`node bench/split.mjs`). Text that does not look like a part of a reference is left out, because it may be private, and it is named. Now and then this costs a real entry its last words, such as the publisher.
 - PDFs must contain text. Scans are refused. An entry of more than 4,000 characters is left out and named.
 - It does not read the works. A reference can exist and still not say what the text claims.
-- Tested on Windows 11 with Node 26 and Chrome. On GitHub the tests also pass on Windows and Ubuntu with Node 18 and 22. On macOS they have not finished yet. The `npx` way and the two plugin commands were tried with this repository on Windows.
+- Tested on Windows 11 with Node 26 and Chrome. On GitHub the tests also pass on Windows, Ubuntu and macOS with Node 18 and 22. The `npx` way and the two plugin commands were tried with this repository on Windows.
 
 ## What leaves your computer
 
